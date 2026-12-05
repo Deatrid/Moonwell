@@ -297,3 +297,9 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 @media (max-width: 700px) {
   .language-control select { min-height: 30px; max-width: 116px; padding-left: 7px; font-size: 9px; }
 }
+
+
+@media (max-width: 390px) {
+  .topbar-meta { display: none; }
+  .language-control select { width: 104px; max-width: 104px; }
+}
