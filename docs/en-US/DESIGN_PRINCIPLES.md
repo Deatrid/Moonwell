@@ -1,8 +1,8 @@
 # Design principles
 
-Moonwell uses a restrained visual language with a subtle classic-fantasy atmosphere. The influence of *Ocarina of Time* and *Majora's Mask* is intentionally indirect: mood, natural colour relationships, clear object silhouettes, quiet monumentality, and the contrast between calm and unusual spaces.
+Moonwell uses a restrained visual language: a calm foundation, natural colour relationships, clear hierarchy, and a small number of expressive accents. Its character comes from proportion, spacing, typography, simple forms, and consistent behaviour—not from reproducing a particular artistic source.
 
-The proposed mood balance is approximately **70% Ocarina of Time and 30% Majora’s Mask**. This is a creative direction, not a measured rule: the first reference contributes the calm, grounded fantasy foundation; the second contributes a smaller amount of twilight mood, unusual accents, and expressive symbolism. The goal is not to make modern interfaces look old. The goal is to make practical interfaces feel considered and memorable without sacrificing usability.
+The goal is to make practical interfaces feel considered and memorable without sacrificing usability, accessibility, or clarity.
 
 ## 1. Function comes first
 
@@ -35,17 +35,19 @@ Use solid fills, borders, spacing, and typography to separate content. A restrai
 
 A flat colour is preferable to a simulated material. An ordinary border is preferable to an illustrated frame.
 
-## 4. Use references as atmosphere, not templates
+## 4. Build an independent visual system
 
-Broad qualities worth carrying forward:
+Use broad, non-exclusive qualities only as starting principles, never as ready-made layouts:
 
-- A natural, grounded palette with restrained warm and cool accents.
-- Clear silhouettes and recognisable symbols.
-- Calm composition with occasional distinctive focal points.
-- A sense of order, place, and quiet mystery.
-- Contrast between open, calm areas and more expressive accents.
+- A natural, quiet palette with restrained warm and cool accents.
+- Clear visual hierarchy and simple, original forms.
+- Calm composition with occasional expressive focal points.
+- Enough space around primary tasks and controls.
+- Contrast between a neutral foundation and accents that communicate state or priority.
 
-Do not reproduce a game menu, inventory arrangement, HUD, map, character, mask, logo, emblem, texture, sound, or other recognisable game asset. Do not use extracted screenshots as project assets.
+Do not transfer exact palettes, coordinates, proportions, screen sequences, silhouettes, icons, or compositions recognisable as part of a specific third-party product. Do not use screenshots or extracted images as interface source material.
+
+Every visual choice must be explainable through a Moonwell need: readability, action priority, feedback, accessibility, or consistency.
 
 ## 5. Build a small visual vocabulary
 
@@ -86,5 +88,6 @@ Before adding a visual element, ask:
 1. Does it clarify hierarchy, state, or action?
 2. Does it make the interface easier to understand?
 3. Would the screen become harder to use without it?
+4. Can this choice be explained through a user task without referring to a specific external screen or asset?
 
-If the answer to all three is no, leave it out.
+If the answer to the first three questions is no, or the fourth question cannot be answered independently, do not add the element without further justification.
