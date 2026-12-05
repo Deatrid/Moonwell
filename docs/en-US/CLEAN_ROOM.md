@@ -52,7 +52,7 @@ Do not combine a material requirement change and its implementation in one commi
 
 ### Existing history
 
-The repository's initial commit added the documentation and source implementation together. It does not prove that specifications were committed separately before the code. Do not rewrite that history or describe it as more detailed than it is. This limitation is recorded in `MW-DEC-006`. The separate-commit rule applies to subsequent changes.
+The repository's initial commit added the documentation and source implementation together. Earlier versions of the README and design-principles document also contained specific reference titles and a percentage describing their presumed influence. Those details have been replaced with neutral requirements in the current documents, but the older versions remain accessible in Git history. They are not the current specification. Do not rewrite the history or describe it as more detailed than it is. These limitations are recorded in `MW-DEC-006` and `MW-DEC-007`. The separate-commit rule applies to subsequent changes.
 
 ## 4. Decision log and provenance
 
