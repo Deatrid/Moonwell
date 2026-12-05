@@ -1,5 +1,7 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Deatrid -->
+<!-- Modified by Deatrid on 2026-12-05 -->
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -16,7 +18,7 @@
     <header class="topbar">
       <a class="brand" href="#overview" aria-label="Moonwell home" data-home-link>
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
+          <svg id="moonwell-brand-mark" viewBox="0 0 32 32" fill="none">
             <path d="M21.9 5.7a11.5 11.5 0 1 0 4.4 19.1A12.2 12.2 0 0 1 21.9 5.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
             <path d="M5.2 26.1h21.6M9 22.2h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
@@ -46,23 +48,23 @@
         <div class="sidebar-heading">CONCEPTS</div>
         <nav class="concept-nav">
           <button class="nav-item is-active" type="button" data-view="overview" aria-current="page">
-            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg></span>
+            <span class="nav-icon" aria-hidden="true"><svg id="nav-overview-icon" viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg></span>
             <span>Overview</span><span class="nav-index">01</span>
           </button>
           <button class="nav-item" type="button" data-view="settings">
-            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="9" cy="15" r="1.7"/></svg></span>
+            <span class="nav-icon" aria-hidden="true"><svg id="nav-settings-icon" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="9" cy="15" r="1.7"/></svg></span>
             <span>Settings</span><span class="nav-index">02</span>
           </button>
           <button class="nav-item" type="button" data-view="library">
-            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4.5h5l1.5 2H17v9.8a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 16.3V4.5Z"/><path d="M3 7h14"/></svg></span>
+            <span class="nav-icon" aria-hidden="true"><svg id="nav-library-icon" viewBox="0 0 20 20"><path d="M3 4.5h5l1.5 2H17v9.8a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 16.3V4.5Z"/><path d="M3 7h14"/></svg></span>
             <span>Library</span><span class="nav-index">03</span>
           </button>
           <button class="nav-item" type="button" data-view="workspace">
-            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 3.5h8l4 4v9A1.5 1.5 0 0 1 14.5 18h-10A1.5 1.5 0 0 1 3 16.5v-11A2 2 0 0 1 5 3.5Z"/><path d="M12 3.8v4h4M6 11h7M6 14h7"/></svg></span>
+            <span class="nav-icon" aria-hidden="true"><svg id="nav-workspace-icon" viewBox="0 0 20 20"><path d="M4 3.5h8l4 4v9A1.5 1.5 0 0 1 14.5 18h-10A1.5 1.5 0 0 1 3 16.5v-11A2 2 0 0 1 5 3.5Z"/><path d="M12 3.8v4h4M6 11h7M6 14h7"/></svg></span>
             <span>Workspace</span><span class="nav-index">04</span>
           </button>
           <button class="nav-item" type="button" data-view="dialogs">
-            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 3v-3.2a1.5 1.5 0 0 1-1.5-1.5v-7.8Z"/><path d="M6.5 7h7M6.5 10h4.5"/></svg></span>
+            <span class="nav-icon" aria-hidden="true"><svg id="nav-dialogs-icon" viewBox="0 0 20 20"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 3v-3.2a1.5 1.5 0 0 1-1.5-1.5v-7.8Z"/><path d="M6.5 7h7M6.5 10h4.5"/></svg></span>
             <span>Dialogs</span><span class="nav-index">05</span>
           </button>
         </nav>
@@ -208,7 +210,7 @@
           </div>
         </section>
 
-        <footer class="main-footer"><span>MOONWELL</span><span>Small patterns. Clear purpose.</span><span>INDEPENDENT CONCEPT</span></footer>
+        <footer class="main-footer"><span>MOONWELL</span><span>Small patterns. Clear purpose.</span><span id="footer-legal">© 2026 Deatrid · GPL-3.0-or-later · No warranty · Redistribution under this licence · <a href="LICENSE">Licence</a></span><span>INDEPENDENT CONCEPT</span></footer>
       </main>
     </div>
   </div>

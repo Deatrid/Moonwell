@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 Deatrid */
+/* Modified by Deatrid on 2026-12-05 */
 
 (() => {
   "use strict";
@@ -102,7 +104,8 @@
     ["#view-dialogs .inline-example strong", "Изменения сохранены"],
     ["#view-dialogs .inline-example small", "Настройки обновлены."],
     [".main-footer span:nth-child(2)", "Небольшие паттерны. Понятная цель."],
-    [".main-footer span:nth-child(3)", "НЕЗАВИСИМАЯ КОНЦЕПЦИЯ"],
+    ["#footer-legal", "© 2026 Deatrid · GPL-3.0-or-later · Без гарантий · Распространение по лицензии · <a href=\"LICENSE\">Лицензия</a>"],
+    [".main-footer span:nth-child(4)", "НЕЗАВИСИМАЯ КОНЦЕПЦИЯ"],
     [".entry-dialog .eyebrow", "НОВАЯ ЗАПИСЬ В КОЛЛЕКЦИИ"],
     ["#dialog-title", "Добавить запись."],
     [".entry-dialog .dialog-description", "Дайте записи короткое название. Подробности можно добавить позже."],
