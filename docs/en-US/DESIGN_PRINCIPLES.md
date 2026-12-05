@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Design principles
 
 Moonwell uses a restrained visual language: a calm foundation, natural colour relationships, clear hierarchy, and a small number of expressive accents. Its character comes from proportion, spacing, typography, simple forms, and consistent behaviour—not from reproducing a particular artistic source.
