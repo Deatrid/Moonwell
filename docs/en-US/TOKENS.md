@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Design tokens
 
 The values below are the initial visual vocabulary used by the reference demo. They are starting points, not immutable brand rules.
