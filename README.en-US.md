@@ -4,7 +4,7 @@
 
 Moonwell is a compact collection of interface concepts and interaction patterns. It is intended as a practical starting point for small applications: understandable layouts, predictable controls, restrained visual language, and no unnecessary machinery.
 
-The visual direction takes broad inspiration from the atmosphere of classic fantasy adventure games—especially *The Legend of Zelda: Ocarina of Time* and *Majora's Mask*—without reproducing their screens, artwork, assets, code, or distinctive protected designs.
+The visual direction uses a calm foundation, natural colour relationships, clear hierarchy, and a small number of expressive accents. It is defined through Moonwell's own design principles rather than by reproducing a particular artistic source.
 
 > **Design principle:** useful first, quiet by default, distinctive through restraint.
 
@@ -14,12 +14,12 @@ Russian (primary): [README.md](README.md).
 
 - A set of interface concepts for different everyday tasks.
 - A small, dependency-free reference demo showing how those concepts can work.
-- A written design system: principles, tokens, component guidance, accessibility notes, and scope.
+- A written design system: principles, tokens, decision log, component guidance, accessibility notes, and scope.
 
 ## What it is not
 
 - Not a full UI framework or component package yet.
-- Not a pixel-perfect recreation of a Nintendo 64 game interface.
+- Not a pixel-perfect recreation of any existing product's interface.
 - Not a texture or visual-effects showcase.
 - Not tied to a specific JavaScript framework or application stack.
 
@@ -77,9 +77,9 @@ moonwell/
 
 ## Clean-room approach
 
-Moonwell is an independent implementation. The reference games are used only to discuss high-level qualities such as mood, color relationships, hierarchy, and the contrast between calm and unusual spaces. No game source code, extracted assets, screenshots, textures, logos, character designs, or copied screen layouts are included.
+Moonwell uses an independent-implementation workflow: research into specific references stays in the Dirty Room, while this repository receives only neutral requirements and Moonwell's own decisions. Information architecture, markup, styles, icons, and examples are created for Moonwell's tasks. This is a Clean Room-inspired workflow, not a claim of legal certification.
 
-See [docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md) and [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md).
+The transfer rules and change-recording process are described in [docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md). Significant decisions are recorded in [docs/DECISION_LOG.md](docs/DECISION_LOG.md).
 
 ## Project status
 
