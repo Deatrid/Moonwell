@@ -1,0 +1,117 @@
+# Decision log
+
+This log records why Moonwell is structured as it is, which neutral requirements led to each decision, and where the decision is implemented.
+
+## Record-keeping rules
+
+- Every significant decision receives a permanent identifier: `MW-DEC-NNN`.
+- New records are created before implementation or when the corresponding specification is approved.
+- Each record states the context, neutral requirement, decision, affected files, and validation method.
+- Unknown historical details must remain marked as unknown. Do not retroactively invent dates, authors, discussions, or tests.
+- When a decision changes, preserve the old record and create a new one that supersedes it.
+- Specific references, links, screenshots, and notes about distinctive source details stay in the Dirty Room. This log contains only independently phrased requirements and Moonwell decisions.
+
+### Record types
+
+- **Retrospective baseline** — a summary reconstructed from existing files and repository history. It does not prove when or how the original decision was made.
+- **Current decision** — a decision recorded before implementation or when its specification is approved.
+
+---
+
+## Baseline decisions
+
+The following records were added on 2026-12-05 while documenting the repository's existing state. The original decision dates were not recorded. These entries describe the observable project baseline; they do not reconstruct undocumented discussions.
+
+### MW-DEC-001 — Project purpose and boundaries
+
+- **Type:** retrospective baseline
+- **Original decision date:** unknown
+- **Context:** small applications need clear starting points for layout and interaction, but do not necessarily need a full UI framework.
+- **Neutral requirement:** provide compact, adaptable interface concepts without coupling them to a specific JavaScript framework.
+- **Decision:** Moonwell is a collection of reusable UI concepts and a pattern demo, not a production-ready component package.
+- **Basis:** the purpose and scope described in `README.md` and `docs/PROJECT_BRIEF.md`.
+- **Implementation:** `index.html`, `styles.css`, `app.js`, `docs/CONCEPTS.md`.
+- **Validation:** compare new features with the project purpose and non-goals before adding them.
+- **Historical note:** no separate record of the original discussion is available.
+
+### MW-DEC-002 — Five baseline interface areas
+
+- **Type:** retrospective baseline
+- **Original decision date:** unknown
+- **Context:** the demo needs a small but varied set of common tasks.
+- **Neutral requirement:** demonstrate application overview, preference configuration, collection management, entry editing, and feedback.
+- **Decision:** use five concepts — Overview, Settings, Library, Workspace, and Dialogs.
+- **Basis:** the concept descriptions and matching sections in the current demo.
+- **Implementation:** `index.html`, `app.js`, `docs/CONCEPTS.md`.
+- **Validation:** each concept must demonstrate a distinct task and predictable behaviour; add new areas only when a separate user task justifies them.
+- **Historical note:** the original comparison of alternatives was not preserved.
+
+### MW-DEC-003 — Restrained, original visual system
+
+- **Type:** retrospective baseline
+- **Original decision date:** unknown
+- **Context:** visual styling should support hierarchy and orientation without obstructing work.
+- **Neutral requirement:** create a coherent appearance using colour, typography, spacing, geometry, and original iconography.
+- **Decision:** use flat surfaces, a limited palette, repeatable spacing and radius scales, system typography, and simple original SVG forms; avoid simulated materials and decorative effects without a functional reason.
+- **Basis:** `docs/TOKENS.md`, `docs/DESIGN_PRINCIPLES.md`, and the current styles.
+- **Implementation:** `styles.css` and inline SVG artwork in `index.html`.
+- **Validation:** assess each element by whether it clarifies hierarchy, state, or action.
+- **Historical note:** the exact history of individual token choices was not recorded.
+
+### MW-DEC-004 — Minimal technology stack
+
+- **Type:** retrospective baseline
+- **Original decision date:** unknown
+- **Context:** at the concept-validation stage, a complex build pipeline and runtime dependencies provide little value.
+- **Neutral requirement:** the demo should run locally, remain easy to inspect, and require no package installation.
+- **Decision:** use plain HTML, CSS, and JavaScript with no build step or external runtime libraries.
+- **Basis:** the README run instructions and current source files.
+- **Implementation:** `index.html`, `styles.css`, `app.js`.
+- **Validation:** run through a local HTTP server; document the need, source, and licence of any future dependency.
+- **Historical note:** comparisons with alternative stacks are not recorded in the repository.
+
+### MW-DEC-005 — Russian primary language and en-US secondary localisation
+
+- **Type:** retrospective baseline
+- **Original decision date:** unknown
+- **Context:** the documentation and demo should be available in the project's primary language and an additional language.
+- **Neutral requirement:** support Russian and English localisation without maintaining separate implementations.
+- **Decision:** Russian (`ru`) is the primary language; US English (`en-US`) is the secondary locale.
+- **Basis:** `README.md`, `README.en-US.md`, `docs/LOCALIZATION.md`, and the locale selector implementation.
+- **Implementation:** `index.html`, `app.js`, and the `docs/` and `docs/en-US/` directories.
+- **Validation:** check labels, accessible names, messages, search, and dynamically added entries in both locales.
+- **Historical note:** the reasons for choosing these languages were not documented separately.
+
+### MW-DEC-006 — Preserve the baseline history and separate future changes
+
+- **Type:** retrospective baseline
+- **Decision documented:** 2026-12-05
+- **Context:** the repository's first commit, `bba06b866ae0a35dabe515eeb9df8fba3f985711`, added documentation and implementation together. That history cannot prove that the original specifications were committed separately before the code.
+- **Neutral requirement:** future changes should make the path from requirement to decision, and from decision to implementation, traceable.
+- **Decision:** do not rewrite the original history or describe it as more detailed than it is. From this workflow onward, record the neutral specification and decision-log entry in a separate commit, then add the implementation in a separate commit that references the decision ID.
+- **Basis:** the available Git history and current repository structure.
+- **Process implementation:** the rules in `docs/CLEAN_ROOM.md` and this log.
+- **Validation:** each significant implementation must have a preceding or explicitly associated decision ID and a separate implementation commit.
+- **Historical note:** separation of the initial development cannot be established retroactively. This limitation remains part of the repository history.
+
+---
+
+## Template for a new record
+
+Copy this template and assign the next available ID.
+
+```markdown
+### MW-DEC-NNN — Short title
+
+- **Type:** current decision
+- **Decision date:** YYYY-MM-DD
+- **Context:** the user or technical problem to solve.
+- **Neutral requirement:** what the system must do, without reference to another implementation.
+- **Options considered:** only options that were actually discussed; say so when none were.
+- **Decision:** the selected option and why.
+- **Basis:** original observations, user requirements, standards, or permitted sources.
+- **Implementation:** files and commits that implement the decision.
+- **Validation:** acceptance criteria and checks performed.
+- **Provenance:** where the requirements came from; do not move links to specific references into the Clean Room.
+```
+
