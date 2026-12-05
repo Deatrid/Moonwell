@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Decision log
 
 This log records why Moonwell is structured as it is, which neutral requirements led to each decision, and where the decision is implemented.
@@ -106,6 +108,20 @@ The following records were added on 2026-12-05 while documenting the repository'
 - **Implementation:** `README.md`, `README.en-US.md`, `docs/DESIGN_PRINCIPLES.md`, `docs/en-US/DESIGN_PRINCIPLES.md`, `docs/CLEAN_ROOM.md`, and `docs/en-US/CLEAN_ROOM.md`.
 - **Validation:** a search of the current default-branch contents for the previously named references returned no matches.
 - **Historical note:** this removes the details from current documents, not from old commits. Purging the entire history would require a separately coordinated Git-history rewrite and remote-branch update; that was not performed as part of this change.
+
+
+### MW-DEC-008 — One licence for original project materials
+
+- **Type:** current decision
+- **Decision date:** 2026-12-05
+- **Context:** the project needs clear and consistent terms for using, modifying, and distributing its original code and documentation.
+- **Neutral requirement:** grant users the rights to use, study, modify, and distribute original Moonwell materials while preserving copyleft terms for distributed derivative works.
+- **Options considered:** the selected option is GNU GPL version 3 or any later version. Other options were not recorded as formally compared in this decision.
+- **Decision:** license all original Moonwell materials under the GNU General Public License v3.0 or later; SPDX: `GPL-3.0-or-later`.
+- **Basis:** the project owner's explicit choice on 2026-12-05.
+- **Implementation:** root `LICENSE`; README licence sections; SPDX identifiers in source files and documentation.
+- **Validation:** check that the complete licence text is present, SPDX identifiers are consistent, and README wording matches. Identify third-party material separately and do not include it under the project licence without the necessary rights.
+- **Note:** this decision applies only to material owned by the Moonwell rights holder or material they are authorized to license. Adding a licence notice does not change rights in third-party material.
 
 ---
 
