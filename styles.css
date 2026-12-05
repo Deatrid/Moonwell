@@ -270,3 +270,30 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Language selection */
+.language-control {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.language-control select {
+  min-height: 32px;
+  max-width: 142px;
+  padding: 0 26px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.language-control select:focus-visible {
+  outline: 3px solid rgba(82, 107, 85, .28);
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .language-control select { min-height: 30px; max-width: 116px; padding-left: 7px; font-size: 9px; }
+}

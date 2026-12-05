@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f2eb">
-  <meta name="description" content="Moonwell — a small collection of practical, restrained UI concepts.">
-  <title>Moonwell — UI concepts</title>
+  <meta name="description" content="Moonwell — небольшая коллекция практичных и лаконичных концептов интерфейсов.">
+  <title>Moonwell — концепты интерфейсов</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#overview" aria-label="Moonwell home" data-home-link>
@@ -29,8 +29,15 @@
         <span class="status-dot" aria-hidden="true"></span>
         <span>Reference demo</span>
         <span class="topbar-divider" aria-hidden="true"></span>
-        <span class="version-label">0.1 · CONCEPT</span>
+        <span class="version-label">0.1 · КОНЦЕПТ</span>
       </div>
+      <label class="language-control" for="language-select">
+        <span class="sr-only" id="language-label">Язык интерфейса</span>
+        <select id="language-select" aria-labelledby="language-label">
+          <option value="ru">Русский</option>
+          <option value="en-US">English (US)</option>
+        </select>
+      </label>
     </header>
 
     <div class="app-layout">
@@ -187,7 +194,7 @@
                 <div class="dialog-symbol" aria-hidden="true">?</div>
                 <h2>Remove this entry?</h2>
                 <p>This action removes the entry from the collection. You can cancel and keep it as it is.</p>
-                <div class="dialog-actions"><button class="button button-secondary" type="button" data-toast="Nothing was changed.">Cancel</button><button class="button button-danger" type="button" data-toast="This is a demo. No entry was removed.">Remove entry</button></div>
+                <div class="dialog-actions"><button class="button button-secondary" type="button" data-toast="cancel">Cancel</button><button class="button button-danger" type="button" data-toast="remove">Remove entry</button></div>
               </div>
             </article>
             <article class="panel feedback-panel">
