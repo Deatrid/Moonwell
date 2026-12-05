@@ -1,4 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Deatrid -->
+<!-- Modified by Deatrid on 2026-12-05 -->
 
 # Decision log
 
@@ -122,6 +124,31 @@ The following records were added on 2026-12-05 while documenting the repository'
 - **Implementation:** root `LICENSE`; README licence sections; SPDX identifiers in source files and documentation.
 - **Validation:** check that the complete licence text is present, SPDX identifiers are consistent, and README wording matches. Identify third-party material separately and do not include it under the project licence without the necessary rights.
 - **Note:** this decision applies only to material owned by the Moonwell rights holder or material they are authorized to license. Adding a licence notice does not change rights in third-party material.
+
+
+### MW-DEC-009 — Copyright notices and modification date
+
+- **Type:** current decision
+- **Decision date:** 2026-12-05
+- **Context:** SPDX was already declared, but the project had no separate copyright notice or explicit modification notice for the current version.
+- **Neutral requirement:** maintained source files must state copyright and licence information; the modified version must identify the modification and date.
+- **Decision:** add Copyright (C) 2026 Deatrid, SPDX-License-Identifier: GPL-3.0-or-later, and Modified by Deatrid on 2026-12-05 to maintained source and documentation; create COPYRIGHT.md and CHANGELOG.md; add a visible LICENSE link to the demo.
+- **Basis:** the repository owner and commit author appear as Deatrid. This supports the chosen identifier but is not an independent legal determination of ownership. Correct the notices before distribution if the rights holder differs.
+- **Implementation:** root READMEs, COPYRIGHT.md, CHANGELOG.md, demo source, and documentation.
+- **Validation:** automated checks for SPDX, copyright, and date notices; manual review of the visible LICENSE link in the UI.
+- **Qualification:** this decision does not change rights in third-party materials.
+
+### MW-DEC-010 — Asset provenance register and automated checks
+
+- **Type:** current decision
+- **Decision date:** 2026-12-05
+- **Context:** earlier documentation contained neither an inventory of existing SVGs nor automated checks for basic licensing metadata.
+- **Neutral requirement:** record the provenance of every asset and validate metadata, licence consistency, and accidental external runtime references.
+- **Decision:** create bilingual registers at docs/ASSET_PROVENANCE.md and docs/en-US/ASSET_PROVENANCE.md; assign stable IDs to the six SVGs; add scripts/check_project.py and a GitHub Actions workflow.
+- **Basis:** an inventory of index.html on 2026-12-05 and the need for repeatable checks.
+- **Implementation:** the registers, index.html, scripts/check_project.py, and .github/workflows/validate.yml.
+- **Validation:** python3 scripts/check_project.py locally and through GitHub Actions on pushes and pull requests.
+- **Provenance qualification:** the available history does not establish the author or source of the six existing SVGs. The register leaves them as “verification required”; the absence of an external source link is not proof of original authorship.
 
 ---
 

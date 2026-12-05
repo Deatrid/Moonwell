@@ -1,4 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Deatrid -->
+<!-- Modified by Deatrid on 2026-12-05 -->
 
 # Independent implementation policy (Clean Room)
 
@@ -80,6 +82,14 @@ The current prototype declares no external images, fonts, icons, textures, or ru
 - where it is used in the repository.
 
 Do not add material while its origin, licence, or permission remains unclear.
+
+## 7. Asset register and change validation
+
+Every non-text asset, including inline SVG, must be recorded in docs/en-US/ASSET_PROVENANCE.md with its source or independent-creation method, author / rights holder, licence or permission, date, use location, and attribution. Unknown details must be stated.
+
+Before distribution, verify SPDX, copyright and modification-date notices; preservation of the complete LICENSE; a successful run of python3 scripts/check_project.py; passing GitHub Actions; and exact implementation SHAs in the decision log.
+
+Automated checks do not establish authorship, validate every possible licence combination, or replace manual review. Do not release assets marked “verification required” without rights-holder confirmation or replacement.
 
 ## 6. Limitations of this workflow
 
