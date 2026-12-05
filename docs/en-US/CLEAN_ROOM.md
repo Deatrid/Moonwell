@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Independent implementation policy (Clean Room)
 
 This repository is the workspace for independently designing and implementing Moonwell. Research into specific products, games, screens, and other references stays in the separate Dirty Room workspace. What crosses the boundary is not research material, but only neutrally phrased requirements and Moonwell's own decisions.
