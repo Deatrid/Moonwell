@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="Moonwell — a small collection of practical, restrained UI concepts.">
+  <title>Moonwell — UI concepts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Moonwell home" data-home-link>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M21.9 5.7a11.5 11.5 0 1 0 4.4 19.1A12.2 12.2 0 0 1 21.9 5.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M5.2 26.1h21.6M9 22.2h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Moonwell</span>
+          <span class="brand-subtitle">UI CONCEPTS</span>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Reference demo</span>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <span class="version-label">0.1 · CONCEPT</span>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Concept navigation">
+        <div class="sidebar-heading">CONCEPTS</div>
+        <nav class="concept-nav">
+          <button class="nav-item is-active" type="button" data-view="overview" aria-current="page">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg></span>
+            <span>Overview</span><span class="nav-index">01</span>
+          </button>
+          <button class="nav-item" type="button" data-view="settings">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="9" cy="15" r="1.7"/></svg></span>
+            <span>Settings</span><span class="nav-index">02</span>
+          </button>
+          <button class="nav-item" type="button" data-view="library">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4.5h5l1.5 2H17v9.8a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 16.3V4.5Z"/><path d="M3 7h14"/></svg></span>
+            <span>Library</span><span class="nav-index">03</span>
+          </button>
+          <button class="nav-item" type="button" data-view="workspace">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 3.5h8l4 4v9A1.5 1.5 0 0 1 14.5 18h-10A1.5 1.5 0 0 1 3 16.5v-11A2 2 0 0 1 5 3.5Z"/><path d="M12 3.8v4h4M6 11h7M6 14h7"/></svg></span>
+            <span>Workspace</span><span class="nav-index">04</span>
+          </button>
+          <button class="nav-item" type="button" data-view="dialogs">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 3v-3.2a1.5 1.5 0 0 1-1.5-1.5v-7.8Z"/><path d="M6.5 7h7M6.5 10h4.5"/></svg></span>
+            <span>Dialogs</span><span class="nav-index">05</span>
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-mark" aria-hidden="true">✦</span>
+          <p>Quiet structure.<br>Clear purpose.</p>
+        </div>
+        <div class="sidebar-footer">MOONWELL / 2026</div>
+      </aside>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <section class="view is-visible" id="view-overview" data-view-panel="overview" aria-labelledby="page-title-overview">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">CONCEPT 01 <span>·</span> OVERVIEW</p>
+              <h1 id="page-title-overview">A clear view of things.</h1>
+              <p class="page-description">A compact dashboard for status, recent activity, and the next useful action.</p>
+            </div>
+            <span class="page-symbol" aria-hidden="true">01</span>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel welcome-panel">
+              <div class="panel-kicker">YOUR WORKSPACE</div>
+              <h2>Good to see you.</h2>
+              <p>Keep the essentials close. Leave the rest out of the way.</p>
+              <button class="button button-primary" type="button" data-go="library">Open library <span aria-hidden="true">→</span></button>
+              <span class="welcome-orbit" aria-hidden="true"><span></span></span>
+            </article>
+
+            <article class="panel metric-panel">
+              <div class="panel-topline"><span class="panel-label">SAVED ENTRIES</span><span class="metric-icon" aria-hidden="true">⌂</span></div>
+              <div class="metric-value">12</div>
+              <p class="metric-caption">Across 3 collections</p>
+              <div class="meter"><span style="width: 68%"></span></div>
+              <div class="meter-caption"><span>Collection space</span><strong>68%</strong></div>
+            </article>
+
+            <article class="panel activity-panel">
+              <div class="panel-heading-row"><div><div class="panel-label">RECENT ACTIVITY</div><h2>Recent notes</h2></div><span class="quiet-count">03</span></div>
+              <ul class="activity-list">
+                <li><span class="activity-marker marker-green"></span><span class="activity-copy"><strong>Workspace notes</strong><small>Collection updated</small></span><time datetime="2026-12-05">Today</time></li>
+                <li><span class="activity-marker marker-gold"></span><span class="activity-copy"><strong>North path</strong><small>New entry saved</small></span><time datetime="2026-12-04">Yesterday</time></li>
+                <li><span class="activity-marker marker-blue"></span><span class="activity-copy"><strong>Quiet settings</strong><small>Preferences changed</small></span><time datetime="2026-12-02">2 days ago</time></li>
+              </ul>
+              <button class="text-button" type="button" data-go="library">View all entries <span aria-hidden="true">→</span></button>
+            </article>
+
+            <article class="panel next-panel">
+              <div class="next-number">NEXT STEP</div>
+              <div class="next-content"><span class="next-icon" aria-hidden="true">✧</span><div><h2>Make a small note.</h2><p>Capture one useful detail while it is fresh.</p></div></div>
+              <button class="button button-secondary" type="button" data-go="workspace">Open workspace</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings" data-view-panel="settings" aria-labelledby="page-title-settings" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">CONCEPT 02 <span>·</span> PREFERENCES</p><h1 id="page-title-settings">Make it feel right.</h1><p class="page-description">A settings layout built around clear labels, short explanations, and familiar controls.</p></div>
+            <span class="page-symbol" aria-hidden="true">02</span>
+          </div>
+          <div class="settings-layout">
+            <article class="panel settings-panel">
+              <div class="section-heading"><div><div class="panel-label">DISPLAY</div><h2>Appearance</h2></div><span class="section-mark" aria-hidden="true">◐</span></div>
+              <div class="setting-row"><div class="setting-copy"><strong>Compact spacing</strong><p>Reduce the space between interface elements.</p></div><label class="switch"><input type="checkbox" id="compact-toggle"><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Compact spacing</span></label></div>
+              <div class="setting-row"><div class="setting-copy"><strong>Motion effects</strong><p>Use small transitions for navigation and feedback.</p></div><label class="switch"><input type="checkbox" id="motion-toggle" checked><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Motion effects</span></label></div>
+              <div class="setting-row setting-row-select"><div class="setting-copy"><strong>Accent tone</strong><p>Choose a quiet highlight color.</p></div><select id="accent-select" aria-label="Accent tone"><option value="moss">Moss</option><option value="river">River</option><option value="clay">Clay</option></select></div>
+            </article>
+            <article class="panel settings-panel">
+              <div class="section-heading"><div><div class="panel-label">BEHAVIOUR</div><h2>Workspace</h2></div><span class="section-mark" aria-hidden="true">⌘</span></div>
+              <div class="setting-row"><div class="setting-copy"><strong>Confirm before removing</strong><p>Ask before an entry is permanently removed.</p></div><label class="switch"><input type="checkbox" id="confirm-toggle" checked><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Confirm before removing</span></label></div>
+              <div class="setting-row setting-row-select"><div class="setting-copy"><strong>Jump to section</strong><p>Open another section of the concept demo.</p></div><select id="default-view"><option value="overview">Overview</option><option value="library">Library</option><option value="workspace">Workspace</option></select></div>
+              <div class="settings-footnote"><span class="info-mark" aria-hidden="true">i</span><span>Preferences in this demo are temporary and reset when the page reloads.</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-library" data-view-panel="library" aria-labelledby="page-title-library" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">CONCEPT 03 <span>·</span> COLLECTION</p><h1 id="page-title-library">A place for useful things.</h1><p class="page-description">A simple collection view with search, filters, and clear item actions.</p></div>
+            <span class="page-symbol" aria-hidden="true">03</span>
+          </div>
+          <div class="library-toolbar">
+            <label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search entries…" autocomplete="off"><span class="sr-only">Search entries</span></label>
+            <div class="filter-group" role="group" aria-label="Filter entries">
+              <button class="filter-chip is-selected" type="button" data-filter="all" aria-pressed="true">All <span>4</span></button>
+              <button class="filter-chip" type="button" data-filter="notes" aria-pressed="false">Notes</button>
+              <button class="filter-chip" type="button" data-filter="tools" aria-pressed="false">Tools</button>
+            </div>
+            <button class="button button-primary add-button" type="button" id="add-entry-button"><span aria-hidden="true">＋</span> New entry</button>
+          </div>
+          <div class="library-grid" id="library-grid">
+            <article class="library-card" data-category="notes" data-search="north path field note direction route"><div class="card-top"><span class="entry-symbol symbol-leaf" aria-hidden="true">✳</span><span class="entry-type">NOTE</span></div><h2>North path</h2><p>A short field note about the quiet route beyond the old bridge.</p><div class="card-bottom"><span>Updated today</span><button type="button" class="card-action" aria-label="Open North path" data-entry="North path">↗</button></div></article>
+            <article class="library-card" data-category="tools" data-search="task timer focus utility tool"><div class="card-top"><span class="entry-symbol symbol-clock" aria-hidden="true">◷</span><span class="entry-type">TOOL</span></div><h2>Focus timer</h2><p>A small routine for keeping one task in view at a time.</p><div class="card-bottom"><span>Updated yesterday</span><button type="button" class="card-action" aria-label="Open Focus timer" data-entry="Focus timer">↗</button></div></article>
+            <article class="library-card" data-category="notes" data-search="color notes moss river clay palette"><div class="card-top"><span class="entry-symbol symbol-palette" aria-hidden="true">◌</span><span class="entry-type">NOTE</span></div><h2>Color notes</h2><p>A restrained set of natural tones for a calm workspace.</p><div class="card-bottom"><span>Updated Dec 02</span><button type="button" class="card-action" aria-label="Open Color notes" data-entry="Color notes">↗</button></div></article>
+            <article class="library-card" data-category="tools" data-search="checklist launch release project steps"><div class="card-top"><span class="entry-symbol symbol-check" aria-hidden="true">✓</span><span class="entry-type">TOOL</span></div><h2>Release checklist</h2><p>A short, repeatable check before sharing a new build.</p><div class="card-bottom"><span>Updated Nov 28</span><button type="button" class="card-action" aria-label="Open Release checklist" data-entry="Release checklist">↗</button></div></article>
+          </div>
+          <p class="empty-state" id="library-empty" hidden>No entries match this search. Try another term or clear the filter.</p>
+        </section>
+
+        <section class="view" id="view-workspace" data-view-panel="workspace" aria-labelledby="page-title-workspace" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">CONCEPT 04 <span>·</span> EDITOR</p><h1 id="page-title-workspace">A quiet place to work.</h1><p class="page-description">A focused form keeps the task small, understandable, and easy to finish.</p></div>
+            <span class="page-symbol" aria-hidden="true">04</span>
+          </div>
+          <div class="workspace-layout">
+            <form class="panel editor-panel" id="entry-form">
+              <div class="section-heading"><div><div class="panel-label">NEW ENTRY</div><h2>Entry details</h2></div><span class="draft-label">DRAFT</span></div>
+              <label class="field-label" for="entry-title">Title <span>Required</span></label>
+              <input class="text-input" id="entry-title" name="title" type="text" maxlength="60" placeholder="Give this entry a name" required>
+              <label class="field-label" for="entry-type">Type</label>
+              <select class="text-input" id="entry-type" name="type"><option value="Note">Note</option><option value="Tool">Tool</option></select>
+              <label class="field-label" for="entry-description">Description</label>
+              <textarea class="text-input text-area" id="entry-description" name="description" rows="4" maxlength="240" placeholder="Add a short description (optional)"></textarea>
+              <div class="form-footer"><span class="form-hint">Keep it short. You can edit it later.</span><button class="button button-primary" type="submit">Save entry <span aria-hidden="true">→</span></button></div>
+            </form>
+            <aside class="panel guidance-panel"><span class="guidance-icon" aria-hidden="true">✧</span><div class="panel-label">A SMALL REMINDER</div><h2>One thing at a time.</h2><p>Good forms ask only for what is needed right now. Optional detail should stay optional.</p><div class="guidance-rule"></div><span class="guidance-foot">MOONWELL / PATTERN 04</span></aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-dialogs" data-view-panel="dialogs" aria-labelledby="page-title-dialogs" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">CONCEPT 05 <span>·</span> FEEDBACK</p><h1 id="page-title-dialogs">Make actions clear.</h1><p class="page-description">Dialogs should explain the consequence, offer a safe exit, and make the next step obvious.</p></div>
+            <span class="page-symbol" aria-hidden="true">05</span>
+          </div>
+          <div class="dialog-demo-layout">
+            <article class="panel dialog-pattern-card">
+              <div class="panel-label">CONFIRMATION PATTERN</div>
+              <div class="sample-dialog">
+                <div class="dialog-symbol" aria-hidden="true">?</div>
+                <h2>Remove this entry?</h2>
+                <p>This action removes the entry from the collection. You can cancel and keep it as it is.</p>
+                <div class="dialog-actions"><button class="button button-secondary" type="button" data-toast="Nothing was changed.">Cancel</button><button class="button button-danger" type="button" data-toast="This is a demo. No entry was removed.">Remove entry</button></div>
+              </div>
+            </article>
+            <article class="panel feedback-panel">
+              <div class="panel-label">LIVE FEEDBACK</div>
+              <h2>Try a small notification.</h2>
+              <p>Success and status messages should be brief, specific, and non-blocking.</p>
+              <button class="button button-primary" type="button" id="show-toast-button">Show notification</button>
+              <div class="inline-example"><span class="inline-check" aria-hidden="true">✓</span><span><strong>Changes saved</strong><small>Your preferences are up to date.</small></span></div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="main-footer"><span>MOONWELL</span><span>Small patterns. Clear purpose.</span><span>INDEPENDENT CONCEPT</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="entry-dialog" id="entry-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close dialog" value="cancel">×</button></form>
+    <div class="dialog-symbol" aria-hidden="true">✧</div>
+    <p class="eyebrow">NEW COLLECTION ITEM</p>
+    <h2 id="dialog-title">Add an entry.</h2>
+    <p class="dialog-description">Give this item a short name. You can add more detail later.</p>
+    <label class="field-label" for="quick-entry-title">Title <span>Required</span></label>
+    <input class="text-input" id="quick-entry-title" type="text" maxlength="60" placeholder="Entry name">
+    <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancel-entry">Cancel</button><button class="button button-primary" type="button" id="confirm-entry">Create entry</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden><span class="toast-check" aria-hidden="true">✓</span><span id="toast-message">Saved.</span></div>
+</body>
+</html>
