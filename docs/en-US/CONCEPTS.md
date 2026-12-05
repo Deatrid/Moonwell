@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Interface concepts
 
 These concepts are small, repeatable starting points. They are not rigid templates; each should be adapted to the user's actual task and information structure.
