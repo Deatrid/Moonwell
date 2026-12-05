@@ -1,4 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Deatrid -->
+<!-- Modified by Deatrid on 2026-12-05 -->
 
 # Moonwell
 
@@ -62,6 +64,8 @@ moonwell/
 ├── styles.css
 ├── app.js
 ├── LICENSE
+├── COPYRIGHT.md
+├── CHANGELOG.en-US.md
 ├── README.md                 # Russian (primary)
 ├── README.en-US.md           # English (US)
 └── docs/
@@ -93,3 +97,12 @@ The transfer rules and change-recording process are described in [docs/CLEAN_ROO
 All original Moonwell materials — source code, HTML/CSS/JavaScript, original artwork, documentation, and specifications — are licensed under the **GNU General Public License v3.0 or any later version** (`GPL-3.0-or-later`). The complete licence text is provided in [LICENSE](LICENSE).
 
 Any third-party material added in the future must be clearly identified with its own copyright and licensing information. The project licence does not override separate rights in such material.
+
+
+## Copyright and modification notice
+
+Copyright (C) 2026 Deatrid.
+
+This version was modified by Deatrid on 2026-12-05. Git history has been preserved without rewriting. The changes are listed in CHANGELOG.en-US.md. Local checks run with python3 scripts/check_project.py and automatically through GitHub Actions.
+
+The demo displays a copyright, no-warranty, and GPL-3.0-or-later redistribution notice. The full licence text is linked in the page footer.

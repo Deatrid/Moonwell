@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 Deatrid */
+/* Modified by Deatrid on 2026-12-05 */
 
 :root {
   color-scheme: light;
@@ -129,6 +131,8 @@ h1 { margin-bottom: 9px; font-family: Georgia, "Times New Roman", serif; font-si
 .next-panel .button { align-self: flex-start; }
 .main-footer { display: flex; justify-content: space-between; gap: 15px; margin-top: auto; padding-top: 35px; color: #a0a69d; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
 .main-footer span:nth-child(2) { color: #8b9289; font-family: Georgia, "Times New Roman", serif; font-size: 11px; font-weight: 400; font-style: italic; letter-spacing: 0; }
+.main-footer #footer-legal { max-width: 54ch; color: #7d867d; font-size: 8px; font-weight: 500; line-height: 1.5; letter-spacing: 0; text-align: center; }
+.main-footer #footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 .settings-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .settings-panel { padding: 24px 25px 18px; }
@@ -260,6 +264,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   .next-panel { min-height: 190px; }
   .main-footer { padding-top: 28px; font-size: 7px; }
   .main-footer span:nth-child(2) { display: none; }
+  .main-footer #footer-legal { flex-basis: 100%; max-width: none; text-align: left; }
 }
 @media (max-width: 390px) {
   .brand-name { font-size: 19px; }
