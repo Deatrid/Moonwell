@@ -8,7 +8,7 @@ The visual direction takes broad inspiration from the atmosphere of classic fant
 
 > **Design principle:** useful first, quiet by default, distinctive through restraint.
 
-Русская версия: [README.ru.md](README.ru.md).
+Russian (primary): [README.md](README.md).
 
 ## What this repository is
 
@@ -33,6 +33,13 @@ The visual direction takes broad inspiration from the atmosphere of classic fant
 | Workspace | A focused edit form with a small number of fields and one clear primary action. |
 | Dialogs | Confirmation and creation patterns with visible, reversible actions. |
 
+## Languages
+
+- **Russian (ru)** is the primary project language.
+- **English (US) (en-US)** is available as an additional locale.
+- The demo language selector remembers your choice in the browser.
+- Russian documentation is in `docs/`; English documentation is in `docs/en-US/`.
+
 ## Run the demo
 
 The demo is plain HTML, CSS, and JavaScript. It has no build step and no external dependencies.
@@ -52,15 +59,11 @@ moonwell/
 ├── index.html
 ├── styles.css
 ├── app.js
-├── docs/
-│   ├── ACCESSIBILITY.md
-│   ├── CLEAN_ROOM.md
-│   ├── CONCEPTS.md
-│   ├── DESIGN_PRINCIPLES.md
-│   ├── PROJECT_BRIEF.md
-│   ├── ROADMAP.md
-│   └── TOKENS.md
-└── README.md
+├── README.md                 # Russian (primary)
+├── README.en-US.md           # English (US)
+└── docs/
+    ├── *.md                  # Russian (primary)
+    └── en-US/                # English (US) translations
 ```
 
 ## Design priorities
