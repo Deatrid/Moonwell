@@ -61,6 +61,7 @@ moonwell/
 ├── index.html
 ├── styles.css
 ├── app.js
+├── LICENSE
 ├── README.md                 # Russian (primary)
 ├── README.en-US.md           # English (US)
 └── docs/
