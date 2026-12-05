@@ -94,6 +94,19 @@ The following records were added on 2026-12-05 while documenting the repository'
 - **Validation:** each significant implementation must have a preceding or explicitly associated decision ID and a separate implementation commit.
 - **Historical note:** separation of the initial development cannot be established retroactively. This limitation remains part of the repository history.
 
+
+### MW-DEC-007 — Remove source-specific references from current Clean Room documentation
+
+- **Type:** current decision
+- **Decision date:** 2026-12-05
+- **Context:** earlier versions of the README and design-principles document named specific works and assigned an exact percentage to their presumed influence. Those details belong to the research context and are not needed for independent implementation.
+- **Neutral requirement:** public Clean Room documentation must describe only requirements and visual qualities that make sense independently of any particular reference.
+- **Decision:** replace titles and specific ratios in the current branch with neutral language; keep details about specific references in the Dirty Room. Do not rewrite old commits: earlier document versions remain accessible in Git history and are not the current specification.
+- **Basis:** the boundary between research and independent implementation established by the Clean Room policy.
+- **Implementation:** `README.md`, `README.en-US.md`, `docs/DESIGN_PRINCIPLES.md`, `docs/en-US/DESIGN_PRINCIPLES.md`, `docs/CLEAN_ROOM.md`, and `docs/en-US/CLEAN_ROOM.md`.
+- **Validation:** a search of the current default-branch contents for the previously named references returned no matches.
+- **Historical note:** this removes the details from current documents, not from old commits. Purging the entire history would require a separately coordinated Git-history rewrite and remote-branch update; that was not performed as part of this change.
+
 ---
 
 ## Template for a new record
