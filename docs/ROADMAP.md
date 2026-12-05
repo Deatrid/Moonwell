@@ -1,42 +1,43 @@
-# Roadmap
+# Дорожная карта
 
-The roadmap is deliberately small. Moonwell should grow only when a real interface task exposes a missing pattern.
+Дорожная карта намеренно небольшая. Moonwell должен расти только тогда, когда реальная задача интерфейса показывает, что существующего паттерна не хватает.
 
-## Phase 0 — Establish direction
+## Этап 0 — Определить направление
 
-- [x] Define product purpose and non-goals.
-- [x] Establish the restrained visual direction.
-- [x] Build a dependency-free interactive reference demo.
-- [x] Document the initial concept set and design tokens.
-- [x] Record accessibility and clean-room boundaries.
+- [x] Определить назначение продукта и то, что не входит в его задачи.
+- [x] Сформировать сдержанное визуальное направление.
+- [x] Создать интерактивное демо без внешних зависимостей.
+- [x] Документировать начальный набор концептов и дизайн-токенов.
+- [x] Зафиксировать принципы доступности и границы Clean Room.
+- [x] Добавить русскую и английскую (США) локализации.
 
-## Phase 1 — Validate the concepts
+## Этап 1 — Проверить концепты
 
-- [ ] Use the patterns in at least one small real application.
-- [ ] Identify redundant elements and remove them.
-- [ ] Review keyboard and screen-reader behaviour with real assistive technology.
-- [ ] Check text and control contrast against WCAG criteria.
-- [ ] Decide whether the patterns should remain framework-agnostic or target a first implementation stack.
+- [ ] Использовать паттерны хотя бы в одном небольшом реальном приложении.
+- [ ] Найти повторяющиеся элементы и удалить лишнее.
+- [ ] Проверить работу с клавиатурой и экранным диктором на реальных вспомогательных технологиях.
+- [ ] Проверить контраст текста и элементов управления по критериям WCAG.
+- [ ] Решить, останутся ли паттерны независимыми от фреймворков или будут ориентированы на первый стек реализации.
 
-## Phase 2 — Extract reusable building blocks
+## Этап 2 — Выделить переиспользуемые блоки
 
-- [ ] Define a small component inventory based on validated patterns.
-- [ ] Specify component inputs, states, and interaction contracts.
-- [ ] Separate semantic tokens from component-specific styles.
-- [ ] Add examples and usage guidance for each stable component.
-- [ ] Add automated checks only where they provide meaningful coverage.
+- [ ] Определить небольшой перечень компонентов на основе проверенных паттернов.
+- [ ] Описать входные параметры, состояния и контракты взаимодействия компонентов.
+- [ ] Отделить семантические токены от стилей отдельных компонентов.
+- [ ] Добавить примеры и рекомендации по использованию каждого стабильного компонента.
+- [ ] Добавлять автоматические проверки только там, где они дают полезное покрытие.
 
-## Phase 3 — Package, only if needed
+## Этап 3 — Упаковать, только если возникнет необходимость
 
-- [ ] Choose a target ecosystem and build tool based on actual use.
-- [ ] Define versioning and compatibility policy.
-- [ ] Add package metadata and release workflow.
-- [ ] Select an open-source licence.
+- [ ] Выбрать целевую экосистему и инструмент сборки на основании реального использования.
+- [ ] Определить версионирование и политику совместимости.
+- [ ] Добавить метаданные пакета и процесс выпуска релизов.
+- [ ] Выбрать лицензию открытого исходного кода.
 
-## Out of scope unless a real need appears
+## За пределами проекта, пока нет реальной необходимости
 
-- Large component catalogues.
-- Theme builders and visual editors.
-- Procedural or generated textures.
-- Heavy animation systems.
-- Multiple framework adapters before one implementation is proven.
+- Большие каталоги компонентов.
+- Конструкторы тем и визуальные редакторы.
+- Процедурные или генерируемые текстуры.
+- Тяжёлые системы анимации.
+- Несколько адаптеров для фреймворков до проверки хотя бы одной реализации.

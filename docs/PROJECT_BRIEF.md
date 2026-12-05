@@ -1,56 +1,57 @@
-# Moonwell — project brief
+# Moonwell — описание проекта
 
-## Purpose
+## Назначение
 
-Moonwell is a small collection of reusable interface concepts for applications that value clarity over novelty. It helps a developer choose a sensible layout and interaction pattern without starting from a blank page.
+Moonwell — небольшая коллекция переиспользуемых концептов интерфейсов для приложений, в которых ясность важнее новизны. Она помогает разработчику выбрать разумную компоновку и паттерн взаимодействия вместо того, чтобы начинать с пустого экрана.
 
-## Product statement
+## Описание продукта
 
-A lightweight, framework-agnostic reference collection for functional, concise, comfortable, and simple interfaces.
+Лёгкая, не привязанная к фреймворку коллекция примеров для функциональных, лаконичных, удобных и простых интерфейсов.
 
-## Intended users
+## Для кого проект
 
-- Developers building small desktop, web, or utility applications.
-- Solo developers who want consistent interface patterns without adopting a large design system.
-- Contributors who prefer clear examples and written rules over elaborate mockups.
+- Для разработчиков небольших настольных, веб- и служебных приложений.
+- Для независимых разработчиков, которым нужны последовательные интерфейсные паттерны без внедрения большой дизайн-системы.
+- Для участников, предпочитающих понятные примеры и письменные правила сложным макетам.
 
-## Core values
+## Основные ценности
 
-1. **Useful before decorative.** Every visible element must support a task, communicate state, or improve orientation.
-2. **Simple before clever.** Prefer familiar controls and predictable behaviour.
-3. **Quiet by default.** Use a restrained palette, flat surfaces, and limited emphasis.
-4. **Small by design.** Keep concepts and components composable; avoid unnecessary abstraction.
-5. **Accessible by default.** Support keyboard use, visible focus, semantic markup, and reduced motion.
-6. **Independent implementation.** References inform high-level design qualities only; implementation and assets are original.
+1. **Сначала польза, затем декор.** Каждый видимый элемент должен помогать выполнить задачу, сообщать состояние или поддерживать ориентацию.
+2. **Сначала простота, затем изобретательность.** Предпочитайте знакомые элементы управления и предсказуемое поведение.
+3. **Спокойный вид по умолчанию.** Используйте сдержанную палитру, плоские поверхности и умеренные акценты.
+4. **Небольшой масштаб по замыслу.** Концепты и компоненты должны сочетаться между собой; избегайте ненужных абстракций.
+5. **Доступность по умолчанию.** Поддерживайте клавиатуру, видимый фокус, семантическую разметку и уменьшение движения.
+6. **Независимая реализация.** Референсы влияют только на общие качества дизайна; код и ресурсы создаются самостоятельно.
 
-## Scope for the first milestone
+## Объём первого этапа
 
-- A static, dependency-free concept gallery.
-- Five patterns: overview, settings, library, workspace/editor, and dialogs/feedback.
-- Shared visual tokens and component guidance.
-- Responsive layouts for narrow and wide screens.
-- Working sample interactions sufficient to evaluate each concept.
+- Статическая галерея концептов без внешних зависимостей.
+- Пять паттернов: обзор, настройки, библиотека, рабочая область/редактор и диалоги/обратная связь.
+- Общие визуальные токены и рекомендации по компонентам.
+- Адаптивная компоновка для узких и широких экранов.
+- Работающие демонстрационные взаимодействия, достаточные для оценки каждого концепта.
+- Русская и английская (США) локализации интерфейса и документации.
 
-## Non-goals
+## Что не входит в задачи
 
-- A production-ready component framework.
-- A specific framework integration (React, Vue, Svelte, etc.).
-- User accounts, remote data, persistence, routing, or backend services.
-- Detailed game-inspired skins, textures, shader effects, or 3D UI.
-- Pixel-perfect recreation of any reference game.
+- Готовый для промышленного использования компонентный фреймворк.
+- Интеграция с конкретным фреймворком (React, Vue, Svelte и т. п.).
+- Учётные записи, удалённые данные, сохранение состояния, маршрутизация или серверные службы.
+- Детализированные игровые темы, текстуры, шейдерные эффекты или трёхмерный интерфейс.
+- Пиксельное воспроизведение любой игры-референса.
 
-## Definition of done for a concept
+## Критерии готовности концепта
 
-A concept is ready when:
+Концепт готов, когда:
 
-- Its primary task is clear from the page title and structure.
-- The main action is visually distinct and labelled.
-- Controls have a clear state and sensible behaviour.
-- The layout remains usable at mobile widths.
-- Keyboard focus is visible and controls are operable without a pointer.
-- The concept works without external assets or runtime dependencies.
-- Decorative details can be removed without changing the interaction model.
+- Основная задача ясна из заголовка и структуры страницы.
+- Главное действие визуально различимо и подписано.
+- Элементы управления имеют понятное состояние и предсказуемое поведение.
+- Компоновка остаётся удобной на мобильных экранах.
+- Клавиатурный фокус виден, а элементы доступны без указателя.
+- Концепт работает без внешних ресурсов и runtime-зависимостей.
+- Декоративные детали можно удалить, не меняя модель взаимодействия.
 
-## Current status
+## Текущее состояние
 
-The repository contains a first visual and interaction prototype. The patterns and tokens are proposals, not a stable public API. Future work should validate them against real small applications before extracting a reusable package.
+В репозитории находится первый визуальный и интерактивный прототип. Паттерны и токены являются предложениями, а не стабильным публичным API. Перед выделением переиспользуемого пакета будущие версии должны проверить их на реальных небольших приложениях.

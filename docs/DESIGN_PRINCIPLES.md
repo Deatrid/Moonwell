@@ -1,90 +1,90 @@
-# Design principles
+# Принципы дизайна
 
-Moonwell uses a restrained visual language with a subtle classic-fantasy atmosphere. The influence of *Ocarina of Time* and *Majora's Mask* is intentionally indirect: mood, natural colour relationships, clear object silhouettes, quiet monumentality, and the contrast between calm and unusual spaces.
+Moonwell использует сдержанный визуальный язык с лёгкой атмосферой классического фэнтези. Влияние Ocarina of Time и Majora’s Mask намеренно косвенное: настроение, природные цветовые сочетания, чёткие силуэты объектов, спокойная монументальность и контраст между тихими и необычными пространствами.
 
-The proposed mood balance is approximately **70% Ocarina of Time and 30% Majora’s Mask**. This is a creative direction, not a measured rule: the first reference contributes the calm, grounded fantasy foundation; the second contributes a smaller amount of twilight mood, unusual accents, and expressive symbolism. The goal is not to make modern interfaces look old. The goal is to make practical interfaces feel considered and memorable without sacrificing usability.
+Предлагаемый баланс настроения — примерно **70% Ocarina of Time и 30% Majora’s Mask**. Это художественный ориентир, а не измеряемое правило: первая игра задаёт спокойную и основательную фэнтезийную базу, вторая добавляет немного сумеречного настроения, необычных акцентов и выразительной символики. Цель — не состарить современные интерфейсы, а сделать практичные интерфейсы продуманными и запоминающимися, не жертвуя удобством.
 
-## 1. Function comes first
+## 1. Функция важнее оформления
 
-- Start each screen with one primary user task.
-- Give the page a clear title and a short explanation only when it helps.
-- Keep the primary action easy to find.
-- Use secondary actions with less visual weight.
-- Do not add decorative UI that competes with task completion.
+- Начинайте каждый экран с одной основной задачи пользователя.
+- Используйте понятный заголовок и короткое пояснение только тогда, когда они помогают.
+- Основное действие должно легко находиться.
+- Второстепенные действия должны иметь меньший визуальный вес.
+- Не добавляйте декоративные элементы интерфейса, мешающие выполнению задачи.
 
-## 2. Be concise
+## 2. Лаконичность
 
-- Prefer short labels and direct language.
-- Avoid repeating the same information in headings, badges, helper text, and buttons.
-- Ask for the minimum information needed at the current step.
-- Keep optional fields clearly optional.
-- Prefer progressive disclosure to showing every setting at once.
+- Предпочитайте короткие подписи и прямые формулировки.
+- Не повторяйте одну информацию в заголовках, бейджах, пояснениях и кнопках.
+- Запрашивайте минимум данных, необходимых на текущем шаге.
+- Ясно обозначайте необязательные поля.
+- Предпочитайте постепенное раскрытие дополнительных настроек одновременному показу всего содержимого.
 
-## 3. Keep surfaces flat and quiet
+## 3. Спокойные плоские поверхности
 
-Use solid fills, borders, spacing, and typography to separate content. A restrained shadow may indicate elevation when necessary, but it must not become a visual style in itself.
+Разделяйте содержимое сплошными заливками, границами, отступами и типографикой. Сдержанная тень допустима, когда она действительно обозначает уровень поверхности, но не должна становиться самостоятельным стилем.
 
-**Do not use:**
+**Не используйте:**
 
-- Generated, procedural, or noise-based textures.
-- Fake stone, wood, parchment, leather, or fabric surfaces.
-- Busy backgrounds, ornamental wallpaper, or repeated decorative patterns.
-- Heavy gradients, glow, bevels, or faux-3D controls.
-- Animation whose only purpose is spectacle.
-- Excessive frames, borders, icons, or ornamental separators.
+- Сгенерированные, процедурные текстуры и текстуры с шумом.
+- Имитацию камня, дерева, пергамента, кожи или ткани.
+- Перегруженные фоны, декоративные обои и повторяющиеся узоры.
+- Тяжёлые градиенты, свечение, фаски и псевдообъёмные элементы управления.
+- Анимацию, которая нужна только ради зрелищности.
+- Избыточные рамки, границы, иконки и декоративные разделители.
 
-A flat colour is preferable to a simulated material. An ordinary border is preferable to an illustrated frame.
+Плоский цвет предпочтительнее имитации материала. Обычная граница предпочтительнее иллюстрированной рамки.
 
-## 4. Use references as atmosphere, not templates
+## 4. Референсы — источник атмосферы, а не шаблоны
 
-Broad qualities worth carrying forward:
+Общие качества, которые можно перенести:
 
-- A natural, grounded palette with restrained warm and cool accents.
-- Clear silhouettes and recognisable symbols.
-- Calm composition with occasional distinctive focal points.
-- A sense of order, place, and quiet mystery.
-- Contrast between open, calm areas and more expressive accents.
+- Естественная, основательная палитра со сдержанными тёплыми и холодными акцентами.
+- Чёткие силуэты и узнаваемые символы.
+- Спокойная композиция с редкими выразительными акцентами.
+- Ощущение порядка, места и тихой загадочности.
+- Контраст открытых, спокойных областей и более выразительных акцентов.
 
-Do not reproduce a game menu, inventory arrangement, HUD, map, character, mask, logo, emblem, texture, sound, or other recognisable game asset. Do not use extracted screenshots as project assets.
+Не воспроизводите игровые меню, расположение инвентаря, HUD, карты, персонажей, маски, логотипы, эмблемы, текстуры, звуки и другие узнаваемые игровые материалы. Не используйте извлечённые скриншоты как ресурсы проекта.
 
-## 5. Build a small visual vocabulary
+## 5. Небольшой визуальный словарь
 
-- Use one primary accent and a small set of semantic accents.
-- Reserve decorative or display typography for short headings.
-- Keep body text and controls highly readable.
-- Prefer original line icons with simple geometry.
-- Use spacing and alignment before adding another divider or card.
-- Use a consistent radius scale and border treatment.
+- Используйте один основной акцент и небольшое количество семантических акцентов.
+- Оставляйте декоративную типографику для коротких заголовков.
+- Основной текст и элементы управления должны оставаться хорошо читаемыми.
+- Предпочитайте оригинальные линейные иконки простой геометрии.
+- Сначала используйте отступы и выравнивание, а не добавляйте ещё один разделитель или карточку.
+- Поддерживайте единую шкалу скруглений и оформление границ.
 
-## 6. Make interaction predictable
+## 6. Предсказуемое взаимодействие
 
-- Buttons look and behave like buttons; links navigate.
-- Toggles show an on/off state and are labelled.
-- Search and filters update visible results.
-- Destructive actions explain their consequence and provide a safe exit.
-- Notifications are short and do not interrupt the task.
-- Do not hide essential information behind hover-only behaviour.
+- Кнопки должны выглядеть и работать как кнопки, ссылки — переходить по адресу.
+- Переключатели должны показывать состояние и иметь подписи.
+- Поиск и фильтры должны обновлять видимые результаты.
+- Разрушительные действия должны объяснять последствия и предлагать безопасный выход.
+- Уведомления должны быть короткими и не прерывать работу.
+- Не скрывайте важную информацию за поведением, доступным только при наведении.
 
-## 7. Keep responsive behaviour intentional
+## 7. Осознанная адаптивность
 
-- Content should reflow rather than shrink into unreadable columns.
-- Navigation should remain discoverable on narrow screens.
-- Forms should use comfortable control widths.
-- Do not rely on hover for touch interactions.
+- Содержимое должно перестраиваться, а не сжиматься до нечитаемых колонок.
+- Навигация должна оставаться доступной на узких экранах.
+- Поля форм должны иметь удобную ширину.
+- Не полагайтесь на наведение для сенсорных устройств.
 
-## 8. Keep the implementation light
+## 8. Лёгкая реализация
 
-- Prefer platform capabilities before adding dependencies.
-- Avoid remote fonts, images, and icon libraries unless they provide clear value.
-- Avoid expensive effects and unnecessary DOM complexity.
-- Keep motion subtle and honour reduced-motion preferences.
+- Сначала используйте возможности платформы и только потом добавляйте зависимости.
+- Не подключайте удалённые шрифты, изображения и библиотеки иконок без явной пользы.
+- Избегайте дорогих визуальных эффектов и ненужной сложности DOM.
+- Движение должно быть сдержанным; учитывайте настройку уменьшения анимации.
 
-## Design test
+## Проверка дизайна
 
-Before adding a visual element, ask:
+Перед добавлением визуального элемента спросите себя:
 
-1. Does it clarify hierarchy, state, or action?
-2. Does it make the interface easier to understand?
-3. Would the screen become harder to use without it?
+1. Помогает ли он понять иерархию, состояние или действие?
+2. Делает ли он интерфейс понятнее?
+3. Станет ли экран сложнее использовать без него?
 
-If the answer to all three is no, leave it out.
+Если на все три вопроса ответ «нет», не добавляйте этот элемент.

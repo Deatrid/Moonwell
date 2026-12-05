@@ -1,111 +1,111 @@
-# Interface concepts
+# Концепты интерфейсов
 
-These concepts are small, repeatable starting points. They are not rigid templates; each should be adapted to the user's actual task and information structure.
+Эти концепты — небольшие повторяемые отправные точки, а не жёсткие шаблоны. Каждый из них следует адаптировать под реальную задачу пользователя и структуру информации.
 
-## 01 — Overview
+## 01 — Обзор (Overview)
 
-**Purpose:** give a quick understanding of current status and the next useful action.
+**Назначение:** дать быстрое представление о текущем состоянии и следующем полезном действии.
 
-**Typical anatomy:**
-- Page title and concise context.
-- One primary summary or status area.
-- A small set of useful metrics, if they help a decision.
-- Recent activity or changes.
-- One obvious next action.
+**Типичная структура:**
+- Заголовок страницы и краткий контекст.
+- Одна основная область сводки или состояния.
+- Небольшой набор полезных показателей, если они помогают принять решение.
+- Недавняя активность или изменения.
+- Одно очевидное следующее действие.
 
-**Interaction rules:**
-- Metrics must have meaning and context, not exist to decorate the page.
-- Recent activity should be ordered consistently and use readable timestamps.
-- A dashboard should not become a wall of cards.
+**Правила взаимодействия:**
+- У показателей должны быть смысл и контекст; они не должны существовать только для украшения страницы.
+- Недавняя активность должна иметь последовательную сортировку и читаемые отметки времени.
+- Панель обзора не должна превращаться в стену карточек.
 
-**Good fit:** utility apps, project tools, launchers, small admin surfaces.
+**Подходит для:** утилит, проектных инструментов, лаунчеров и небольших административных интерфейсов.
 
-## 02 — Settings
+## 02 — Настройки (Settings)
 
-**Purpose:** let users understand and change preferences without guesswork.
+**Назначение:** позволить пользователю менять параметры без догадок.
 
-**Typical anatomy:**
-- Settings grouped by topic.
-- Short labels and optional one-line descriptions.
-- Toggles for immediate binary preferences.
-- Select controls for a small number of mutually exclusive options.
-- A note when changes are temporary, immediate, or require saving.
+**Типичная структура:**
+- Настройки, сгруппированные по темам.
+- Короткие названия и необязательные однострочные пояснения.
+- Переключатели для бинарных настроек, применяемых сразу.
+- Списки выбора для небольшого количества взаимоисключающих вариантов.
+- Примечание о том, являются ли изменения временными, применяются сразу или требуют сохранения.
 
-**Interaction rules:**
-- Do not use a toggle for an action that runs once.
-- Keep the control close to its label and explanation.
-- Make the current value visible.
-- Avoid deeply nested categories for a small application.
+**Правила взаимодействия:**
+- Не используйте переключатель для действия, которое выполняется один раз.
+- Размещайте элемент управления рядом с его названием и пояснением.
+- Делайте текущее значение понятным.
+- Не создавайте глубокую вложенность категорий в небольшом приложении.
 
-**Good fit:** desktop utilities, editors, launchers, personal tools.
+**Подходит для:** настольных утилит, редакторов, лаунчеров и персональных инструментов.
 
-## 03 — Library / Collection
+## 03 — Библиотека / Коллекция (Library)
 
-**Purpose:** help users find, scan, and open saved items.
+**Назначение:** помогать находить, просматривать и открывать сохранённые элементы.
 
-**Typical anatomy:**
-- A clear collection title and item count where useful.
-- Search for text-based discovery.
-- A small number of useful filters.
-- List or grid items with title, type, and one-line context.
-- A clear empty state when no items match.
+**Типичная структура:**
+- Понятный заголовок коллекции и количество элементов, если это полезно.
+- Поиск по тексту.
+- Небольшое число полезных фильтров.
+- Элементы списка или сетки с названием, типом и кратким контекстом.
+- Понятное пустое состояние, если совпадений нет.
 
-**Interaction rules:**
-- Search should filter the visible set, not merely decorate the toolbar.
-- Filters should expose their selected state.
-- Cards should be clickable only when the whole card is a genuine action; otherwise use a labelled action control.
-- Avoid showing metadata that does not help scan or choose.
+**Правила взаимодействия:**
+- Поиск должен фильтровать видимые результаты, а не просто украшать панель инструментов.
+- Выбранное состояние фильтров должно быть доступно для восприятия.
+- Карточку следует делать целиком кликабельной только тогда, когда вся она действительно является действием; иначе используйте подписанную кнопку.
+- Не показывайте метаданные, которые не помогают просматривать или выбирать элементы.
 
-**Good fit:** asset browsers, note collections, preset managers, small catalogs.
+**Подходит для:** браузеров ресурсов, коллекций заметок, менеджеров пресетов и небольших каталогов.
 
-## 04 — Workspace / Editor
+## 04 — Рабочая область / Редактор (Workspace)
 
-**Purpose:** help users create or update one item in a focused space.
+**Назначение:** помочь создать или обновить один элемент в сосредоточенном рабочем пространстве.
 
-**Typical anatomy:**
-- Short title and optional context.
-- The minimum set of fields needed for the task.
-- Clear required/optional indicators.
-- A primary save/apply action and a safe secondary action where needed.
-- Helpful feedback after completion.
+**Типичная структура:**
+- Краткое название и необязательный контекст.
+- Минимальный набор полей, необходимых для задачи.
+- Чёткие обозначения обязательных и необязательных полей.
+- Основное действие сохранения или применения и безопасное второстепенное действие, если оно нужно.
+- Понятная обратная связь после завершения.
 
-**Interaction rules:**
-- Use semantic labels associated with form fields.
-- Validate at the point where the user can act on the problem.
-- Preserve entered data when validation fails.
-- Keep optional fields optional.
-- Avoid decorative side panels unless they provide useful guidance.
+**Правила взаимодействия:**
+- Используйте семантические подписи, связанные с полями формы.
+- Показывайте ошибки проверки там, где пользователь может исправить проблему.
+- Сохраняйте введённые данные, если проверка не пройдена.
+- Необязательные поля должны оставаться необязательными.
+- Не добавляйте декоративные боковые панели, если они не дают полезных подсказок.
 
-**Good fit:** small editors, setup flows, metadata forms, utility configuration.
+**Подходит для:** небольших редакторов, мастеров настройки, форм метаданных и конфигурации утилит.
 
-## 05 — Dialogs / Feedback
+## 05 — Диалоги / Обратная связь (Dialogs)
 
-**Purpose:** handle short decisions and confirm the outcome of actions.
+**Назначение:** помогать принимать короткие решения и подтверждать результат действий.
 
-**Typical anatomy:**
-- A specific title describing the decision.
-- A short explanation of the consequence.
-- A safe exit action.
-- One primary action, labelled with the actual verb.
-- A brief non-blocking notification after routine success.
+**Типичная структура:**
+- Конкретный заголовок, описывающий решение.
+- Краткое объяснение последствий.
+- Безопасный способ выйти из диалога.
+- Одно основное действие, подписанное конкретным глаголом.
+- Короткое ненавязчивое уведомление после обычного успешного действия.
 
-**Interaction rules:**
-- Do not use a confirmation dialog for harmless, reversible actions.
-- Put the consequence in plain language.
-- Never label a destructive action only as “OK”.
-- Keep keyboard focus inside a modal dialog and return it to the invoking control when closed.
-- Use a live region for status messages.
+**Правила взаимодействия:**
+- Не используйте подтверждение для безвредных и обратимых действий.
+- Описывайте последствия простыми словами.
+- Не подписывайте разрушительное действие только словом «ОК».
+- Удерживайте клавиатурный фокус внутри модального диалога и возвращайте его к вызвавшему элементу после закрытия.
+- Используйте live region для сообщений о состоянии.
 
-**Good fit:** delete/overwrite confirmation, create-item flows, short notices, completion feedback.
+**Подходит для:** подтверждения удаления или перезаписи, сценариев создания элемента, коротких уведомлений и сообщений о завершении.
 
-## Choosing a concept
+## Как выбрать концепт
 
-Start with the task, not the visual style:
+Начинайте с задачи, а не с визуального стиля:
 
-- Need to understand status? Start with **Overview**.
-- Need to change preferences? Start with **Settings**.
-- Need to find or browse things? Start with **Library**.
-- Need to create or edit one thing? Start with **Workspace**.
-- Need to make a short decision or communicate an outcome? Start with **Dialogs / Feedback**.
+- Нужно понять состояние? Начните с **Обзора**.
+- Нужно изменить параметры? Начните с **Настроек**.
+- Нужно найти или просмотреть элементы? Начните с **Библиотеки**.
+- Нужно создать или изменить один элемент? Начните с **Рабочей области**.
+- Нужно принять короткое решение или сообщить результат? Начните с **Диалогов / Обратной связи**.
 
-Combine concepts only when the workflow requires it. Do not create a new pattern just to make a screen look different.
+Объединяйте концепты только тогда, когда этого требует сценарий. Не создавайте новый паттерн лишь ради визуального отличия экрана.

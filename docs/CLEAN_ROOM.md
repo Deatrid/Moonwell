@@ -1,41 +1,43 @@
-# Clean-room principles and reference boundaries
+# Принципы Clean Room и границы использования референсов
 
-Moonwell's GitHub repository is the implementation space. Research and discussion that informed the project concept took place separately. This document records the boundary between broad reference study and original implementation.
+GitHub-репозиторий Moonwell — пространство самостоятельной реализации. Исследование и обсуждение, которые сформировали концепцию проекта, велись отдельно. Этот документ фиксирует границу между изучением общих художественных ориентиров и оригинальной реализацией.
 
-## What may inform the design
+## Что может влиять на дизайн
 
-The reference games *The Legend of Zelda: Ocarina of Time* and *The Legend of Zelda: Majora's Mask* may inform high-level, non-exclusive design qualities, such as:
+Игры The Legend of Zelda: Ocarina of Time и The Legend of Zelda: Majora’s Mask могут служить источником общих, неэксклюзивных качеств дизайна, например:
 
-- the contrast between calm natural spaces and more mysterious environments;
-- restrained natural colours with occasional warm or cool accents;
-- clear silhouettes and a compact visual hierarchy;
-- a sense of order, place, and atmosphere;
-- a balance between familiar structures and a small amount of visual character.
+- контраста между спокойными природными местами и более загадочными пространствами;
+- сдержанных природных цветов с редкими тёплыми или холодными акцентами;
+- чётких силуэтов и компактной визуальной иерархии;
+- ощущения порядка, места и атмосферы;
+- баланса знакомых структур и небольшого количества выразительных деталей.
 
-These are broad observations, not source materials or implementation templates.
+Это общие наблюдения, а не исходные материалы или шаблоны реализации.
 
-## What must not be copied into Moonwell
+## Что нельзя копировать в Moonwell
 
-- Game source code, decompiled code, or copied algorithms.
-- Extracted textures, models, fonts, audio, sprites, screenshots, or other game assets.
-- Nintendo or Zelda logos, names used as Moonwell branding, or official-looking marks.
-- Character, mask, item, or emblem artwork.
-- A pixel-perfect recreation of a game menu, inventory, HUD, map, or other distinctive screen.
-- Text or creative material copied from the games' manuals, dialogue, or promotional material.
+- Исходный, декомпилированный или скопированный игровой код и алгоритмы.
+- Извлечённые текстуры, модели, шрифты, аудио, спрайты, скриншоты и другие игровые ресурсы.
+- Логотипы Nintendo или Zelda, использование названий в качестве бренда Moonwell и официально выглядящие знаки.
+- Иллюстрации персонажей, масок, предметов и эмблем.
+- Пиксельное воспроизведение игрового меню, инвентаря, HUD, карты или другого узнаваемого экрана.
+- Текст и творческие материалы из руководств, диалогов или рекламных материалов игр.
 
-## Implementation rules
+## Правила реализации
 
-1. Describe desired behaviour in neutral, task-focused requirements.
-2. Design Moonwell's own information architecture and component APIs.
-3. Create original CSS, markup, icons, and examples.
-4. Use common interface conventions where useful, not distinctive game-specific arrangements.
-5. Keep a record of design decisions and the reason for each non-obvious pattern.
-6. Remove any asset or detail whose origin or permission is unclear.
+1. Описывать желаемое поведение нейтральными требованиями, ориентированными на задачу.
+2. Проектировать собственную информационную архитектуру и API компонентов Moonwell.
+3. Создавать оригинальные CSS, разметку, иконки и примеры.
+4. Использовать общепринятые интерфейсные соглашения, а не характерные игровые композиции.
+5. Фиксировать дизайнерские решения и причины нестандартных паттернов.
+6. Удалять ресурсы и детали, происхождение или разрешение на использование которых неясны.
 
-## Important limitation
+## Важное ограничение
 
-This is a practical project boundary and provenance note, not a legal certification. A strict legal clean-room process generally requires documented separation between people who inspect protected implementation details and people who implement the substitute. The current project uses a separate implementation repository and original code, but the research and implementation context is not independently isolated by separate teams. Do not describe this repository as legally certified clean-room software.
+Это практическая граница проекта и заметка о происхождении материалов, а не юридическая сертификация. Строгий юридический процесс Clean Room обычно требует документированного разделения между людьми, изучающими защищённые детали реализации, и людьми, создающими независимую замену. В текущем проекте используется отдельный репозиторий и оригинальный код, но исследовательский и реализационный контексты не изолированы отдельными командами.
 
-## Third-party material
+Не описывайте этот репозиторий как юридически сертифицированное Clean Room-программное обеспечение.
 
-The current prototype uses no external images, fonts, icons, textures, or runtime libraries. If third-party material is added later, record its source, licence, attribution requirements, and the exact files that use it.
+## Сторонние материалы
+
+В текущем прототипе нет внешних изображений, шрифтов, иконок, текстур или runtime-библиотек. Если сторонние материалы появятся позднее, фиксируйте источник, лицензию, требования к атрибуции и конкретные файлы, в которых они используются.

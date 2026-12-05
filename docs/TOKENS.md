@@ -1,67 +1,67 @@
-# Design tokens
+# Дизайн-токены
 
-The values below are the initial visual vocabulary used by the reference demo. They are starting points, not immutable brand rules.
+Значения ниже — начальный визуальный словарь демонстрации. Это отправные точки, а не неизменные правила бренда.
 
-## Colour
+## Цвет
 
-| Token | Value | Intended use |
+| Токен | Значение | Назначение |
 | --- | --- | --- |
-| `page` | `#F4F2EB` | Application canvas |
-| `surface` | `#FFFEFA` | Primary content surfaces |
-| `surface-soft` | `#F8F7F1` | Secondary surface or input fill |
-| `surface-muted` | `#EEECE3` | Quiet navigation and grouped regions |
-| `line` | `#DDD9CE` | Standard borders and separators |
-| `line-strong` | `#CBC6B8` | Emphasised borders |
-| `ink` | `#29332D` | Primary text |
-| `ink-soft` | `#657067` | Supporting text |
-| `ink-faint` | `#8A9188` | Metadata and quiet labels |
-| `accent` | `#526B55` | Primary accent |
-| `accent-strong` | `#3F5945` | Primary actions and selected states |
-| `gold` | `#A7834A` | Restrained warm accent |
-| `blue` | `#607889` | Informational/cool accent |
-| `clay` | `#A66A55` | Optional warm accent |
-| `danger` | `#965D55` | Destructive actions |
+| page | #F4F2EB | Фон приложения |
+| surface | #FFFEFA | Основные поверхности содержимого |
+| surface-soft | #F8F7F1 | Вторичная поверхность или заливка поля ввода |
+| surface-muted | #EEECE3 | Спокойная область навигации или группировки |
+| line | #DDD9CE | Обычные границы и разделители |
+| line-strong | #CBC6B8 | Выделенные границы |
+| ink | #29332D | Основной текст |
+| ink-soft | #657067 | Вспомогательный текст |
+| ink-faint | #8A9188 | Метаданные и второстепенные подписи |
+| accent | #526B55 | Основной акцент |
+| accent-strong | #3F5945 | Основные действия и выбранные состояния |
+| gold | #A7834A | Сдержанный тёплый акцент |
+| blue | #607889 | Информационный или холодный акцент |
+| clay | #A66A55 | Необязательный тёплый акцент |
+| danger | #965D55 | Разрушительные действия |
 
-Use semantic tokens in components rather than embedding arbitrary colours. Check contrast whenever a token is used for text or control states.
+Используйте семантические токены в компонентах вместо произвольных цветов. Проверяйте контраст при каждом использовании токена в тексте или состоянии элемента управления.
 
-## Typography
+## Типографика
 
-- **Display:** a system serif stack for short page and section headings. It adds a quiet editorial quality without requiring a remote font.
-- **Interface:** system sans-serif stack for body text, labels, and controls.
-- **Hierarchy:** rely on size, weight, spacing, and colour before adding more font families.
-- **Readability:** do not use decorative lettering for instructions, field labels, or long text.
+- **Заголовки:** системный шрифтовой стек с засечками для коротких заголовков страниц и разделов. Он добавляет спокойную редакционную выразительность без удалённых шрифтов.
+- **Интерфейс:** системный гротеск для основного текста, подписей и элементов управления.
+- **Иерархия:** сначала используйте размер, насыщенность, интервалы и цвет, а не добавляйте новые семейства шрифтов.
+- **Читаемость:** не используйте декоративное начертание для инструкций, подписей полей или длинных текстов.
 
-## Spacing
+## Отступы
 
-Use a small, repeatable scale. Suggested base steps: `4, 8, 12, 16, 20, 24, 32, 40, 48` px. Prefer consistent gaps over one-off margins.
+Используйте небольшую повторяемую шкалу. Рекомендуемые базовые шаги: 4, 8, 12, 16, 20, 24, 32, 40, 48 px. Предпочитайте последовательные интервалы разовым значениям.
 
-## Shape
+## Формы
 
-- Small controls: 7–9 px radius.
-- Cards and panels: 10–14 px radius.
-- Pills: reserved for short status or filter states, not every label.
-- Borders: 1 px solid neutral line; use stronger borders only for focus, selection, or grouping.
+- Небольшие элементы управления: радиус 7–9 px.
+- Карточки и панели: радиус 10–14 px.
+- Пилюли используйте для коротких статусов и фильтров, а не для каждой подписи.
+- Границы: нейтральная линия толщиной 1 px; более заметные границы оставляйте для фокуса, выбора или группировки.
 
-## Elevation
+## Объём и тени
 
-- Prefer flat surfaces and clear borders.
-- Use a very subtle shadow only when separation from the page genuinely improves hierarchy.
-- Avoid layered shadows, glow, bevels, and heavy blur.
+- Предпочитайте плоские поверхности и чёткие границы.
+- Используйте очень мягкую тень только тогда, когда разделение слоёв действительно улучшает иерархию.
+- Избегайте многослойных теней, свечения, фасок и сильного размытия.
 
-## Motion
+## Движение
 
-- Short and restrained transitions only when they communicate a state change.
-- Never make motion necessary to understand content.
-- Honour `prefers-reduced-motion`.
+- Короткие и сдержанные переходы допустимы, когда они сообщают об изменении состояния.
+- Движение никогда не должно быть необходимым для понимания содержимого.
+- Учитывайте prefers-reduced-motion.
 
-## Icons
+## Иконки
 
-- Use simple original line or silhouette icons.
-- Keep stroke weight consistent.
-- Do not rely on colour alone to communicate meaning.
-- Label controls with text or accessible names.
-- Avoid copying recognizable symbols from reference games.
+- Используйте простые оригинальные линейные и силуэтные иконки.
+- Поддерживайте одинаковую толщину линий.
+- Не полагайтесь только на цвет при передаче смысла.
+- Подписывайте элементы управления текстом или доступным именем.
+- Не копируйте узнаваемые символы из игр-референсов.
 
-## No texture policy
+## Политика отсутствия текстур
 
-Moonwell does not use generated or procedural textures, image-based surface fills, noise overlays, grain, faux parchment, stone, wood, or cloth. Visual character comes from flat colours, spacing, typography, simple geometry, and restrained iconography.
+Moonwell не использует сгенерированные или процедурные текстуры, изображения в качестве заливки поверхностей, шумовые слои, зерно, имитацию пергамента, камня, дерева или ткани. Визуальный характер создают плоские цвета, интервалы, типографика, простая геометрия и сдержанная иконография.

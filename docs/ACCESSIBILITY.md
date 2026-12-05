@@ -1,39 +1,49 @@
-# Accessibility baseline
+# Доступность
 
-Moonwell concepts should remain usable by people who navigate with a keyboard, use assistive technology, or need reduced motion and clear contrast.
+Moonwell стремится к тому, чтобы интерфейсы оставались понятными и удобными для как можно большего числа людей. Доступность должна учитываться при проектировании паттерна, а не добавляться в самом конце.
 
-## Required baseline
+## Клавиатура и фокус
 
-- Use semantic landmarks: header, navigation, main, sections, and footer where appropriate.
-- Use real buttons for actions and links for navigation.
-- Associate every form control with a visible label or a meaningful accessible name.
-- Preserve a clearly visible keyboard focus indicator.
-- Support keyboard operation for navigation, forms, filters, and dialogs.
-- Do not communicate selected, error, or success states through colour alone.
-- Keep text readable and avoid very small helper text for essential instructions.
-- Use a live region for brief status notifications.
-- Respect `prefers-reduced-motion` and provide an explicit reduced-motion option when it is relevant.
-- Ensure layouts reflow on narrow viewports without horizontal scrolling for ordinary content.
+- Все интерактивные элементы должны быть доступны с клавиатуры.
+- Сохраняйте заметный индикатор фокуса.
+- Порядок перехода по элементам должен соответствовать визуальному и смысловому порядку.
+- Не перехватывайте клавиатурные команды без явной необходимости.
+- Не делайте наведение указателя единственным способом получить важную информацию.
 
-## Dialogs
+## Семантика и подписи
 
-- Use native `<dialog>` where it provides the required modal behaviour.
-- Give the dialog an accessible name.
-- Provide an obvious close/cancel action.
-- Return focus to the control that opened the dialog when it closes.
-- Do not use a modal for non-blocking messages.
+- Используйте подходящие HTML-элементы: кнопки для действий, ссылки для навигации, подписи для полей.
+- Связывайте элементы label с соответствующими полями формы.
+- Добавляйте доступные имена элементам управления, у которых нет видимой текстовой подписи.
+- Сохраняйте смысловую структуру заголовков и областей страницы.
+- Не используйте только цвет для обозначения ошибки, предупреждения или успешного состояния.
 
-## Contrast and colour
+## Читаемость и обратная связь
 
-Check text and control contrast against the actual surface where each token is used. The token palette is a starting point, not proof of WCAG conformance. Use text, shape, icons, or labels as well as colour to communicate states.
+- Текст должен оставаться читаемым; не делайте важные инструкции слишком мелкими.
+- Для коротких сообщений о состоянии используйте live region.
+- Учитывайте системную настройку prefers-reduced-motion и, когда это уместно, предоставляйте явный переключатель уменьшения движения.
+- На узких экранах содержимое должно перестраиваться без горизонтальной прокрутки обычных блоков.
 
-## Testing checklist
+## Диалоги
 
-- [ ] Complete the primary flow with keyboard only.
-- [ ] Confirm focus is visible and follows a sensible order.
-- [ ] Confirm controls expose useful names and states to assistive technology.
-- [ ] Test at 320 px, 768 px, and a wide desktop viewport.
-- [ ] Test browser zoom at 200%.
-- [ ] Test with reduced motion enabled.
-- [ ] Check colour contrast for body text, muted text, and controls.
-- [ ] Ensure empty, error, and success states are understandable without colour.
+- Используйте нативный элемент dialog, когда он обеспечивает нужное модальное поведение.
+- Задавайте диалогу доступное имя.
+- Предусматривайте очевидное действие закрытия или отмены.
+- После закрытия возвращайте фокус к элементу, открывшему диалог.
+- Не используйте модальное окно для ненавязчивых сообщений.
+
+## Контраст и цвет
+
+Проверяйте контраст текста и элементов управления на фактическом фоне, где используются токены. Палитра — это отправная точка, а не доказательство соответствия WCAG. Передавайте состояние также текстом, формой, иконкой или подписью.
+
+## Контрольный список
+
+- [ ] Выполнить основной сценарий только с клавиатуры.
+- [ ] Проверить видимость фокуса и логичный порядок перехода.
+- [ ] Убедиться, что вспомогательные технологии получают понятные имена и состояния элементов.
+- [ ] Проверить ширину 320, 768 пикселей и широкий экран.
+- [ ] Проверить масштабирование браузера до 200%.
+- [ ] Проверить режим уменьшения движения.
+- [ ] Проверить контраст основного и второстепенного текста, а также элементов управления.
+- [ ] Убедиться, что пустые состояния, ошибки и сообщения об успехе понятны не только по цвету.
