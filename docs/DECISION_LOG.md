@@ -134,7 +134,7 @@
 - **Нейтральное требование:** сопровождаемые исходники должны содержать сведения об авторских правах и лицензии; изменённая версия должна указывать факт модификации и дату.
 - **Решение:** добавить Copyright (C) 2026 Deatrid, SPDX-License-Identifier: GPL-3.0-or-later и Modified by Deatrid on 2026-12-05 к сопровождаемым исходникам и документам; создать COPYRIGHT.md и CHANGELOG.md; добавить видимую ссылку на LICENSE в демо.
 - **Основание:** владелец репозитория и автор коммитов отображаются как Deatrid. Это основание для выбранного обозначения, но не независимое юридическое установление правообладателя. Если правообладатель отличается, уведомления следует исправить до распространения.
-- **Реализация:** корневые README, COPYRIGHT.md, CHANGELOG.md, исходники демо и документация.
+- **Реализация:** корневые README, COPYRIGHT.md, CHANGELOG.md, исходники демо и документация. Коммиты: [90e7bdfa](https://github.com/Deatrid/Moonwell/commit/90e7bdfa11c4b7525478ee3b0d71ba431119235d), [4ebf5aac](https://github.com/Deatrid/Moonwell/commit/4ebf5aac74d2b0d69e03563ee63c239eea7ed73f), [175e27e0](https://github.com/Deatrid/Moonwell/commit/175e27e08fb1c5962f60b7c4b0f4168626f0d938), [07ddc461](https://github.com/Deatrid/Moonwell/commit/07ddc4618f186ad77f6b2dbc19828cc4f12c4318).
 - **Проверка:** автоматическая проверка SPDX, copyright и даты; ручная проверка ссылки на LICENSE в интерфейсе.
 - **Оговорка:** решение не меняет права на материалы третьих лиц.
 
@@ -146,7 +146,7 @@
 - **Нейтральное требование:** фиксировать происхождение каждого актива и автоматически проверять метаданные, согласованность лицензии и отсутствие случайных внешних runtime-подключений.
 - **Решение:** создать двуязычный реестр docs/ASSET_PROVENANCE.md и docs/en-US/ASSET_PROVENANCE.md; присвоить шести SVG стабильные ID; добавить scripts/check_project.py и GitHub Actions workflow.
 - **Основание:** инвентаризация index.html от 2026-12-05 и необходимость повторяемых проверок.
-- **Реализация:** реестры, index.html, scripts/check_project.py и .github/workflows/validate.yml.
+- **Реализация:** реестры, index.html, scripts/check_project.py и .github/workflows/validate.yml. Коммиты: спецификация и реестр [63aa472e](https://github.com/Deatrid/Moonwell/commit/63aa472e43701f0e17356510fee1b7d82a1d572d), реализация [90e7bdfa](https://github.com/Deatrid/Moonwell/commit/90e7bdfa11c4b7525478ee3b0d71ba431119235d), автоматическая проверка [98f19bff](https://github.com/Deatrid/Moonwell/commit/98f19bfffcbe2e618010e306f96144fece503ee7).
 - **Проверка:** python3 scripts/check_project.py локально и через GitHub Actions при push и pull request.
 - **Оговорка о происхождении:** автор и источник шести существующих SVG не подтверждены доступной историей. Реестр оставляет их статусом «требует проверки»; отсутствие внешней ссылки не считается доказательством оригинального авторства.
 

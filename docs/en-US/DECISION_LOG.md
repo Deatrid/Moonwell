@@ -134,7 +134,7 @@ The following records were added on 2026-12-05 while documenting the repository'
 - **Neutral requirement:** maintained source files must state copyright and licence information; the modified version must identify the modification and date.
 - **Decision:** add Copyright (C) 2026 Deatrid, SPDX-License-Identifier: GPL-3.0-or-later, and Modified by Deatrid on 2026-12-05 to maintained source and documentation; create COPYRIGHT.md and CHANGELOG.md; add a visible LICENSE link to the demo.
 - **Basis:** the repository owner and commit author appear as Deatrid. This supports the chosen identifier but is not an independent legal determination of ownership. Correct the notices before distribution if the rights holder differs.
-- **Implementation:** root READMEs, COPYRIGHT.md, CHANGELOG.md, demo source, and documentation.
+- **Implementation:** root READMEs, COPYRIGHT.md, CHANGELOG.md, demo source, and documentation. Commits: [90e7bdfa](https://github.com/Deatrid/Moonwell/commit/90e7bdfa11c4b7525478ee3b0d71ba431119235d), [4ebf5aac](https://github.com/Deatrid/Moonwell/commit/4ebf5aac74d2b0d69e03563ee63c239eea7ed73f), [175e27e0](https://github.com/Deatrid/Moonwell/commit/175e27e08fb1c5962f60b7c4b0f4168626f0d938), [07ddc461](https://github.com/Deatrid/Moonwell/commit/07ddc4618f186ad77f6b2dbc19828cc4f12c4318).
 - **Validation:** automated checks for SPDX, copyright, and date notices; manual review of the visible LICENSE link in the UI.
 - **Qualification:** this decision does not change rights in third-party materials.
 
@@ -146,7 +146,7 @@ The following records were added on 2026-12-05 while documenting the repository'
 - **Neutral requirement:** record the provenance of every asset and validate metadata, licence consistency, and accidental external runtime references.
 - **Decision:** create bilingual registers at docs/ASSET_PROVENANCE.md and docs/en-US/ASSET_PROVENANCE.md; assign stable IDs to the six SVGs; add scripts/check_project.py and a GitHub Actions workflow.
 - **Basis:** an inventory of index.html on 2026-12-05 and the need for repeatable checks.
-- **Implementation:** the registers, index.html, scripts/check_project.py, and .github/workflows/validate.yml.
+- **Implementation:** the registers, index.html, scripts/check_project.py, and .github/workflows/validate.yml. Commits: specification and register [63aa472e](https://github.com/Deatrid/Moonwell/commit/63aa472e43701f0e17356510fee1b7d82a1d572d), implementation [90e7bdfa](https://github.com/Deatrid/Moonwell/commit/90e7bdfa11c4b7525478ee3b0d71ba431119235d), automated checks [98f19bff](https://github.com/Deatrid/Moonwell/commit/98f19bfffcbe2e618010e306f96144fece503ee7).
 - **Validation:** python3 scripts/check_project.py locally and through GitHub Actions on pushes and pull requests.
 - **Provenance qualification:** the available history does not establish the author or source of the six existing SVGs. The register leaves them as “verification required”; the absence of an external source link is not proof of original authorship.
 
