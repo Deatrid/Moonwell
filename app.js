@@ -56,6 +56,7 @@
     ["#view-settings .setting-copy strong", ["Компактные интервалы", "Эффекты движения", "Подтверждать удаление", "Переход к разделу"]],
     ["#view-settings .setting-copy p", ["Уменьшить расстояние между элементами интерфейса.", "Использовать короткие переходы при навигации и показе обратной связи.", "Спрашивать подтверждение перед окончательным удалением записи.", "Открыть другой раздел демонстрации концептов."]],
     ["#view-settings .settings-footnote span:last-child", "Настройки в этой демонстрации временные и сбрасываются при перезагрузке страницы."],
+    ["#view-settings .switch .sr-only", ["Компактные интервалы", "Эффекты движения", "Подтверждать удаление"]],
     ["#accent-select option", ["Мшистый", "Речной", "Глиняный"]],
     ["#default-view option", ["Обзор", "Библиотека", "Рабочая область"]],
     ["#view-library .eyebrow", "КОНЦЕПТ 03 <span>·</span> КОЛЛЕКЦИЯ"],
@@ -84,6 +85,7 @@
     ["#view-workspace #entry-form button[type='submit']", "Сохранить запись <span aria-hidden='true'>→</span>"],
     ["#view-workspace .guidance-panel h2", "По одной задаче за раз."],
     ["#view-workspace .guidance-panel p", "Хорошая форма запрашивает только то, что нужно сейчас. Необязательные поля должны оставаться необязательными."],
+    ["#view-workspace .guidance-foot", "MOONWELL / ПАТТЕРН 04"],
     ["#view-dialogs .eyebrow", "КОНЦЕПТ 05 <span>·</span> ОБРАТНАЯ СВЯЗЬ"],
     ["#page-title-dialogs", "Действия должны быть понятны."],
     ["#view-dialogs .page-description", "Диалог объясняет последствия, предлагает безопасный выход и подсказывает следующий шаг."],
@@ -217,11 +219,15 @@
         if (type) type.textContent = activeLocale === "ru"
           ? (category === "tools" ? "ИНСТРУМЕНТ" : "ЗАМЕТКА")
           : (category === "tools" ? "TOOL" : "NOTE");
+        if (card.dataset.defaultDescription === "true") {
+          const body = card.querySelector("p");
+          if (body) body.textContent = messages[activeLocale].newEntryDescription;
+        }
         const date = card.querySelector(".card-bottom > span");
         if (date) date.textContent = messages[activeLocale].justNow;
       }
       if (action) {
-        const title = action.dataset.entry || card.querySelector("h2")?.textContent || "";
+        const title = card.querySelector("h2")?.textContent || action.dataset.entry || "";
         action.setAttribute("aria-label", messages[activeLocale].openEntry(title));
       }
     });
@@ -304,6 +310,7 @@
     const heading = document.createElement("h2");
     heading.textContent = title;
     const body = document.createElement("p");
+    if (!description || description === messages[activeLocale].newEntryDescription) card.dataset.defaultDescription = "true";
     body.textContent = description || messages[activeLocale].newEntryDescription;
     const bottom = document.createElement("div");
     bottom.className = "card-bottom";
@@ -363,7 +370,7 @@
   libraryGrid?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-entry]");
     if (!button) return;
-    const title = button.dataset.entry;
+    const title = button.closest(".library-card")?.querySelector("h2")?.textContent || button.dataset.entry;
     showView("workspace");
     document.getElementById("entry-title").value = title;
     showToast(messages[activeLocale].openedEntry(title));
