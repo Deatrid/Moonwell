@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Accessibility baseline
 
 Moonwell concepts should remain usable by people who navigate with a keyboard, use assistive technology, or need reduced motion and clear contrast.
