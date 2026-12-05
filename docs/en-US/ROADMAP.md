@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Roadmap
 
 The roadmap is deliberately small. Moonwell should grow only when a real interface task exposes a missing pattern.
@@ -31,7 +33,7 @@ The roadmap is deliberately small. Moonwell should grow only when a real interfa
 - [ ] Choose a target ecosystem and build tool based on actual use.
 - [ ] Define versioning and compatibility policy.
 - [ ] Add package metadata and release workflow.
-- [ ] Select an open-source licence.
+- [x] Select an open-source licence: GNU GPL-3.0-or-later.
 
 ## Out of scope unless a real need appears
 
