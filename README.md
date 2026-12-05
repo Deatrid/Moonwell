@@ -61,6 +61,7 @@ moonwell/
 ├── index.html
 ├── styles.css
 ├── app.js
+├── LICENSE
 ├── README.md
 ├── README.ru.md
 ├── README.en-US.md
