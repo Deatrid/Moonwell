@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Moonwell
 
 **Small, reusable UI concepts for clear and comfortable interfaces.**
@@ -87,4 +89,6 @@ The transfer rules and change-recording process are described in [docs/CLEAN_ROO
 
 ## License
 
-No open-source license has been selected yet. Until a license is added, the repository should be treated as all-rights-reserved by default. Choose a license before accepting external contributions or encouraging reuse.
+All original Moonwell materials — source code, HTML/CSS/JavaScript, original artwork, documentation, and specifications — are licensed under the **GNU General Public License v3.0 or any later version** (`GPL-3.0-or-later`). The complete licence text is provided in [LICENSE](LICENSE).
+
+Any third-party material added in the future must be clearly identified with its own copyright and licensing information. The project licence does not override separate rights in such material.
