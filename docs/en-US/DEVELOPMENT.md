@@ -83,3 +83,7 @@ Before merging, manually review changes to CI, the validator, tests, the SPDX re
 ## 7. Current infrastructure limits
 
 The current technical foundation validates repository structure, documentation, and SPDX metadata. It does not run visual browser tests, build an application, or test the performance or accessibility of a real interface. Those stages will be introduced only after an executable component and a separate set of criteria exist.
+
+## 8. Media admission
+
+Before adding a media file, select its category and target directory using the [Media System](MEDIA_SYSTEM.md), and verify the creator, rights holder, creation or acquisition date, source, and license terms. Add a version 2 record to ASSET_PROVENANCE.toml and an appropriate SPDX header or `.license` sidecar. For original synthesized sounds, preserve synthesis parameters and an editable source where reasonable. Manually review visual or audio quality, then run the unit tests and validator. Do not create empty directories, placeholder files, or unverified records.
