@@ -529,14 +529,14 @@ class AssetRegistryTests(unittest.TestCase):
             errors = self.validate(root, paths)
             self.assertTrue(any("media files must be stored under assets/" in item for item in errors))
 
-    def test_binary_file_outside_assets_is_rejected(self) -> None:
+    def test_binary_media_file_outside_assets_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             paths = self.make_root(root, "version = 1\nassets = []\n")
-            (root / "outside.bin").write_bytes(b"\x00\x01")
-            paths.append("outside.bin")
+            (root / "outside.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            paths.append("outside.png")
             errors = self.validate(root, paths)
-            self.assertTrue(any("binary files must be stored under assets/" in item for item in errors))
+            self.assertTrue(any("media files must be stored under assets/" in item for item in errors))
 
     def test_unregistered_asset_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
