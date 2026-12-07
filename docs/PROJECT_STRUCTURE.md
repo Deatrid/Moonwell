@@ -19,6 +19,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ~~~text
 Moonwell/
+├── .editorconfig
 ├── .github/workflows/
 ├── docs/
 │   ├── *.md
