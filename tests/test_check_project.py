@@ -385,11 +385,11 @@ class MarkdownTests(unittest.TestCase):
             (root / "docs/GUIDE.md").write_text("# Руководство\n", encoding="utf-8")
             (root / "docs/en-US/GUIDE.md").write_text("# Guide\n", encoding="utf-8")
             (root / "README.md").write_text(
-                "[![English](badge.svg)](README.en-US.md)\n\n[Guide](docs/GUIDE.md)\n",
+                "[![English](https://example.org/badge.svg)](README.en-US.md)\n\n[Guide](docs/GUIDE.md)\n",
                 encoding="utf-8",
             )
             (root / "README.en-US.md").write_text(
-                "[![Русский](badge.svg)](README.md)\n\n[Guide](docs/en-US/GUIDE.md)\n",
+                "[![Русский](https://example.org/badge.svg)](README.md)\n\n[Guide](docs/en-US/GUIDE.md)\n",
                 encoding="utf-8",
             )
             check_project.check_markdown(
@@ -409,7 +409,7 @@ class MarkdownTests(unittest.TestCase):
             (root / "docs/GUIDE.md").write_text("# Руководство\n", encoding="utf-8")
             (root / "docs/en-US/GUIDE.md").write_text("# Guide\n", encoding="utf-8")
             (root / "README.md").write_text(
-                "[![English](badge.svg)](README.en-US.md)\n\n[Guide](docs/en-US/GUIDE.md)\n",
+                "[![English](https://example.org/badge.svg)](README.en-US.md)\n\n[Guide](docs/en-US/GUIDE.md)\n",
                 encoding="utf-8",
             )
             check_project.check_markdown(
