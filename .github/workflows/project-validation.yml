@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+# Run read-only, unprivileged repository validation for pushes and pull requests.
+
+name: Project validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository, SPDX, and documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out the revision to validate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show Python version
+        run: python3 --version
+
+      - name: Install hash-pinned validation dependencies
+        run: >-
+          python3 -m pip install --require-hashes --only-binary=:all:
+          -r requirements-doc-checks.txt
+
+      - name: Run validator regression tests
+        run: python3 -m unittest discover --start-directory tests --verbose
+
+      - name: Validate project repository
+        run: python3 scripts/check_project.py

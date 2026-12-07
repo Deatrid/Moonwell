@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+
+version = 1
+project_license = "GPL-3.0-only"
+
+# Exact-path exception: this is the unmodified GNU GPL v3 text.
+# Its copyright notices belong to the relevant rights holder.
+[files."LICENSE"]
+classification = "license-text"
+reason = "Complete, unmodified GNU GPL version 3 license text."
