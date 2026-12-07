@@ -711,7 +711,7 @@ def check_readme_language_routing(paths: list[str], root: Path) -> None:
         content = read(page, root)
         if content is None:
             continue
-        targets = re.findall(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", markdown_without_fences(content))
+        targets = re.findall(r"\]\(([^)]+)\)", markdown_without_fences(content))
         local_targets: list[str] = []
         for raw_target in targets:
             target = raw_target.strip().strip("<>")
