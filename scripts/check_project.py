@@ -20,6 +20,7 @@ PROJECT_LICENSE = "GPL-3.0-only"
 LICENSE_SHA256 = "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
 
 REQUIRED = {
+    ".editorconfig",
     "LICENSE",
     POLICY,
     ASSET_REGISTRY,
