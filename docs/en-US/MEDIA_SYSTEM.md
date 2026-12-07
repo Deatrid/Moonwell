@@ -147,7 +147,7 @@ Binary files and formats without suitable comment syntax require an accompanying
 
 ## 7. Registry and media admission
 
-Every distributed media file must be recorded in `ASSET_PROVENANCE.toml` before it is included in the project. Registry version 2 provides:
+Every distributed media file must be recorded in `ASSET_PROVENANCE.toml` before it is included in the project. Registry version 3 provides:
 
 - `id` — permanent unique identifier;
 - `path` — exact file path;
