@@ -79,6 +79,20 @@ Each entry must contain:
 - **Validation:** On revision `43685a2cb47962759bdedad241e9119dca1e8370` in PR #7, GitHub Actions run #10 completed successfully: all 40 tests passed, and `scripts/check_project.py` passed for 32 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47878036823). The final Pull Request revision must pass a fresh check after this log update.
 - **Limitations:** Specific graphic and audio formats, synthesis and editing tools, sound parameters, palette, typography, and final visual system remain open decisions. No media files were added.
 
+### MW-DEC-014 — Reconcile copyright notices across media registries
+
+- **Type:** Current decision.
+- **Decision date:** 2026-12-07.
+- **Context:** An audit of the integrated media system found that the registry required creator and rights-holder information but did not record the exact SPDX-FileCopyrightText notices. The validator checked third-party file notices against SPDX_POLICY.toml but did not compare them with the ASSET_PROVENANCE.toml record; the same link was missing for original media. Both PROJECT_STRUCTURE.md diagrams also listed the root SPDX_POLICY.toml twice.
+- **Neutral requirement:** Every media copyright notice must be unambiguously linked to a provenance record and checked against the actual header or sidecar. For third-party material, both registries must agree. The documented current structure must reflect real files without duplication.
+- **Alternatives considered:** Rely on manual comparison; duplicate license expressions in the asset register; store the exact copyright notice list in ASSET_PROVENANCE.toml while keeping license expressions in SPDX notices and SPDX_POLICY.toml.
+- **Decision:** Upgrade ASSET_PROVENANCE.toml to schema version 3; require a non-empty copyright list; validate it against actual SPDX-FileCopyrightText notices for original media and against SPDX_POLICY.toml for third-party media. Do not duplicate the license in the asset register. Fix both PROJECT_STRUCTURE.md diagrams by removing the duplicate SPDX_POLICY.toml entry.
+- **Basis:** Audit of the media system after PR #7 and Moonwell's provenance, authorship, attribution, and licensing principles.
+- **Implementation:** ASSET_PROVENANCE.toml; scripts/check_project.py; tests/test_check_project.py; both editions of ASSET_PROVENANCE.md, MEDIA_SYSTEM.md, SPDX_POLICY.md, VALIDATION_POLICY.md, and PROJECT_STRUCTURE.md.
+- **Acceptance criteria:** Schema version 3 rejects a missing or empty copyright list; original media is rejected when the list differs from its SPDX header or sidecar; third-party media is rejected when the provenance and SPDX-policy lists differ; Russian and English structure diagrams contain no duplicate paths; regression tests cover the failure cases.
+- **Validation:** Pending CI for this Pull Request; a successful result is not claimed before the final revision checks complete.
+- **Limitations:** Matching notices automatically does not establish legal ownership and does not replace manual review of the license, permission, and actual authorship.
+
 ---
 
 ## New entry template

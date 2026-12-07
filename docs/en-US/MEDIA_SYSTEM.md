@@ -147,7 +147,7 @@ Binary files and formats without suitable comment syntax require an accompanying
 
 ## 7. Registry and media admission
 
-Every distributed media file must be recorded in `ASSET_PROVENANCE.toml` before it is included in the project. Registry version 2 provides:
+Every distributed media file must be recorded in `ASSET_PROVENANCE.toml` before it is included in the project. Registry version 3 provides:
 
 - `id` — permanent unique identifier;
 - `path` — exact file path;
@@ -156,13 +156,14 @@ Every distributed media file must be recorded in `ASSET_PROVENANCE.toml` before 
 - `category` — one of the categories in section 3;
 - `creator` — author or creator;
 - `rights_holder` — rights holder;
+- `copyright` — non-empty list of exact SPDX-FileCopyrightText notices;
 - `created_or_obtained` — creation or acquisition date in ISO 8601 `YYYY-MM-DD` format;
 - `purpose` — purpose;
 - `origin` — `created-internally` for original material or the exact HTTPS source for third-party material;
 - `status` — `approved` for material admitted to the public tree;
 - `attribution` and `notes` — optional explanations.
 
-The category determines the permitted directory and media type. The validator checks that these fields agree. An `approved` status does not replace human confirmation of authorship and rights.
+The category determines the permitted directory and media type. The validator checks that these fields agree and that `copyright` matches the actual SPDX notices in the file or sidecar. For third-party materials, this list is also compared with `SPDX_POLICY.toml`. The asset register does not duplicate the license: it remains in the SPDX notice and, for third-party files, in the SPDX policy. An `approved` status does not replace human confirmation of authorship and rights.
 
 Third-party material is admitted only after review of its source, rights holder, license, permitted use, attribution, and compatibility with the project. Third-party material retains its own license terms and does not automatically become GPL-3.0-only.
 

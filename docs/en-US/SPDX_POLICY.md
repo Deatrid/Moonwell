@@ -79,7 +79,7 @@ A changed license text must not be accepted merely by updating the digest. If a 
 
 ## 7. Relationship to the asset register
 
-SPDX_POLICY.toml points to ASSET_PROVENANCE.toml as the separate machine-readable asset register. The asset register defines the ID, path, origin type, and admission status; the SPDX policy defines the license, source, and actual notices. Both records must agree for each third-party asset.
+SPDX_POLICY.toml points to ASSET_PROVENANCE.toml as the separate machine-readable asset register. The asset register defines the ID, path, origin type, admission status, and exact `copyright` notice list; the SPDX policy defines the license, source, and actual notices. For original media, the `copyright` list must match the file or sidecar notices. For third-party assets, notices must agree across the file, ASSET_PROVENANCE.toml, and SPDX_POLICY.toml.
 
 ## 8. Automated validation
 
@@ -87,8 +87,10 @@ SPDX_POLICY.toml points to ASSET_PROVENANCE.toml as the separate machine-readabl
 
 SPDX License Expressions are parsed using dependencies with pinned versions and SHA-256 hashes in `requirements-doc-checks.txt`. Install them in a virtual environment as described in the [Development Workflow](DEVELOPMENT.md).
 
+For original media files, the `copyright` list in ASSET_PROVENANCE.toml must exactly match `SPDX-FileCopyrightText` in the header or sidecar. For third-party media, the `copyright` lists in both registries must match. The `rights_holder` field separately identifies the rights holder and does not replace copyright notices.
+
 Automated validation does not replace manual review of permitted use, license compatibility, source reliability, and actual authorship.
 
 ## 9. Media files
 
-This policy applies to all graphic, animation, and audio files. Binary formats and files without suitable comment syntax require an accompanying `.license` file. The provenance register additionally records media type, category, rights holder, and creation or acquisition date. The presence of an SPDX header or sidecar does not establish that rights are valid.
+This policy applies to all graphic, animation, and audio files. Binary formats and files without suitable comment syntax require an accompanying `.license` file. The provenance register additionally records media type, category, rights holder, creation or acquisition date, and the exact `copyright` notice list. For original media, this list must match `SPDX-FileCopyrightText` in the file or sidecar; for third-party material, it must also match the notices in `SPDX_POLICY.toml`. The presence of an SPDX header or sidecar does not establish that rights are valid.

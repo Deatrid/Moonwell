@@ -4,5 +4,5 @@
 # Machine-readable asset admission register.
 # Only assets reviewed and approved for repository distribution belong here.
 
-version = 2
+version = 3
 assets = []

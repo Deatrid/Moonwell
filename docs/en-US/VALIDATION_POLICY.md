@@ -41,7 +41,7 @@ The automated validator checks:
 7. **Markdown.** Blank lines before headings, existence of relative link targets, and prevention of links escaping the repository.
 8. **Localization.** Matching heading hierarchy in the Russian and English editions of each registered pair.
 9. **LICENSE.** Standard GNU GPL v3 markers and a SHA-256 digest matching the pinned value, so accidental text changes are detected.
-10. **Media register.** Every file under assets/ must have an ASSET_PROVENANCE.toml record with valid media type and category, directory alignment, creator, rights holder, YYYY-MM-DD date, purpose, status, and SPDX consistency.
+10. **Media register.** Every file under assets/ must have an ASSET_PROVENANCE.toml record with valid media type and category, directory alignment, creator, rights holder, `copyright` notice list, YYYY-MM-DD date, purpose, status, and consistent SPDX notices between the file and registries.
 
 The required-file list and localization pairs are maintained in the validator and must be updated together when normative documents are added.
 
@@ -49,7 +49,7 @@ Media-register checks and future UI validation levels are also described in the 
 
 ## 4. Validator unit tests
 
-The `tests/test_check_project.py` suite tests the validation mechanism itself, not just the current project files. Tests must cover valid cases and fail-closed behavior for malformed or duplicate SPDX tags, unsupported formats, missing sidecars, invalid registry entries, invalid media categories and types, invalid dates, category/path mismatches, unsafe paths, symbolic links, broken Markdown links, mismatched translation structures, and modifications to the license text.
+The `tests/test_check_project.py` suite tests the validation mechanism itself, not just the current project files. Tests must cover valid cases and fail-closed behavior for malformed or duplicate SPDX tags, unsupported formats, missing sidecars, invalid registry entries, invalid media categories and types, invalid dates, missing or mismatched `SPDX-FileCopyrightText` notices, category/path mismatches, unsafe paths, symbolic links, broken Markdown links, mismatched translation structures, and modifications to the license text.
 
 Test fixtures use temporary directories. They must not modify the project working tree or depend on the maintainer's personal files.
 
