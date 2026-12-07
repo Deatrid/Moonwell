@@ -7,7 +7,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 - **Project:** Moonwell.
 - **Repository owner and maintainer:** [@Deatrid](https://github.com/Deatrid).
-- **Primary localisation:** Russian.
+- **Primary localization:** Russian.
 - **English edition:** [Русская версия](../PROJECT_PRINCIPLES.md).
 - **Licence for original materials:** GNU GPL version 3 only (`GPL-3.0-only`).
 - **Status:** Foundational normative document proposal; effective after adoption into `main`.
@@ -41,20 +41,20 @@ Requirements are based on:
 - documentation for supported browsers, tools, and dependencies;
 - Moonwell's own project decisions and checks actually performed.
 
-Public technical documentation, standards, licences, specifications, and documented technology capabilities may be studied. Such information may justify compatibility, accessibility, security, and implementation correctness. Substantive claims must be supported by sources and, where necessary, by the relevant version or edition and access date.
+Public technical documentation, standards, licenses, specifications, and documented technology capabilities may be studied. Such information may justify compatibility, accessibility, security, and implementation correctness. Substantive claims must be supported by sources and, where necessary, by the relevant version or edition and access date.
 
-Source material must be summarised in the project's own words. Technical facts, observations, hypotheses, and project decisions must be distinguished. Information about how a third-party system behaves does not, by itself, determine how Moonwell should look or work.
+Source material must be summarized in the project's own words. Technical facts, observations, hypotheses, and project decisions must be distinguished. Information about how a third-party system behaves does not, by itself, determine how Moonwell should look or work.
 
 ### 1.2. Independent design and implementation
 
-Moonwell's information architecture, behaviour, visual system, components, markup, styles, text, artwork, and examples are created independently and must be explainable through a user task, a functional requirement, or a verifiable quality criterion.
+Moonwell's information architecture, behavior, visual system, components, markup, styles, text, artwork, and examples are created independently and must be explainable through a user task, a functional requirement, or a verifiable quality criterion.
 
 Without a verified legal basis and the required permissions, the following are prohibited:
 
 - copying, transferring, decompiling, or adapting third-party source code or closed implementations;
 - including third-party screenshots, images, textures, models, fonts, audio, sprites, or other creative assets;
 - copying third-party text, descriptions, or other protected materials;
-- reproducing recognisable compositions, proportions, palettes, silhouettes, screen sequences, icons, or other distinctive creative choices of a particular product;
+- reproducing recognizable compositions, proportions, palettes, silhouettes, screen sequences, icons, or other distinctive creative choices of a particular product;
 - defining a task as making a copy of a specific third-party interface, screen, or work.
 
 General functional ideas, open technical standards, and common interaction patterns may serve as a basis for independent implementation. This does not permit copying a specific visual or textual expression of those ideas.
@@ -65,18 +65,18 @@ Substantive changes follow these stages:
 
 1. **Problem analysis:** identify the user problem, intended outcome, and constraints.
 2. **Requirements:** define a neutral user need and verifiable conditions.
-3. **Specification:** describe the structure, behaviour, states, constraints, and acceptance criteria.
+3. **Specification:** describe the structure, behavior, states, constraints, and acceptance criteria.
 4. **Approval:** check the specification against Moonwell's purpose and these principles before implementation begins.
 5. **Implementation:** independently implement the approved solution.
 6. **Validation:** compare the result with the acceptance criteria and record the actual results.
-7. **Audit:** check specification compliance, quality, localisation, licensing, material provenance, and change safety.
+7. **Audit:** check specification compliance, quality, localization, licensing, material provenance, and change safety.
 8. **Integration:** integrate the change into `main` through the established review process.
 
 Requirements use identifiers in the form `MW-REQ-NNN`; project decisions use `MW-DEC-NNN`. Identifiers are permanent and must not be reused. A substantive decision record must include the problem, user need, constraints, rationale, affected documents and files, acceptance criteria, checks actually performed, and related commits or Pull Requests.
 
-When information is reconstructed from project history, the record must be labelled retrospective. Do not invent dates, discussions, sources, or test results. Documentation must reflect the actual state of the project; unverified capabilities, limitations, and deferred decisions must be identified explicitly.
+When information is reconstructed from project history, the record must be labeled retrospective. Do not invent dates, discussions, sources, or test results. Documentation must reflect the actual state of the project; unverified capabilities, limitations, and deferred decisions must be identified explicitly.
 
-Editorial and small technical corrections may use a simplified process when they do not change requirements, behaviour, architecture, the visual system, or project boundaries. The reason for simplification must be apparent from the change.
+Editorial and small technical corrections may use a simplified process when they do not change requirements, behavior, architecture, the visual system, or project boundaries. The reason for simplification must be apparent from the change.
 
 ### 1.4. Interface quality
 
@@ -115,7 +115,7 @@ Automation must have only the permissions it needs. Secrets and privileged event
 
 `main` is the only permanent working branch. Changes are developed in short-lived topic branches and, where appropriate, integrated through Pull Requests describing the goal, acceptance criteria, and validation results.
 
-Before merging, review the final diff, documentation, localisation, licensing, CI, and compliance with the specification. A project with one maintainer may use a formal self-review checklist; a second independent reviewer must not be implied when none actually exists. Protection of `main` against force-pushes and deletion must be configured separately in GitHub and verified independently of this document.
+Before merging, review the final diff, documentation, localization, licensing, CI, and compliance with the specification. A project with one maintainer may use a formal self-review checklist; a second independent reviewer must not be implied when none actually exists. Protection of `main` against force-pushes and deletion must be configured separately in GitHub and verified independently of this document.
 
 Substantive changes to these principles require a separate proposal explaining the rationale, effects on other documents, and the plan for synchronising both locales. Git history preserves earlier editions; decisions must not be rewritten retroactively.
 
@@ -131,12 +131,12 @@ Moonwell prefers free and open-source software and open standards without imposi
 
 - Free and open solutions are considered by default when selecting tools and dependencies.
 - A specific JavaScript framework, build system, or infrastructure is not selected in advance; its necessity must be demonstrated through practical validation.
-- Proprietary tools or dependencies are acceptable when justified by a specific need. Their purpose, provider, licence, limitations, and effects on compatibility, security, and reproducibility must be stated clearly.
+- Proprietary tools or dependencies are acceptable when justified by a specific need. Their purpose, provider, license, limitations, and effects on compatibility, security, and reproducibility must be stated clearly.
 - Every new dependency is reviewed for purpose, maintenance, security, provenance, and licensing.
 - Closed-source binaries, fonts, images, and other assets must not be included or distributed without the necessary rights and permissions.
 - Demonstration code, a library, and an end-user application are different product levels. A demonstration must not be described as a stable API until that status has been separately designed and validated.
 
-The goal is to preserve technological independence, choose the minimum necessary complexity, and document the limitations of selected tools and components honestly. Preferring free software does not automatically prohibit justified third-party technologies or change their licences.
+The goal is to preserve technological independence, choose the minimum necessary complexity, and document the limitations of selected tools and components honestly. Preferring free software does not automatically prohibit justified third-party technologies or change their licenses.
 
 ## 3. Separate Russian and English editions of documents
 
@@ -148,7 +148,7 @@ The Russian edition is the primary, original, and authoritative version. The Eng
 - Identifiers, filenames, paths, commands, package names, APIs, and other technical labels are not translated.
 - Changes to normative content must be reflected in both editions as part of the same project change, preferably in one Pull Request.
 - A document is not considered fully localised if one of its required editions is missing, outdated, or contains unverified differences in meaning.
-- A temporary absence or incomplete state of a translation must be labelled clearly; incomplete localisation must not be presented as current.
+- A temporary absence or incomplete state of a translation must be labeled clearly; incomplete localization must not be presented as current.
 
 ## 4. Authorship, ownership, and attribution
 
@@ -164,29 +164,29 @@ Authorship, rights ownership, provenance, and terms of use must be clear for ori
   ```
 
 - When a format does not support comments, authorship and licensing details must be provided in accompanying metadata or a provenance register.
-- For third-party materials, preserve the author or rights holder, source, licence, permitted use, and required attribution. Third-party materials must not be claimed as Moonwell property.
-- Before including third-party code or assets, verify the rights, licence terms, compatibility, and required notices. Unknown provenance means the material is not approved for distribution.
+- For third-party materials, preserve the author or rights holder, source, license, permitted use, and required attribution. Third-party materials must not be claimed as Moonwell property.
+- Before including third-party code or assets, verify the rights, license terms, compatibility, and required notices. Unknown provenance means the material is not approved for distribution.
 - A third-party contribution may be accepted under GPL-3.0-only only when the contributor confirms the necessary rights and agrees to provide the contribution for distribution under these terms. Authorship and ownership do not automatically transfer to the repository owner; transfer of exclusive rights requires a separate explicit agreement.
-- Names, logos, and trademarks of third-party organisations remain the property of their respective rights holders.
+- Names, logos, and trademarks of third-party organizations remain the property of their respective rights holders.
 
-Git history, copyright notices, licences, attribution, and the asset provenance register must make it possible to establish where materials came from and how they changed. Automated metadata checks do not replace human rights review.
+Git history, copyright notices, licenses, attribution, and the asset provenance register must make it possible to establish where materials came from and how they changed. Automated metadata checks do not replace human rights review.
 
-## 5. Project licence — GNU GPL version 3 only
+## 5. Project license — GNU GPL version 3 only
 
 Original Moonwell materials may be published under the **GNU General Public License version 3 only** when their authors or rights holders are entitled to grant distribution rights under these terms.
 
 - **SPDX identifier:** `GPL-3.0-only`.
 - Choosing `GPL-3.0-only` means GNU GPL version 3 specifically and does not automatically permit the use of later versions.
-- The licence applies to original source code, documentation, specifications, demonstration materials, original artwork, and other copyright-protected project materials unless different terms are explicitly stated for a particular item.
+- The license applies to original source code, documentation, specifications, demonstration materials, original artwork, and other copyright-protected project materials unless different terms are explicitly stated for a particular item.
 - The repository root must contain the complete, unmodified text of GNU GPL version 3 in the `LICENSE` file.
-- Each original file must contain an appropriate authorship and SPDX licence notice or have an unambiguous entry in a supporting register.
-- Third-party materials under separate licences retain their own terms. Compatibility and compliance with rights-holder requirements must be checked before inclusion; the Moonwell licence does not automatically relicense them.
-- GPL-3.0-only does not grant the project rights to third-party code, images, fonts, trademarks, documentation, or other materials, and does not change their original licences.
+- Each original file must contain an appropriate authorship and SPDX license notice or have an unambiguous entry in a supporting register.
+- Third-party materials under separate licenses retain their own terms. Compatibility and compliance with rights-holder requirements must be checked before inclusion; the Moonwell license does not automatically relicense them.
+- GPL-3.0-only does not grant the project rights to third-party code, images, fonts, trademarks, documentation, or other materials, and does not change their original licenses.
 
-The project licence applies only to materials that the relevant authors or rights holders are entitled to distribute under these terms.
+The project license applies only to materials that the relevant authors or rights holders are entitled to distribute under these terms.
 
 ---
 
 ## Project principles in brief
 
-**Define the task neutrally. Design independently. Prefer openness reasonably. Document provenance. Respect the selected licence. Validate results with evidence.**
+**Define the task neutrally. Design independently. Prefer openness reasonably. Document provenance. Respect the selected license. Validate results with evidence.**
