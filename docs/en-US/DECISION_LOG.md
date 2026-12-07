@@ -161,3 +161,17 @@ Each entry must contain:
 - **Acceptance criteria:** All 36 project files carry leading SPDX-FileCopyrightText and SPDX-License-Identifier: GPL-3.0-only notices; the root LICENSE matches the pinned unmodified GPL v3 text; no orphan sidecars or unregistered media assets remain; common media files outside assets/ are rejected; documentation language pairs are aligned; external tools and their licenses are listed without incorrectly treating them as Moonwell-licensed files.
 - **Validation:** CI run #46 on revision a4f31fe4cb842b15594a35fd4ec8cb9802375407 succeeded: all 54 tests passed and the validator checked 37 Git files. (https://github.com/Deatrid/Moonwell/actions/runs/47894366330). This run validates the validator and SPDX documentation changes before this decision entry was added; the entry itself is covered by the subsequent CI run.
 - **Limitations:** Automated checks do not establish legal ownership, factual authorship, or license compatibility. External package licenses are recorded from publisher-provided PyPI metadata and must be rechecked when versions change. New or uncommon media formats require an update to the validator's recognized set. The asset register is empty at the time of this audit; no media files were added.
+
+
+### MW-DEC-018 — Align Overview metrics with current data
+
+- **Type:** Current decision
+- **Decision date:** 2026-12-07
+- **Context:** The first prototype audit found two inconsistencies: the Completed and In focus metrics were static sample values unrelated to the task list, and the initial activity entry called a newly created task a record.
+- **Neutral requirement:** Every overview metric must help explain the current state and be derived from the demonstration's actual data; event text must describe the corresponding action.
+- **Alternatives considered:** Keep illustrative numbers with a demo disclaimer; remove the metrics; replace them with three consistent counters for the current task list. The last option was selected.
+- **Decision:** Active, completed, and total task counts are derived from the same DOM task list whenever it changes. Static sample values for weekly completions and focus hours were removed. The initial task-creation event label was corrected. Russian and English specifications and QA criteria were synchronized.
+- **Implementation:** `examples/overview/index.html`, `examples/overview/app.js`, both editions of `INTERFACE_CONCEPTS.md`, both editions of `QUALITY_ASSURANCE.md`, and both editions of `DECISION_LOG.md`.
+- **Acceptance criteria:** All three metrics match the number and state of list items; adding or toggling a task updates every metric; the initial event uses the term task; both localizations preserve the same meaning.
+- **Validation:** Repository automation and manual browser checks must be recorded separately for the final commit. Browser checks had not been performed when this entry was written.
+- **Limitations:** Demo data remains in page memory only; counters represent the current list, not historical statistics.
