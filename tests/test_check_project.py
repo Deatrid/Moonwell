@@ -654,16 +654,16 @@ class AssetRegistryTests(unittest.TestCase):
             (root / "assets/graphics/icons").mkdir(parents=True)
             (root / "assets/graphics/icons/vendor.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
-                'version = 1\\n[[assets]]\\n'
-                'id = "vendor-icon"\\npath = "assets/graphics/icons/vendor.svg"\\n'
-                'kind = "third-party"\\ncreator = "Vendor"\\n'
-                'purpose = "Fixture."\\norigin = "https://example.org/vendor.svg"\\n'
-                'status = "approved"\\n'
+                'version = 1\n[[assets]]\n'
+                'id = "vendor-icon"\npath = "assets/graphics/icons/vendor.svg"\n'
+                'kind = "third-party"\ncreator = "Vendor"\n'
+                'purpose = "Fixture."\norigin = "https://example.org/vendor.svg"\n'
+                'status = "approved"\n'
             )
             extra = (
-                '[files."assets/graphics/icons/vendor.svg"]\\nclassification = "third-party"\\n'
-                'reason = "Fixture."\\nsource = "https://example.org/vendor.svg"\\n'
-                'license = "MIT"\\ncopyright = ["2024 Vendor"]\\n'
+                '[files."assets/graphics/icons/vendor.svg"]\nclassification = "third-party"\n'
+                'reason = "Fixture."\nsource = "https://example.org/vendor.svg"\n'
+                'license = "MIT"\ncopyright = ["2024 Vendor"]\n'
             )
             paths = self.make_root(root, manifest, extra)
             paths.append("assets/graphics/icons/vendor.svg")
@@ -680,18 +680,18 @@ class AssetRegistryTests(unittest.TestCase):
             asset_path = "assets/graphics/icons/icon.svg"
             (root / "assets/graphics/icons").mkdir(parents=True)
             (root / asset_path).write_text(
-                "<!--\\n"
-                "SPDX-FileCopyrightText: 2026 Different Copyright\\n"
-                "SPDX-License-Identifier: GPL-3.0-only\\n"
-                "-->\\n<svg/>\\n",
+                "<!--\n"
+                "SPDX-FileCopyrightText: 2026 Different Copyright\n"
+                "SPDX-License-Identifier: GPL-3.0-only\n"
+                "-->\n<svg/>\n",
                 encoding="utf-8",
             )
             manifest = (
-                'version = 1\\n[[assets]]\\n'
-                'id = "icon"\\npath = "assets/graphics/icons/icon.svg"\\n'
-                'kind = "original"\\ncreator = "Test"\\n'
-                'purpose = "Fixture."\\norigin = "created-internally"\\n'
-                'status = "approved"\\n'
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\n'
+                'status = "approved"\n'
             )
             paths = self.make_root(root, manifest)
             paths.append(asset_path)
