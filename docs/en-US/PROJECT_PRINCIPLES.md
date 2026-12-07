@@ -1,6 +1,6 @@
 <!--
 SPDX-FileCopyrightText: 2026 Deatrid
-SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-License-Identifier: GPL-3.0-only
 -->
 
 # Moonwell Project Principles
@@ -155,7 +155,7 @@ Russian is the primary language of Moonwell. English (US) is the additional loca
 
 ## 9. Authorship, licensing, and asset provenance
 
-The selected licence for original Moonwell materials is the **GNU General Public License v3.0 or later** (SPDX: `GPL-3.0-or-later`). It applies only to materials that the relevant copyright holder is entitled to offer under those terms.
+The selected licence for original Moonwell materials is the **GNU General Public License v3.0 or later** (SPDX: `GPL-3.0-only`). It applies only to materials that the relevant copyright holder is entitled to offer under those terms.
 
 Every distributed material must have correct authorship and licensing notices or an unambiguous entry in a supporting register. For formats that do not support comments, use a verifiable sidecar file or another explicitly documented method.
 
