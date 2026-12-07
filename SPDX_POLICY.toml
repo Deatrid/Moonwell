@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+
+version = 1
+project_license = "GPL-3.0-only"
+license_file = "LICENSE"
+license_sha256 = "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+asset_manifest = "ASSET_PROVENANCE.toml"
+
+required_files = [
+  "LICENSE",
+  "README.md",
+  "README.en-US.md",
+  "SPDX_POLICY.toml",
+  "ASSET_PROVENANCE.toml",
+  "requirements-checks.txt",
+  "docs/PROJECT_PRINCIPLES.md",
+  "docs/en-US/PROJECT_PRINCIPLES.md",
+  "docs/PROJECT_STRUCTURE.md",
+  "docs/en-US/PROJECT_STRUCTURE.md",
+  "docs/DEVELOPMENT_WORKFLOW.md",
+  "docs/en-US/DEVELOPMENT_WORKFLOW.md",
+  "docs/QUALITY_ASSURANCE.md",
+  "docs/en-US/QUALITY_ASSURANCE.md",
+  "docs/CI_TRUST_MODEL.md",
+  "docs/en-US/CI_TRUST_MODEL.md",
+  "docs/SPDX_POLICY.md",
+  "docs/en-US/SPDX_POLICY.md",
+  "docs/ASSET_PROVENANCE.md",
+  "docs/en-US/ASSET_PROVENANCE.md",
+  ".github/workflows/quality-checks.yml",
+  "scripts/check_project.py",
+  "tests/test_check_project.py"
+]
+
+[[localization_pairs]]
+ru = "README.md"
+en = "README.en-US.md"
+
+[[localization_pairs]]
+ru = "docs/PROJECT_PRINCIPLES.md"
+en = "docs/en-US/PROJECT_PRINCIPLES.md"
+
+[[localization_pairs]]
+ru = "docs/PROJECT_STRUCTURE.md"
+en = "docs/en-US/PROJECT_STRUCTURE.md"
+
+[[localization_pairs]]
+ru = "docs/DEVELOPMENT_WORKFLOW.md"
+en = "docs/en-US/DEVELOPMENT_WORKFLOW.md"
+
+[[localization_pairs]]
+ru = "docs/QUALITY_ASSURANCE.md"
+en = "docs/en-US/QUALITY_ASSURANCE.md"
+
+[[localization_pairs]]
+ru = "docs/CI_TRUST_MODEL.md"
+en = "docs/en-US/CI_TRUST_MODEL.md"
+
+[[localization_pairs]]
+ru = "docs/SPDX_POLICY.md"
+en = "docs/en-US/SPDX_POLICY.md"
+
+[[localization_pairs]]
+ru = "docs/ASSET_PROVENANCE.md"
+en = "docs/en-US/ASSET_PROVENANCE.md"
+
+[files."LICENSE"]
+classification = "license-text"
+reason = "Unmodified standard GNU GPL version 3 text; preserve the original copyright and license notice."

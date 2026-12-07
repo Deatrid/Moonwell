@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+# Unprivileged repository validation; it does not publish or mutate the repository.
+
+name: Moonwell quality checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-validation:
+    name: Repository, documentation, and licensing checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the revision to validate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Create isolated Python environment
+        run: python3 -m venv .venv
+
+      - name: Install hash-pinned validation dependencies
+        run: >-
+          .venv/bin/python -m pip install
+          --require-hashes --only-binary=:all:
+          -r requirements-checks.txt
+
+      - name: Run validator unit tests
+        run: .venv/bin/python -m unittest discover --start-directory tests --verbose
+
+      - name: Validate repository
+        run: .venv/bin/python scripts/check_project.py
