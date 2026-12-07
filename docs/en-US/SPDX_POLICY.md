@@ -88,3 +88,7 @@ SPDX_POLICY.toml points to ASSET_PROVENANCE.toml as the separate machine-readabl
 SPDX License Expressions are parsed using dependencies with pinned versions and SHA-256 hashes in `requirements-doc-checks.txt`. Install them in a virtual environment as described in the [Development Workflow](DEVELOPMENT.md).
 
 Automated validation does not replace manual review of permitted use, license compatibility, source reliability, and actual authorship.
+
+## 9. Media files
+
+This policy applies to all graphic, animation, and audio files. Binary formats and files without suitable comment syntax require an accompanying `.license` file. The provenance register additionally records media type, category, rights holder, and creation or acquisition date. The presence of an SPDX header or sidecar does not establish that rights are valid.
