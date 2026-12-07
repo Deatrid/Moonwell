@@ -15,17 +15,23 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = "SPDX_POLICY.toml"
+ASSET_REGISTRY = "ASSET_PROVENANCE.toml"
 PROJECT_LICENSE = "GPL-3.0-only"
 LICENSE_SHA256 = "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
 
 REQUIRED = {
     "LICENSE",
     POLICY,
+    ASSET_REGISTRY,
     "requirements-doc-checks.txt",
     "README.md",
     "README.en-US.md",
     "docs/PROJECT_PRINCIPLES.md",
     "docs/en-US/PROJECT_PRINCIPLES.md",
+    "docs/PROJECT_STRUCTURE.md",
+    "docs/en-US/PROJECT_STRUCTURE.md",
+    "docs/QUALITY_ASSURANCE.md",
+    "docs/en-US/QUALITY_ASSURANCE.md",
     "docs/VALIDATION_POLICY.md",
     "docs/en-US/VALIDATION_POLICY.md",
     "docs/SPDX_POLICY.md",
@@ -46,6 +52,8 @@ REQUIRED = {
 PAIRS = (
     ("README.md", "README.en-US.md"),
     ("docs/PROJECT_PRINCIPLES.md", "docs/en-US/PROJECT_PRINCIPLES.md"),
+    ("docs/PROJECT_STRUCTURE.md", "docs/en-US/PROJECT_STRUCTURE.md"),
+    ("docs/QUALITY_ASSURANCE.md", "docs/en-US/QUALITY_ASSURANCE.md"),
     ("docs/VALIDATION_POLICY.md", "docs/en-US/VALIDATION_POLICY.md"),
     ("docs/SPDX_POLICY.md", "docs/en-US/SPDX_POLICY.md"),
     ("docs/CI_TRUST_MODEL.md", "docs/en-US/CI_TRUST_MODEL.md"),
@@ -262,13 +270,15 @@ def load_policy(paths: set[str], root: Path | None = None) -> dict[str, dict]:
         fail(f"{POLICY}: invalid TOML: {error}")
         return {}
 
-    if set(data) - {"version", "project_license", "files"}:
+    if set(data) - {"version", "project_license", "asset_manifest", "files"}:
         fail(f"{POLICY}: unsupported root keys")
     version = data.get("version")
     if type(version) is not int or version != 1:
         fail(f"{POLICY}: version must be the integer 1")
     if data.get("project_license") != PROJECT_LICENSE:
         fail(f"{POLICY}: project_license must be exactly {PROJECT_LICENSE}")
+    if data.get("asset_manifest") != ASSET_REGISTRY:
+        fail(f"{POLICY}: asset_manifest must be exactly {ASSET_REGISTRY}")
 
     entries = data.get("files", {})
     if not isinstance(entries, dict):
@@ -327,6 +337,114 @@ def load_policy(paths: set[str], root: Path | None = None) -> dict[str, dict]:
     if result.get("LICENSE", {}).get("classification") != "license-text":
         fail(f"{POLICY}: root LICENSE requires an explicit license-text entry")
     return result
+
+
+
+def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
+    """Validate every admitted asset and reject unregistered files under assets/."""
+    root = ROOT if root is None else root
+    known = set(paths)
+    raw = read(ASSET_REGISTRY, root)
+    if raw is None:
+        return
+    try:
+        data = tomllib.loads(raw)
+    except tomllib.TOMLDecodeError as error:
+        fail(f"{ASSET_REGISTRY}: invalid TOML: {error}")
+        return
+
+    if set(data) != {"version", "assets"}:
+        fail(f"{ASSET_REGISTRY}: only version and assets root keys are allowed")
+    if type(data.get("version")) is not int or data.get("version") != 1:
+        fail(f"{ASSET_REGISTRY}: version must be the integer 1")
+
+    entries = data.get("assets")
+    if not isinstance(entries, list):
+        fail(f"{ASSET_REGISTRY}: assets must be an array of tables")
+        return
+
+    policy = load_policy(known, root)
+    required = {"id", "path", "kind", "creator", "purpose", "origin", "status"}
+    optional = {"attribution", "notes"}
+    seen_ids: set[str] = set()
+    seen_paths: set[str] = set()
+
+    for index, entry in enumerate(entries):
+        label = f"{ASSET_REGISTRY}: asset entry {index + 1}"
+        if not isinstance(entry, dict) or not required.issubset(entry) or set(entry) - required - optional:
+            fail(f"{label}: required fields or allowed fields do not match the schema")
+            continue
+
+        asset_id = entry["id"]
+        if (
+            not isinstance(asset_id, str)
+            or re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,63}", asset_id) is None
+            or asset_id in seen_ids
+        ):
+            fail(f"{label}: id must be a unique lowercase identifier")
+            continue
+        seen_ids.add(asset_id)
+
+        asset_path = entry["path"]
+        if (
+            not isinstance(asset_path, str)
+            or not normalized_registry_path(asset_path)
+            or not asset_path.startswith("assets/")
+            or asset_path.endswith(".license")
+        ):
+            fail(f"{label}: path must be a normalized file path under assets/")
+            continue
+        if asset_path in seen_paths:
+            fail(f"{label}: asset path is registered more than once: {asset_path}")
+            continue
+        seen_paths.add(asset_path)
+
+        source_path = safe_path(root, asset_path)
+        if asset_path not in known or source_path is None or not source_path.is_file():
+            fail(f"{label}: asset must exist in Git inventory as a regular non-symlink file")
+            continue
+
+        kind = entry["kind"]
+        if not isinstance(kind, str) or kind not in {"original", "third-party"}:
+            fail(f"{label}: kind must be original or third-party")
+            continue
+
+        for field in ("creator", "purpose"):
+            value = entry[field]
+            if not isinstance(value, str) or not value.strip():
+                fail(f"{label}: {field} must be a non-empty string")
+
+        if entry["status"] != "approved":
+            fail(f"{label}: only approved assets may be present in the public repository")
+
+        for field in optional:
+            value = entry.get(field)
+            if value is not None and not isinstance(value, str):
+                fail(f"{label}: optional field {field} must be a string")
+
+        origin = entry["origin"]
+        policy_entry = policy.get(asset_path)
+        if kind == "original":
+            if origin != "created-internally":
+                fail(f"{label}: original assets must use origin = created-internally")
+            if policy_entry and policy_entry.get("classification") == "third-party":
+                fail(f"{label}: original asset conflicts with a third-party SPDX entry")
+        else:
+            parsed = urlsplit(origin) if isinstance(origin, str) else None
+            if not parsed or parsed.scheme != "https" or not parsed.netloc:
+                fail(f"{label}: third-party origin must be an HTTPS URL")
+            if not policy_entry or policy_entry.get("classification") != "third-party":
+                fail(f"{label}: third-party asset requires an exact third-party entry in {POLICY}")
+            elif policy_entry.get("source") != origin:
+                fail(f"{label}: origin does not match the HTTPS source in {POLICY}")
+
+    unregistered = sorted(
+        path for path in known
+        if path.startswith("assets/") and not path.endswith(".license") and path not in seen_paths
+    )
+    for path in unregistered:
+        fail(f"{path}: asset is missing from {ASSET_REGISTRY}")
+
 
 
 def check_spdx(paths: list[str], root: Path | None = None) -> None:
@@ -572,6 +690,7 @@ def main() -> int:
         fail(f"required file missing from Git inventory: {missing}")
 
     check_spdx(paths, root)
+    check_asset_registry(paths, root)
     check_markdown(paths, root)
     check_license_text(root)
 
