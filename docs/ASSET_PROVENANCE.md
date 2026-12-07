@@ -22,7 +22,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ## 3. Машиночитаемая запись
 
-Каждая запись ASSET_PROVENANCE.toml версии 2 должна содержать id, path, kind, media_type, category, creator, rights_holder, created_or_obtained, purpose, origin и status. ID — уникальный строчный идентификатор. Путь указывает на существующий обычный файл внутри assets/. created_or_obtained задаётся в формате YYYY-MM-DD. attribution и notes являются необязательными текстовыми пояснениями. Валидатор проверяет совместимость типа, категории и каталога.
+Каждая запись ASSET_PROVENANCE.toml версии 3 должна содержать id, path, kind, media_type, category, creator, rights_holder, copyright, created_or_obtained, purpose, origin и status. ID — уникальный строчный идентификатор. Путь указывает на существующий обычный файл внутри assets/. created_or_obtained задаётся в формате YYYY-MM-DD. copyright — непустой список точных уведомлений SPDX-FileCopyrightText. Он должен совпадать с уведомлениями файла или sidecar. attribution и notes являются необязательными текстовыми пояснениями. Валидатор проверяет совместимость типа, категории и каталога.
 
 Пример оригинального актива:
 
@@ -35,12 +35,15 @@ media_type = "audio"
 category = "ui-sound"
 creator = "Example Creator"
 rights_holder = "Example Rights Holder"
+copyright = ["2026 Example Creator"]
 created_or_obtained = "2026-12-07"
 purpose = "Optional confirmation signal for an approved interface action."
 origin = "created-internally"
 status = "approved"
 notes = "Preserve synthesis parameters and editable source."
 ~~~
+
+Пример условный и не описывает реально существующий файл или правообладателя.
 
 Категория задаёт каталог и допустимый тип: icon — vector-image или raster-image в assets/graphics/icons/; texture — raster-image в assets/graphics/textures/; illustration — vector-image или raster-image в assets/graphics/illustrations/; motion — animation в assets/motion/; ui-sound — audio в assets/audio/ui/. Для стороннего актива kind задаётся как third-party, origin содержит точный HTTPS-источник, а путь, источник, лицензия и уведомления совпадают с записью в SPDX_POLICY.toml. До проверки прав статус approved не присваивается.
 
@@ -51,12 +54,15 @@ notes = "Preserve synthesis parameters and editable source."
 - уникальный ID и точный путь в репозитории;
 - назначение и место использования в Moonwell;
 - автор и правообладатель;
-- точный источник или описание самостоятельного создания; тип и категория медиа;
+- точный источник для стороннего материала или описание самостоятельного создания в `notes`/связанной записи; тип и категория медиа;
 - дата получения или создания;
-- лицензия или разрешение и допустимый способ использования;
-- требуемая атрибуция и уведомления;
+- точные уведомления `SPDX-FileCopyrightText` в обязательном поле `copyright`;
+- лицензия и условия использования через SPDX-заголовок/sidecar и точную запись `SPDX_POLICY.toml` для стороннего материала;
+- требуемая атрибуция и ограничения использования.
 - совместимость с лицензией проекта;
 - статус проверки и ограничения.
+
+Поле `rights_holder` описывает правообладателя и не обязано дословно совпадать с текстом уведомления об авторском праве. Поле `copyright` отдельно фиксирует точные уведомления SPDX, которые должны совпадать с файлом или sidecar. Для стороннего материала список `copyright` также должен точно совпадать с записью в `SPDX_POLICY.toml`. Лицензия остаётся в SPDX-маркировке файла и, для стороннего материала, в SPDX-реестре; она намеренно не дублируется отдельным полем.
 
 Для самостоятельно созданного актива следует сохранять исходный редактируемый файл, когда это разумно, и кратко фиксировать процесс создания. Нельзя задним числом придумывать автора, дату или источник.
 
