@@ -372,14 +372,14 @@ class AssetRegistryTests(unittest.TestCase):
         check_project.ERRORS.clear()
 
     def make_root(self, root: Path, manifest: str, policy_extra: str = "") -> list[str]:
-        manifest = manifest.replace("version = 1\\n", "version = 2\\n", 1)
+        manifest = manifest.replace("version = 1\n", "version = 2\n", 1)
         manifest = manifest.replace(
-            "[[assets]]\\n",
-            "[[assets]]\\n"
-            'media_type = "vector-image"\\n'
-            'category = "icon"\\n'
-            'rights_holder = "Test Rights Holder"\\n'
-            'created_or_obtained = "2026-12-07"\\n',
+            "[[assets]]\n",
+            "[[assets]]\n"
+            'media_type = "vector-image"\n'
+            'category = "icon"\n'
+            'rights_holder = "Test Rights Holder"\n'
+            'created_or_obtained = "2026-12-07"\n',
         )
         (root / "LICENSE").write_text("GNU GENERAL PUBLIC LICENSE", encoding="utf-8")
         (root / "SPDX_POLICY.toml").write_text(
@@ -443,7 +443,7 @@ class AssetRegistryTests(unittest.TestCase):
             root = Path(directory)
             (root / "assets/graphics/icons").mkdir(parents=True)
             for name in ("one.svg", "two.svg"):
-                (root / "assets" / name).write_text("<svg/>", encoding="utf-8")
+                (root / "assets/graphics/icons" / name).write_text("<svg/>", encoding="utf-8")
             common = (
                 'id = "same-id"\nkind = "original"\ncreator = "Test"\n'
                 'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
@@ -554,10 +554,10 @@ class AssetRegistryTests(unittest.TestCase):
             (root / "assets/graphics/icons").mkdir(parents=True)
             (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
-                'version = 1\\n[[assets]]\\n'
-                'id = "icon"\\npath = "assets/graphics/icons/icon.svg"\\n'
-                'kind = "original"\\ncreator = "Test"\\n'
-                'purpose = "Fixture."\\norigin = "created-internally"\\nstatus = "approved"\\n'
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
             registry = root / "ASSET_PROVENANCE.toml"
@@ -578,16 +578,16 @@ class AssetRegistryTests(unittest.TestCase):
             (root / "assets/graphics/icons").mkdir(parents=True)
             (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
-                'version = 1\\n[[assets]]\\n'
-                'id = "icon"\\npath = "assets/graphics/icons/icon.svg"\\n'
-                'kind = "original"\\ncreator = "Test"\\n'
-                'purpose = "Fixture."\\norigin = "created-internally"\\nstatus = "approved"\\n'
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
             registry = root / "ASSET_PROVENANCE.toml"
             registry.write_text(
                 registry.read_text(encoding="utf-8").replace(
-                    'rights_holder = "Test Rights Holder"\\n', "",
+                    'rights_holder = "Test Rights Holder"\n', "",
                 ),
                 encoding="utf-8",
             )
@@ -601,10 +601,10 @@ class AssetRegistryTests(unittest.TestCase):
             (root / "assets/graphics/icons").mkdir(parents=True)
             (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
-                'version = 1\\n[[assets]]\\n'
-                'id = "icon"\\npath = "assets/graphics/icons/icon.svg"\\n'
-                'kind = "original"\\ncreator = "Test"\\n'
-                'purpose = "Fixture."\\norigin = "created-internally"\\nstatus = "approved"\\n'
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
             registry = root / "ASSET_PROVENANCE.toml"
@@ -625,10 +625,10 @@ class AssetRegistryTests(unittest.TestCase):
             (root / "assets/graphics/icons").mkdir(parents=True)
             (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
-                'version = 1\\n[[assets]]\\n'
-                'id = "icon"\\npath = "assets/graphics/icons/icon.svg"\\n'
-                'kind = "original"\\ncreator = "Test"\\n'
-                'purpose = "Fixture."\\norigin = "created-internally"\\nstatus = "approved"\\n'
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
             registry = root / "ASSET_PROVENANCE.toml"
