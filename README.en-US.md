@@ -29,7 +29,7 @@ Russian is the project's primary language. The English (US) edition is maintaine
 - [Development Workflow](docs/en-US/DEVELOPMENT.md)
 - [Decision Log](docs/en-US/DECISION_LOG.md)
 
-The Russian editions are located in [docs](docs/).
+The Russian-language project documentation begins with the [Project Principles](docs/PROJECT_PRINCIPLES.md).
 
 ## Project validation
 
