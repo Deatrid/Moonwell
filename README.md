@@ -33,6 +33,7 @@ Moonwell — самостоятельный проект по созданию �
 - [Медиа-система](docs/MEDIA_SYSTEM.md)
 - [Процесс разработки](docs/DEVELOPMENT.md)
 - [Структура проекта](docs/PROJECT_STRUCTURE.md)
+- [Концепции интерфейсов](docs/INTERFACE_CONCEPTS.md)
 - [Обеспечение качества UI](docs/QUALITY_ASSURANCE.md)
 - [Журнал проектных решений](docs/DECISION_LOG.md)
 
