@@ -45,6 +45,12 @@ class OverviewLocalizationTests(unittest.TestCase):
                     f"{locale} translation dictionary is missing: {sorted(missing)}",
                 )
 
+    def test_document_language_uses_the_selected_locale(self) -> None:
+        self.assertIn(
+            'document.documentElement.lang = locale === "ru" ? "ru" : "en-US";',
+            self.js,
+        )
+
     def test_task_form_allows_localized_custom_validation(self) -> None:
         match = re.search(r'<form\b[^>]*\bid="task-form"[^>]*>', self.html)
         self.assertIsNotNone(match, "Overview task form must exist")
