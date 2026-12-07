@@ -211,6 +211,12 @@ h2 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 400; 
   .panel { padding: 18px 15px; }
   .footer { flex-direction: column; }
 }
+@media (max-width: 420px) {
+  .topbar { flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 13px 0; }
+  .topbar-context, .topbar-actions { width: 100%; }
+  .topbar-actions { justify-content: space-between; }
+  .demo-note { max-width: none; font-size: 10px; text-align: left; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .nav-link, .language-button, .add-task button { transition: background-color .15s ease; }
 }
