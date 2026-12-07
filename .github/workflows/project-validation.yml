@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     name: Validate repository, SPDX, and documentation
@@ -28,16 +32,19 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Create isolated Python environment
+        run: python3 -m venv .venv
+
       - name: Show Python version
-        run: python3 --version
+        run: .venv/bin/python --version
 
       - name: Install hash-pinned validation dependencies
         run: >-
-          python3 -m pip install --require-hashes --only-binary=:all:
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all:
           -r requirements-doc-checks.txt
 
       - name: Run validator regression tests
-        run: python3 -m unittest discover --start-directory tests --verbose
+        run: .venv/bin/python -m unittest discover --start-directory tests --verbose
 
       - name: Validate project repository
-        run: python3 scripts/check_project.py
+        run: .venv/bin/python scripts/check_project.py
