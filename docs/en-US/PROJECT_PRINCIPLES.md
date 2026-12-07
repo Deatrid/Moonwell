@@ -155,7 +155,9 @@ Russian is the primary language of Moonwell. English (US) is the additional loca
 
 ## 9. Authorship, licensing, and asset provenance
 
-The selected licence for original Moonwell materials is the **GNU General Public License v3.0 or later** (SPDX: `GPL-3.0-only`). It applies only to materials that the relevant copyright holder is entitled to offer under those terms.
+The selected licence for original Moonwell materials is the **GNU General Public License version 3 only** (SPDX: `GPL-3.0-only`). The “only” choice limits the granted permission to GNU GPL version 3; later versions are not included automatically. This rule applies to all original Moonwell materials — source code, documentation, specifications, demonstration materials, and original assets — for which the relevant authors or rights holders are entitled to grant these terms.
+
+A third-party contribution may be accepted under GPL-3.0-only only after the contributor confirms that they hold the necessary rights and grant the project permission to distribute that contribution under these terms. Authorship and ownership do not automatically transfer to the project. Materials under a separate licence must be clearly identified and checked for compatibility; they must not be relicensed automatically.
 
 Every distributed material must have correct authorship and licensing notices or an unambiguous entry in a supporting register. For formats that do not support comments, use a verifiable sidecar file or another explicitly documented method.
 
@@ -163,7 +165,7 @@ Third-party materials must not be declared Moonwell property or automatically re
 
 Non-text assets, including images, SVGs, fonts, audio, and other resources, must be tracked in an asset provenance register. Automated SPDX validation does not prove lawful use or authorship.
 
-The complete text of the selected licence must be present in the root `LICENSE` file before distributing project materials. The project licence does not grant rights to third-party trademarks or assets.
+The root `LICENSE` file contains the unmodified official text of GNU GPL version 3. Do not add project SPDX headers to that text or alter the licence text; record the `only` choice in the SPDX headers of project materials and in normative project documents. The project licence does not grant rights to third-party trademarks or assets.
 
 ## 10. Validation and quality criteria
 
