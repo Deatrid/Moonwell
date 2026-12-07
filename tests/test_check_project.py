@@ -112,19 +112,19 @@ class AssetTests(unittest.TestCase):
             root = Path(directory)
             (root / "assets").mkdir()
             (root / "assets" / "item.svg").write_text("<svg/>", encoding="utf-8")
-            (root / "ASSET_PROVENANCE.toml").write_text(
-                'version = 1\\n'
-                '[[assets]]\\n'
-                'id = "fixture"\\n'
-                'path = "assets/item.svg"\\n'
-                'kind = ["original"]\\n'
-                'creator = "Test"\\n'
-                'source = "created-internally"\\n'
-                'license = "GPL-3.0-only"\\n'
-                'status = "approved"\\n'
-                'copyright = "not-an-array"\\n',
-                encoding="utf-8",
-            )
+            manifest = """\
+version = 1
+[[assets]]
+id = "fixture"
+path = "assets/item.svg"
+kind = ["original"]
+creator = "Test"
+source = "created-internally"
+license = "GPL-3.0-only"
+status = "approved"
+copyright = "not-an-array"
+"""
+            (root / "ASSET_PROVENANCE.toml").write_text(manifest, encoding="utf-8")
             errors: list[str] = []
             check_project.load_asset_registry(root, {"assets/item.svg"}, errors)
             self.assertTrue(any("kind must be original or third-party" in item for item in errors))
