@@ -79,7 +79,7 @@ A changed license text must not be accepted merely by updating the digest. If a 
 
 ## 7. Relationship to the asset register
 
-SPDX_POLICY.toml points to ASSET_PROVENANCE.toml as the separate machine-readable asset register. The asset register defines the ID, path, origin type, and admission status; the SPDX policy defines the license, source, and actual notices. Both records must agree for each third-party asset.
+SPDX_POLICY.toml points to ASSET_PROVENANCE.toml as the separate machine-readable asset register. The asset register defines the ID, path, origin type, admission status, and exact `copyright` notice list; the SPDX policy defines the license, source, and actual notices. For original media, the `copyright` list must match the file or sidecar notices. For third-party assets, notices must agree across the file, ASSET_PROVENANCE.toml, and SPDX_POLICY.toml.
 
 ## 8. Automated validation
 
