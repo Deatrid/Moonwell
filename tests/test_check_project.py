@@ -700,6 +700,63 @@ class AssetRegistryTests(unittest.TestCase):
             self.assertTrue(any("does not match ASSET_PROVENANCE.toml" in item for item in check_project.ERRORS))
 
 
+    def test_empty_copyright_notice_list_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            asset_path = "assets/graphics/icons/icon.svg"
+            (root / asset_path).write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\n'
+                'status = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            registry = root / "ASSET_PROVENANCE.toml"
+            registry.write_text(
+                registry.read_text(encoding="utf-8").replace(
+                    'copyright = ["2026 Test Copyright"]',
+                    'copyright = []',
+                ),
+                encoding="utf-8",
+            )
+            paths.append(asset_path)
+            errors = self.validate(root, paths)
+            self.assertTrue(any("copyright must be a non-empty list" in item for item in errors))
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("license_expression"),
+        "pinned SPDX parser is not installed",
+    )
+    def test_original_asset_with_matching_copyright_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            asset_path = "assets/graphics/icons/icon.svg"
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / asset_path).write_text(
+                "<!--\n"
+                "SPDX-FileCopyrightText: 2026 Test Copyright\n"
+                "SPDX-License-Identifier: GPL-3.0-only\n"
+                "-->\n<svg/>\n",
+                encoding="utf-8",
+            )
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\n'
+                'status = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            paths.append(asset_path)
+            check_project.ERRORS.clear()
+            check_project.check_spdx(paths, root)
+            check_project.check_asset_registry(paths, root)
+            self.assertEqual(check_project.ERRORS, [])
+
+
 
 if __name__ == "__main__":
     unittest.main()
