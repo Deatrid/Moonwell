@@ -43,7 +43,7 @@ Workflow проверки должен соблюдать следующие о�
 - `tests/**`;
 - `SPDX_POLICY.toml`;
 - `requirements-doc-checks.txt`;
-- `SPDX_POLICY.*` и `VALIDATION_POLICY.*`;
+- `SPDX_POLICY.*`, `ASSET_PROVENANCE.toml`, `VALIDATION_POLICY.*`, `QUALITY_ASSURANCE.*` и `PROJECT_STRUCTURE.*`;
 - `LICENSE` и закреплённая контрольная сумма.
 
 Изменения этих компонентов следует делать узконаправленными и проверять особенно внимательно. Перед слиянием необходимо вручную сравнить diff с целевой веткой и убедиться, что не ослаблены проверки, права токена, закрепление Actions и зависимостей, обработка путей или сообщений об ошибках.
