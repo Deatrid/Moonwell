@@ -9,7 +9,7 @@ SPDX-License-Identifier: GPL-3.0-only
 - **Repository owner and maintainer:** [@Deatrid](https://github.com/Deatrid).
 - **Primary localization:** Russian.
 - **English edition:** [Русская версия](../PROJECT_PRINCIPLES.md).
-- **Licence for original materials:** GNU GPL version 3 only (`GPL-3.0-only`).
+- **License for original materials:** GNU GPL version 3 only (`GPL-3.0-only`).
 - **Status:** Foundational normative document proposal; effective after adoption into `main`.
 - **Version:** 0.2.
 - **Date:** 2026-12-07.
@@ -90,7 +90,7 @@ Every concept, component, and example is evaluated against the following criteri
 6. **Accessibility.** Keyboard operation, visible focus, semantics, labels, contrast, and reduced-motion preferences are considered.
 7. **Responsiveness.** The interface adapts to different screen sizes and input methods instead of merely shrinking its content.
 8. **Restrained expression.** An original visual character is acceptable when it does not undermine readability, accessibility, or functionality.
-9. **Consistency.** Colours, typography, spacing, shapes, states, and iconography form a coherent system.
+9. **Consistency.** Colors, typography, spacing, shapes, states, and iconography form a coherent system.
 10. **Proportionality.** Implementation complexity and the number of dependencies match an actual need.
 
 ### 1.5. Validation and audit
