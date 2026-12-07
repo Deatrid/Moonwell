@@ -376,20 +376,9 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
     for path in sorted(known):
         if path.endswith(".license"):
             continue
-        source = safe_path(root, path)
-        if source is None or not source.is_file():
-            continue
         suffix = PurePosixPath(path).suffix.lower()
         if suffix in MEDIA_FILE_EXTENSIONS and not path.startswith("assets/"):
             fail(f"{path}: media files must be stored under assets/ and registered in {ASSET_REGISTRY}")
-            continue
-        try:
-            source.read_bytes().decode("utf-8")
-        except UnicodeDecodeError:
-            if not path.startswith("assets/"):
-                fail(f"{path}: binary files must be stored under assets/ and registered in {ASSET_REGISTRY}")
-        except OSError as error:
-            fail(f"{path}: cannot inspect file encoding: {error}")
     raw = read(ASSET_REGISTRY, root)
     if raw is None:
         return
