@@ -20,6 +20,7 @@ The log records substantive Moonwell decisions, their basis, consequences, and v
 - An entry is created before implementation or when its specification is approved.
 - When information is reconstructed from existing files or Git history, the entry is labeled retrospective.
 - Unknown dates, discussions, sources, and checks are identified as unknown; they must not be reconstructed by guesswork.
+- After implementation is merged, update the validation field with the observed result for the final revision: record the PR, merge commit, workflow run, test count, and validator outcome. Replace temporary pending wording with the result; state explicitly when historical evidence cannot be verified.
 - A changed decision is not rewritten retroactively; create a new entry that references the superseded ID.
 - The log contains independent Moonwell requirements and decisions, not copies of third-party materials.
 
@@ -49,7 +50,9 @@ Each entry must contain:
 - **Decision:** Use Python 3.11+ for Git inventory, SPDX and Markdown validation; store exact exceptions in `SPDX_POLICY.toml`; parse SPDX License Expressions with a pinned parser; cover the validator with standard-library `unittest` tests; run CI with `contents: read` and no secrets.
 - **Basis:** Moonwell requirements for traceability, Clean Room, GPL-3.0-only, and synchronized localization; technical review of the current repository structure.
 - **Implementation:** `scripts/check_project.py`, `tests/test_check_project.py`, `SPDX_POLICY.toml`, `requirements-doc-checks.txt`, `.github/workflows/project-validation.yml`, and the technical policy documents.
-- **Validation:** All unit tests must pass; the validator must exit with status 0 on a valid tree and a nonzero status on violations; the same checks run in GitHub Actions.
+- **Acceptance criteria:** every tracked file is included in the Git inventory; the validator checks SPDX and Markdown; invalid metadata and local links are rejected; CI runs with read-only permissions and no secrets.
+- **Related changes:** PR #4 — [repository validation foundation and read-only CI](https://github.com/Deatrid/Moonwell/pull/4); merge commit `3bdc5d6b9c03414090e964290ae702d6f56bd72e`.
+- **Validation:** post-merge GitHub Actions run #4 completed successfully: all 27 tests passed, and the validator checked 24 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47856610983).
 - **Limitation:** CI validates the revision, including its own validator and workflow; it is not an independent attestation of its own infrastructure. Changes to validation infrastructure require manual review.
 
 
@@ -62,7 +65,9 @@ Each entry must contain:
 - **Decision:** Add ASSET_PROVENANCE.toml as a machine-readable register, link third-party assets to exact SPDX entries, define the repository structure, a layered quality model, and component specification requirements. Introduce UI checks as executable components and a justified test stack become available.
 - **Basis:** Technical audit of the current main branch and comparison of two technical-foundation variants; Clean Room, GPL-3.0-only, localization, and provenance requirements.
 - **Implementation:** ASSET_PROVENANCE.toml, docs/PROJECT_STRUCTURE.md, docs/QUALITY_ASSURANCE.md, updated docs/DEVELOPMENT.md, docs/VALIDATION_POLICY.md, docs/SPDX_POLICY.md, scripts/check_project.py, and tests/test_check_project.py.
-- **Validation:** The validator must reject unregistered assets, duplicate IDs or paths, invalid sources, missing files, and inconsistent SPDX entries; tests cover valid and invalid cases.
+- **Acceptance criteria:** the validator rejects missing or duplicate asset records, unsafe paths, invalid sources, inconsistent SPDX data, and unregistered files under `assets/`; UI testing is described as a future layer until executable components exist.
+- **Related changes:** PR #5 — [asset provenance register and UI quality model](https://github.com/Deatrid/Moonwell/pull/5), merge commit `8dca3323c0daf49ee83df784216a1a12819d7749`; PR #6 — [align .editorconfig with the structure and validator](https://github.com/Deatrid/Moonwell/pull/6), merge commit `47948ef53e1c7f29e9787a7efc6714274581907c`.
+- **Validation:** post-merge run #7 after PR #5 completed successfully: all 36 tests passed, and the validator checked 30 Git files. The subsequent post-merge run #9 after PR #6 also succeeded: 36 tests and 30 Git files. [PR #5 CI](https://github.com/Deatrid/Moonwell/actions/runs/47859905413); [PR #6 CI](https://github.com/Deatrid/Moonwell/actions/runs/47860456346).
 - **Limitation:** While no executable components exist, browser, integration, and visual tests describe future implementation criteria and are not claimed to be existing infrastructure.
 
 ### MW-DEC-013 — Media system and media admission rules
@@ -75,8 +80,9 @@ Each entry must contain:
 - **Decision:** Add paired Russian and English media-system specifications; define the icon, texture, illustration, motion, and ui-sound categories; establish target paths under assets/ without creating empty directories; migrate ASSET_PROVENANCE.toml to schema version 2 with media_type, category, creator, rights_holder, and created_or_obtained; extend the validator and regression tests. Sound effects remain optional and must be independently created or used under a verified legal basis. Background music is not part of the baseline set.
 - **Basis:** The user's artistic research into Nintendo 64-era interfaces, including Ocarina of Time and Majora's Mask; Moonwell principles for Clean Room, technology neutrality, material provenance, licensing, accessibility, and proportional complexity.
 - **Implementation:** docs/MEDIA_SYSTEM.md, docs/en-US/MEDIA_SYSTEM.md, updated README, PROJECT_STRUCTURE, ASSET_PROVENANCE, SPDX_POLICY, QUALITY_ASSURANCE, VALIDATION_POLICY, and DEVELOPMENT documents in both localizations; ASSET_PROVENANCE.toml; scripts/check_project.py; tests/test_check_project.py.
+- **Related changes:** PR #7 — [prepare the media system and asset standards](https://github.com/Deatrid/Moonwell/pull/7); merge commit `cc44116a80ee93466bf1db4ee8ac580586714451`.
 - **Acceptance criteria:** Both media-specification editions exist and are linked; the register remains empty and contains no fictional assets; the validator checks type, category, path, rights holder, and ISO date; tests cover valid and invalid records; CI passes on the final Pull Request revision.
-- **Validation:** On revision `43685a2cb47962759bdedad241e9119dca1e8370` in PR #7, GitHub Actions run #10 completed successfully: all 40 tests passed, and `scripts/check_project.py` passed for 32 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47878036823). The final Pull Request revision must pass a fresh check after this log update.
+- **Validation:** post-merge GitHub Actions run #12 on the final merge commit completed successfully: all 40 tests passed, and the validator checked 32 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47878313978).
 - **Limitations:** Specific graphic and audio formats, synthesis and editing tools, sound parameters, palette, typography, and final visual system remain open decisions. No media files were added.
 
 ### MW-DEC-014 — Reconcile copyright notices across media registries
@@ -89,8 +95,9 @@ Each entry must contain:
 - **Decision:** Upgrade ASSET_PROVENANCE.toml to schema version 3; require a non-empty copyright list; validate it against actual SPDX-FileCopyrightText notices for original media and against SPDX_POLICY.toml for third-party media. Do not duplicate the license in the asset register. Fix both PROJECT_STRUCTURE.md diagrams by removing the duplicate SPDX_POLICY.toml entry.
 - **Basis:** Audit of the media system after PR #7 and Moonwell's provenance, authorship, attribution, and licensing principles.
 - **Implementation:** ASSET_PROVENANCE.toml; scripts/check_project.py; tests/test_check_project.py; both editions of ASSET_PROVENANCE.md, MEDIA_SYSTEM.md, SPDX_POLICY.md, VALIDATION_POLICY.md, and PROJECT_STRUCTURE.md.
+- **Related changes:** PR #8 — [reconcile media provenance and SPDX notices](https://github.com/Deatrid/Moonwell/pull/8); merge commit `656ec0fe496502b78b670e9193a50c9de7f79408`.
 - **Acceptance criteria:** Schema version 3 rejects a missing or empty copyright list; original media is rejected when the list differs from its SPDX header or sidecar; third-party media is rejected when the provenance and SPDX-policy lists differ; Russian and English structure diagrams contain no duplicate paths; regression tests cover the failure cases.
-- **Validation:** Pending CI for this Pull Request; a successful result is not claimed before the final revision checks complete.
+- **Validation:** post-merge GitHub Actions run #15 completed successfully: all 44 tests passed, and the validator checked 32 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47880448360).
 - **Limitations:** Matching notices automatically does not establish legal ownership and does not replace manual review of the license, permission, and actual authorship.
 
 ### MW-DEC-015 — Unified localization principle and automatic document-pair discovery
@@ -103,8 +110,9 @@ Each entry must contain:
 - **Decision:** Establish the Russian edition as the original and authoritative source and the English edition as its complete translation; document synchronized updates, language navigation, and README link routing; automatically discover all Markdown files under docs/ and require the corresponding file under docs/en-US/; allow exceptions only by the exact path of the Russian edition with a non-empty rationale in LOCALIZATION_EXCEPTIONS. Extend validation to check the language switch and documentation links on both landing pages.
 - **Basis:** Moonwell localization requirements and implementation audit after PR #9.
 - **Implementation:** Both editions of PROJECT_PRINCIPLES.md and VALIDATION_POLICY.md; scripts/check_project.py; tests/test_check_project.py.
+- **Related changes:** PR #9 — [language navigation and README synchronization](https://github.com/Deatrid/Moonwell/pull/9), merge commit `2e00c23863245bc3b59ee98ac5f8d1df72c594cf`; PR #10 — [localization principle and automatic document-pair validation](https://github.com/Deatrid/Moonwell/pull/10), merge commit `360196e54441029002299ecce1932b196ff9ad29`.
 - **Acceptance criteria:** New Markdown documents under docs/ are automatically checked for a matching edition; missing Russian or English editions are rejected; an exact-path exception is accepted only while its source file exists and it has a non-empty rationale; README pages have the correct language switch and link to documents in their own locale; paired documents have matching heading structure.
-- **Validation:** Unit-test and GitHub Actions results for this change will be recorded after the checks have run; a successful status is not claimed in advance.
+- **Validation:** intermediate PR #10 runs (#18 and #19) exposed localization-check failures; after correction, final PR run #20 succeeded with all 52 tests passing. Post-merge run #21 on `main` also succeeded: 52 tests passed and the validator checked 32 Git files. [Final PR CI](https://github.com/Deatrid/Moonwell/actions/runs/47884418208); [post-merge CI](https://github.com/Deatrid/Moonwell/actions/runs/47884588794).
 - **Limitations:** Automated checks do not assess translation quality, preservation of semantic nuance, or readability; these require manual review.
 
 ---
