@@ -66,7 +66,8 @@ The following manual checks apply to `examples/overview/` before the prototype i
 - open `index.html` directly in current desktop and mobile browsers without a network connection;
 - check 320 px, intermediate, and wide viewports for horizontal overflow or lost content;
 - operate every interactive element with the keyboard and verify visible focus and the skip-navigation link;
-- add a task, check and uncheck it, and verify the active-task count and live-region announcements;
+- add a task, check and uncheck it, and verify counter updates, activity-feed entries, and live-region announcements;
+- switch between Russian and English and verify that labels, the date, input errors, events, and announcements change without reloading;
 - check long English strings, text scaling, and the system reduced-motion preference;
 - confirm that the demonstration requests no external resources and stores no data outside the page.
 
