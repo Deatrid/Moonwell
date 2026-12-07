@@ -38,7 +38,8 @@ Moonwell/
 ├── README.md
 ├── README.en-US.md
 ├── requirements-doc-checks.txt
-└── SPDX_POLICY.toml~~~
+└── SPDX_POLICY.toml
+~~~
 
 Эта структура описывает текущую основу и не означает, что библиотека компонентов, приложение или публичный API уже реализованы.
 
