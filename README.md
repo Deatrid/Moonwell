@@ -21,7 +21,7 @@ Moonwell — самостоятельный проект компактных, �
 - [Политика SPDX](docs/SPDX_POLICY.md)
 - [Реестр происхождения активов](docs/ASSET_PROVENANCE.md)
 
-Английские версии находятся в [docs/en-US/](docs/en-US/).
+Английские версии находятся в [English editions](docs/en-US/PROJECT_PRINCIPLES.md).
 
 ## Локальные проверки
 
