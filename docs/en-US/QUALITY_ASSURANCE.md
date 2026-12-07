@@ -1,0 +1,56 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+
+# Moonwell Quality Assurance
+
+**Status:** Normative quality model  
+**Authoritative edition:** Russian  
+**Russian edition:** [Обеспечение качества Moonwell](../QUALITY_ASSURANCE.md)
+
+## 1. Quality model
+
+Quality is checked at several independent levels. One level does not replace another: correct logic does not establish visual clarity, visual similarity does not establish accessibility, and passing CI does not establish material provenance.
+
+| Level | What is checked | When it applies |
+| --- | --- | --- |
+| 0. Repository | SPDX, inventory, structure, links, localization, assets | Every change |
+| 1. Unit | Isolated logic, utilities, data transformations | For changed logic |
+| 2. Component | Component states, inputs, and interactions | When real components exist |
+| 3. Integration | Components working together and connected flows | For related scenarios |
+| 4. End-to-end | Key user journeys in a browser | After the browser stack is approved |
+| 5. Visual regression | Unintended appearance changes | After stable visual baselines are approved |
+| 6. Manual review | Clarity, usability, accessibility, responsiveness, and specification compliance | For substantive UI changes |
+
+Levels are introduced as the corresponding product exists. Listing a level here does not mean its infrastructure has already been implemented.
+
+## 2. UI component checks
+
+The specification for each component or pattern defines the applicable variants and states. Where relevant, checks cover default, hover, focused, pressed, and selected states; disabled, loading, error, empty, and success states; the primary user flow and boundary values; keyboard operation, visible focus, semantics, and accessible names; text scaling, contrast, reduced motion; narrow and wide screens, overflow, long strings in both localizations, and different input methods.
+
+A component does not have to implement every listed state. Inapplicable states must be identified in the specification with a brief explanation.
+
+## 3. Visual regression
+
+Visual baselines are created only for approved components or demonstrations in a fixed environment. Each baseline set records the browser and version, operating system, viewport size, scale, color scheme, locale, fonts, and reduced-motion settings.
+
+Dynamic data, timestamps, random values, and network resources must be controlled. A baseline change requires an explanation and manual inspection. Comparison thresholds must not be used to hide meaningful defects.
+
+Screenshots, traces, and CI reports are diagnostic artifacts. Their publication, retention period, and inclusion in the repository are decided separately.
+
+## 4. Accessibility and manual review
+
+Automated tools detect only a subset of issues. Manual review of affected UI includes keyboard operation, focus visibility and order, understandable labels, semantics, scaling, responsiveness, and dialog behavior. Assistive-technology checks are performed for relevant scenarios when applicable.
+
+For a substantive change, record the commit and environment, scenarios and actual steps, expected and actual results, status PASS/FAIL/BLOCKED/NOT RUN, and known limitations or checks not performed.
+
+A check that was not performed cannot have PASS status. Not finding an issue is not evidence when the check did not cover the relevant scenario.
+
+## 5. Completion criteria
+
+A change is ready for integration when acceptance criteria are met, applicable automated checks pass, affected UI receives manual review, localizations are synchronized, and SPDX and material provenance are checked.
+
+Known problems, deferred checks, and limitations must be stated explicitly. Do not claim general accessibility, visual stability, or cross-browser compatibility based on one narrow automated test.
+
+The current CI checks the repository, SPDX, and documentation. Component, browser, and visual checks will be introduced together with real components and a justified choice of tools.
