@@ -47,3 +47,9 @@ Automated checks supplement manual review. They do not replace review of asset p
 ## License
 
 Original Moonwell materials are distributed under GNU GPL version 3 only — SPDX: `GPL-3.0-only`. The complete, unmodified license text is in [LICENSE](LICENSE). Third-party materials retain their own licenses and rights-holder terms.
+
+## Initial interface concepts
+
+Implementation has started with the first demonstration direction — [Overview](examples/overview/index.html). It is a standalone HTML/CSS/JavaScript prototype, not a stable component or API. It demonstrates a summary, tasks, and activity without frameworks, third-party libraries, or external assets.
+
+The planned concept areas are Overview, Settings, Library, Workspace, and Dialogs. Their purpose and criteria are described in the [interface concepts specification](docs/en-US/INTERFACE_CONCEPTS.md).
