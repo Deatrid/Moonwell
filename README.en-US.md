@@ -5,6 +5,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 # Moonwell
 
+[![Русский](https://img.shields.io/badge/Язык-Русский-2B6CB0?style=for-the-badge)](README.md) [![English%20(US)](https://img.shields.io/badge/Language-English%20(US)-555?style=for-the-badge)](README.en-US.md)
+
 Moonwell is an independent project for creating compact, understandable, and reusable user-interface concepts.
 
 Its purpose is to develop clear ways of presenting information and organizing interaction without unjustified complexity, excessive infrastructure, or premature commitment to a specific technology stack.
@@ -17,7 +19,9 @@ The repository is establishing the project's normative and technical foundation,
 
 Russian is the project's primary language. The English (US) edition is maintained separately and must match the Russian edition in meaning and requirements.
 
-- [Русская версия](README.md)
+Choose the page language:
+
+[![Русский](https://img.shields.io/badge/Russian-открыть-2B6CB0?style=flat)](README.md)
 
 ## Project documents
 
@@ -32,7 +36,7 @@ Russian is the project's primary language. The English (US) edition is maintaine
 - [UI Quality Assurance](docs/en-US/QUALITY_ASSURANCE.md)
 - [Decision Log](docs/en-US/DECISION_LOG.md)
 
-The Russian-language project documentation begins with the [Project Principles](docs/PROJECT_PRINCIPLES.md).
+This English page links only to English editions of project documents. Russian editions are available from the Russian-language page.
 
 ## Project validation
 

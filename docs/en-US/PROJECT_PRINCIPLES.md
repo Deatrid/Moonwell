@@ -146,6 +146,8 @@ The Russian edition is the primary, original, and authoritative version. The Eng
 - Each language edition must be a standalone document and contain its own authorship and licensing notices.
 - The English edition must preserve the meaning, requirements, warnings, limitations, and technical accuracy of the Russian edition.
 - Identifiers, filenames, paths, commands, package names, APIs, and other technical labels are not translated.
+- Translation exceptions are limited to materials that are not user-facing documentation: the `LICENSE` text, source code, tests, scripts, configuration, machine-readable registries, and metadata. No artificial language copies are created for these materials; technical identifiers and syntax remain unchanged.
+- All Markdown documents in `docs/` are localizable documentation and must have Russian and English editions. An exception for an individual document is permitted only when explicitly justified and registered in the localization rules and validator. There are currently no exceptions among Markdown documentation files.
 - Changes to normative content must be reflected in both editions as part of the same project change, preferably in one Pull Request.
 - A document is not considered fully localized if one of its required editions is missing, outdated, or contains unverified differences in meaning.
 - A temporary absence or incomplete state of a translation must be labeled clearly; incomplete localization must not be presented as current.
