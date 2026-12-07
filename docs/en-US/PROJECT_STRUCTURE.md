@@ -66,7 +66,7 @@ assets/
 
 Locations are determined by the category in ASSET_PROVENANCE.toml: `icon`, `texture`, `illustration`, `motion`, or `ui-sound`. The validator checks that category and path agree. Background music is not part of the baseline media set.
 
-Each media file must have a provenance record with its media type, category, creator, rights holder, creation or acquisition date, purpose, source, and admission status. Binary formats use a `.license` sidecar when the format does not support suitable comments.
+Each media file must have a provenance record with its media type, category, creator, rights holder, exact `copyright` notice list, creation or acquisition date, purpose, source, and admission status. Notices must match the file's SPDX metadata or sidecar and, for third-party materials, `SPDX_POLICY.toml`. Binary formats use a `.license` sidecar when the format does not support suitable comments.
 
 The src/, examples/, and assets/ subdirectories do not need to exist before their corresponding content does.
 
