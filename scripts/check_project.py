@@ -470,7 +470,7 @@ def check_markdown(
             if index and lines[index - 1].strip():
                 fail(f"{path}:{index + 1}: blank line required before Markdown heading")
 
-        for raw_target in re.findall(r"(?<!)\[[^\]]*\]\(([^)]+)\)", visible):
+        for raw_target in re.findall(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", visible):
             target = raw_target.strip().strip("<>")
             if not target or target.startswith("#"):
                 continue
