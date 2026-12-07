@@ -32,7 +32,7 @@ Initial demonstrations use plain HTML, CSS, and JavaScript without UI frameworks
 
 **Task:** Understand the state of a workspace quickly and identify the next step.
 
-Contents: compact navigation; welcome and context; a few meaningful metrics; current task list; recent activity. Actions: add a task, mark it complete, and return it to the active state. Russian and English text can be switched without reloading; the date, counters, activity feed, and announcements follow the selected language.
+Contents: compact navigation; welcome and context; active, completed, and total task counts derived from the same current list; current task list; recent activity. All metrics must reflect the interface's current state rather than unrelated sample numbers. Actions: add a task, mark it complete, and return it to the active state. Russian and English text can be switched without reloading; the date, counters, activity feed, and announcements follow the selected language.
 
 Do not add charts or metrics merely to fill space. Every metric should support a decision.
 
