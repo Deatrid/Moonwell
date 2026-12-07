@@ -112,6 +112,7 @@ class InventoryTests(unittest.TestCase):
             "# SPDX-FileCopyrightText: 2026 Deatrid\n"
             "# SPDX-License-Identifier: GPL-3.0-only\n"
             'version = 1\nproject_license = "GPL-3.0-only"\n'
+            'asset_manifest = "ASSET_PROVENANCE.toml"\n'
             '[files."LICENSE"]\nclassification = "license-text"\nreason = "unmodified license"\n'
             + extra,
             encoding="utf-8",
@@ -364,6 +365,176 @@ class LicenseTests(unittest.TestCase):
             (root / "LICENSE").symlink_to(root / "target.txt")
             check_project.check_license_text(root)
             self.assertTrue(any("symbolic links are not permitted" in item for item in check_project.ERRORS))
+
+
+class AssetRegistryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        check_project.ERRORS.clear()
+
+    def make_root(self, root: Path, manifest: str, policy_extra: str = "") -> list[str]:
+        (root / "LICENSE").write_text("GNU GENERAL PUBLIC LICENSE", encoding="utf-8")
+        (root / "SPDX_POLICY.toml").write_text(
+            "# SPDX-FileCopyrightText: 2026 Deatrid\n"
+            "# SPDX-License-Identifier: GPL-3.0-only\n"
+            'version = 1\nproject_license = "GPL-3.0-only"\n'
+            'asset_manifest = "ASSET_PROVENANCE.toml"\n'
+            '[files."LICENSE"]\nclassification = "license-text"\nreason = "unmodified license"\n'
+            + policy_extra,
+            encoding="utf-8",
+        )
+        (root / "ASSET_PROVENANCE.toml").write_text(
+            "# SPDX-FileCopyrightText: 2026 Deatrid\n"
+            "# SPDX-License-Identifier: GPL-3.0-only\n"
+            + manifest,
+            encoding="utf-8",
+        )
+        return ["LICENSE", "SPDX_POLICY.toml", "ASSET_PROVENANCE.toml"]
+
+    def validate(self, root: Path, paths: list[str]) -> list[str]:
+        check_project.ERRORS.clear()
+        check_project.check_asset_registry(paths, root)
+        return list(check_project.ERRORS)
+
+    def test_empty_asset_register_is_valid(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = self.make_root(root, "version = 1\nassets = []\n")
+            self.assertEqual(self.validate(root, paths), [])
+
+    def test_unregistered_asset_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            (root / "assets/icon.svg").write_text("<svg/>", encoding="utf-8")
+            paths = self.make_root(root, "version = 1\nassets = []\n")
+            paths.append("assets/icon.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("missing from ASSET_PROVENANCE.toml" in item for item in errors))
+
+    def test_missing_asset_file_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = (
+                'version = 1\n'
+                '[[assets]]\n'
+                'id = "example-icon"\n'
+                'path = "assets/icon.svg"\n'
+                'kind = "original"\n'
+                'creator = "Test Author"\n'
+                'purpose = "Fixture asset."\n'
+                'origin = "created-internally"\n'
+                'status = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            errors = self.validate(root, paths)
+            self.assertTrue(any("must exist in Git inventory" in item for item in errors))
+
+    def test_duplicate_asset_id_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            for name in ("one.svg", "two.svg"):
+                (root / "assets" / name).write_text("<svg/>", encoding="utf-8")
+            common = (
+                'id = "same-id"\nkind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
+            )
+            manifest = (
+                'version = 1\n[[assets]]\n' + common + 'path = "assets/one.svg"\n'
+                '[[assets]]\n' + common + 'path = "assets/two.svg"\n'
+            )
+            paths = self.make_root(root, manifest)
+            paths.extend(["assets/one.svg", "assets/two.svg"])
+            errors = self.validate(root, paths)
+            self.assertTrue(any("unique lowercase identifier" in item for item in errors))
+
+    def test_original_asset_requires_internal_origin(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            (root / "assets/icon.svg").write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/icon.svg"\nkind = "original"\n'
+                'creator = "Test"\npurpose = "Fixture."\n'
+                'origin = "https://example.org/icon.svg"\nstatus = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            paths.append("assets/icon.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("origin = created-internally" in item for item in errors))
+
+    def test_third_party_asset_requires_exact_spdx_registration(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            (root / "assets/vendor.svg").write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "vendor-icon"\npath = "assets/vendor.svg"\nkind = "third-party"\n'
+                'creator = "Vendor"\npurpose = "Fixture."\n'
+                'origin = "https://example.org/vendor.svg"\nstatus = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            paths.append("assets/vendor.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("requires an exact third-party entry" in item for item in errors))
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("license_expression"),
+        "pinned SPDX parser is not installed",
+    )
+    def test_third_party_source_must_match_spdx_policy(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            (root / "assets/vendor.svg").write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "vendor-icon"\npath = "assets/vendor.svg"\nkind = "third-party"\n'
+                'creator = "Vendor"\npurpose = "Fixture."\n'
+                'origin = "https://example.org/other.svg"\nstatus = "approved"\n'
+            )
+            extra = (
+                '[files."assets/vendor.svg"]\nclassification = "third-party"\n'
+                'reason = "Fixture."\nsource = "https://example.org/vendor.svg"\n'
+                'license = "MIT"\ncopyright = ["2024 Vendor"]\n'
+            )
+            paths = self.make_root(root, manifest, extra)
+            paths.append("assets/vendor.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("origin does not match" in item for item in errors))
+
+    def test_unapproved_asset_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            (root / "assets/icon.svg").write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/icon.svg"\nkind = "original"\n'
+                'creator = "Test"\npurpose = "Fixture."\n'
+                'origin = "created-internally"\nstatus = "pending"\n'
+            )
+            paths = self.make_root(root, manifest)
+            paths.append("assets/icon.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("only approved assets" in item for item in errors))
+
+    def test_malformed_asset_entry_does_not_crash(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "invalid"\npath = "assets/item.svg"\nkind = ["original"]\n'
+                'creator = "Test"\npurpose = "Fixture."\n'
+                'origin = "created-internally"\nstatus = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            errors = self.validate(root, paths)
+            self.assertTrue(any("kind must be original or third-party" in item for item in errors))
+
+
 
 
 if __name__ == "__main__":
