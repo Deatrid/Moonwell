@@ -21,7 +21,7 @@ Moonwell is an independent project for compact, clear, and reusable user-interfa
 - [SPDX policy](docs/SPDX_POLICY.md)
 - [Asset provenance register](docs/ASSET_PROVENANCE.md)
 
-English editions are located in [docs/en-US/](docs/en-US/).
+English editions are located in [English editions](docs/en-US/PROJECT_PRINCIPLES.md).
 
 ## Local checks
 
