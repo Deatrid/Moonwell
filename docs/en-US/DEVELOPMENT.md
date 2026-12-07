@@ -49,7 +49,13 @@ python3 scripts/check_project.py --root /path/to/repository
 
 The supplied path must be the root of a Git repository. Validation must not depend on the shell's current working directory.
 
-## 4. Preparing a substantive change
+## 4. UI component specification
+
+Before implementing a substantive component or pattern, define the user task and usage boundaries; anatomy and content hierarchy; applicable variants and states; input parameters and events, when needed; keyboard and pointer behavior; semantics, accessible names, and focus management; responsiveness and localization; empty, error, loading, and boundary scenarios; acceptance criteria and asset provenance.
+
+Do not declare an internal implementation to be a public API prematurely. A stable contract is introduced through a separate decision after practical reuse has been validated.
+
+## 5. Preparing a substantive change
 
 For substantive changes, work should be divided into sequential parts:
 
@@ -59,9 +65,11 @@ For substantive changes, work should be divided into sequential parts:
 
 This separation may use separate commits in one Pull Request. Small corrections may use a simplified process when they do not alter requirements, behavior, architecture, or project boundaries.
 
+For substantive work, separating specification, implementation, and validation into logical stages improves traceability. Tasks use separate short-lived branches with clear prefixes: docs/, feat/, fix/, test/, build/, ci/, refactor/, and engineering/.
+
 Before opening a Pull Request, check `git diff --check`, the final diff, new files, localization, SPDX notices, and asset provenance. Do not report checks as successful unless they were performed.
 
-## 5. Pull Requests and integration
+## 6. Pull Requests and integration
 
 A Pull Request must describe:
 - the change goal and affected requirements or decisions;
@@ -72,6 +80,6 @@ A Pull Request must describe:
 
 Before merging, manually review changes to CI, the validator, tests, the SPDX registry, and dependency files. An automated status does not replace this review.
 
-## 6. Current infrastructure limits
+## 7. Current infrastructure limits
 
 The current technical foundation validates repository structure, documentation, and SPDX metadata. It does not run visual browser tests, build an application, or test the performance or accessibility of a real interface. Those stages will be introduced only after an executable component and a separate set of criteria exist.
