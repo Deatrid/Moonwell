@@ -87,6 +87,8 @@ SPDX_POLICY.toml points to ASSET_PROVENANCE.toml as the separate machine-readabl
 
 SPDX License Expressions are parsed using dependencies with pinned versions and SHA-256 hashes in `requirements-doc-checks.txt`. Install them in a virtual environment as described in the [Development Workflow](DEVELOPMENT.md).
 
+For original media files, the `copyright` list in ASSET_PROVENANCE.toml must exactly match `SPDX-FileCopyrightText` in the header or sidecar. For third-party media, the `copyright` lists in both registries must match. The `rights_holder` field separately identifies the rights holder and does not replace copyright notices.
+
 Automated validation does not replace manual review of permitted use, license compatibility, source reliability, and actual authorship.
 
 ## 9. Media files
