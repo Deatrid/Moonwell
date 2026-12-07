@@ -222,7 +222,7 @@ function updateDateAndTimes() {
 
 function updateStaticTranslations() {
   const strings = currentStrings();
-  document.documentElement.lang = locale === "ru" ? "ru" : "en";
+  document.documentElement.lang = locale === "ru" ? "ru" : "en-US";
   document.title = strings.documentTitle;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
