@@ -147,7 +147,7 @@ Binary files and formats without suitable comment syntax require an accompanying
 
 ## 7. Registry and media admission
 
-Every distributed media file must be recorded in `ASSET_PROVENANCE.toml` before it is included in the project. Registry version 3 provides:
+Every distributed media file must be stored in its corresponding `assets/` directory and recorded in `ASSET_PROVENANCE.toml` before it is included in the project. The validator rejects common media file extensions outside `assets/`; when a new or uncommon format is selected, its extension must be added to the validator's recognized media-format set in the same change. This does not prescribe specific codecs or formats. Registry version 3 provides:
 
 - `id` — permanent unique identifier;
 - `path` — exact file path;

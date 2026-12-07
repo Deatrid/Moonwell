@@ -133,3 +133,45 @@ Each entry must contain:
 - **Validation:** Criteria and checks actually performed.
 - **Limitations:** Known uncertainties and deferred questions.
 ```
+
+### MW-DEC-016 — First applied interface concept: Overview
+
+- **Type:** Current decision
+- **Decision date:** 2026-12-07
+- **Context:** Moonwell's normative and technical foundation is in place, but the repository has no user-facing demonstration yet. Without a first vertical slice, the principles of simplicity, clear hierarchy, and proportional complexity cannot be evaluated in a real interface.
+- **Neutral requirement:** Create a standalone overview interface that presents key information and supports small actions without unnecessary infrastructure.
+- **Alternatives considered:** Start with an overview scenario or implement all five concepts first. One vertical slice was selected to validate decisions incrementally.
+- **Decision:** Start with Overview as a standalone HTML, CSS, and JavaScript demonstration without frameworks, third-party libraries, a build system, or external resources. Its main areas are navigation, welcome content, summary metrics, a task list with add and toggle actions, and an activity feed. The visual direction uses a restrained natural palette and calm composition; the 70/30 Ocarina of Time / Majora's Mask reference is an atmosphere guide, not permission to copy recognizable designs.
+- **Basis:** Moonwell's previously established concept: five applied areas—Overview, Settings, Library, Workspace, and Dialogs; functional, concise interfaces; lightweight HTML/CSS/JS demonstrations.
+- **Implementation:** `examples/overview/index.html`, `styles.css`, `app.js`; a no-reload RU/EN switch; localized date, counters, task list, activity feed, input errors, and announcements; updated README, PROJECT_STRUCTURE, QUALITY_ASSURANCE, and both editions of the concept and decision-log documents.
+- **Acceptance criteria:** offline standalone loading; responsive layout without content loss; semantic markup and keyboard access; task creation, completion, and restoration; accurate counters and activity-feed updates; no-reload RU/EN switching, including the date, validation errors, events, and live announcements; no external dependencies, network requests, or separately distributed media files; prototype remains explicitly non-stable.
+- **Validation:** GitHub Actions run #46 on revision `a4f31fe4cb842b15594a35fd4ec8cb9802375407` succeeded: all 54 validator regression tests passed, and the validator checked 37 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47894366330). Browser, keyboard, and screen-reader checks remain NOT RUN.
+- **Limitations:** Demo data exists only in page memory; there is no authentication, server storage, synchronization, or browser-support guarantee. The other four concept areas are not implemented yet.
+
+### MW-DEC-017 — Full SPDX, licensing, and media-admission audit
+
+- **Type:** Current decision
+- **Decision date:** 2026-12-07
+- **Context:** A full licensing audit identified the need to explicitly document the licenses of external validation tools and close a validator gap: common media formats outside assets/ could pass validation when accompanied by valid SPDX metadata.
+- **Neutral requirement:** Every repository file must have an unambiguous, verifiable licensing classification; media files must be stored in the intended directories and registered for provenance; external tools must retain their own licenses.
+- **Alternatives considered:** Rely only on manual review; keep the existing check limited to files inside assets/; extend validation to recognize common media extensions and explicitly document external-tool licenses. The last option was selected without prescribing specific media codecs.
+- **Decision:** Retain GPL-3.0-only as the exact license for original Moonwell materials; keep the root LICENSE as the sole license-text exception without modifying the official license text. Record the licenses of external tools: boolean.py 5.0 — BSD-2-Clause, license-expression 30.4.4 — Apache-2.0, and actions/checkout 7.0.1 — MIT. Common media formats outside assets/ are rejected by the validator; new or uncommon formats must be added to the recognized set in the same change. All assets still require an exact ASSET_PROVENANCE.toml record and matching SPDX notices.
+- **Basis:** PROJECT_PRINCIPLES.md, SPDX_POLICY.md, MEDIA_SYSTEM.md, ASSET_PROVENANCE.md; PyPI release metadata for boolean.py 5.0 (https://pypi.org/project/boolean.py/5.0/) and license-expression 30.4.4 (https://pypi.org/project/license-expression/30.4.4/); the license at the pinned actions/checkout commit (https://github.com/actions/checkout/tree/3d3c42e5aac5ba805825da76410c181273ba90b1).
+- **Implementation:** scripts/check_project.py, tests/test_check_project.py; both editions of SPDX_POLICY.md and MEDIA_SYSTEM.md; both editions of DECISION_LOG.md; external-tool license details and the difference between GitHub metadata GPL-3.0 and the project's canonical GPL-3.0-only identifier were documented. Final newlines were added to examples/overview/index.html, styles.css, and app.js.
+- **Acceptance criteria:** All 36 project files carry leading SPDX-FileCopyrightText and SPDX-License-Identifier: GPL-3.0-only notices; the root LICENSE matches the pinned unmodified GPL v3 text; no orphan sidecars or unregistered media assets remain; common media files outside assets/ are rejected; documentation language pairs are aligned; external tools and their licenses are listed without incorrectly treating them as Moonwell-licensed files.
+- **Validation:** CI run #46 on revision a4f31fe4cb842b15594a35fd4ec8cb9802375407 succeeded: all 54 tests passed and the validator checked 37 Git files. (https://github.com/Deatrid/Moonwell/actions/runs/47894366330). This run validates the validator and SPDX documentation changes before this decision entry was added; the entry itself is covered by the subsequent CI run.
+- **Limitations:** Automated checks do not establish legal ownership, factual authorship, or license compatibility. External package licenses are recorded from publisher-provided PyPI metadata and must be rechecked when versions change. New or uncommon media formats require an update to the validator's recognized set. The asset register is empty at the time of this audit; no media files were added.
+
+
+### MW-DEC-018 — Align Overview metrics with current data
+
+- **Type:** Current decision
+- **Decision date:** 2026-12-07
+- **Context:** The first prototype audit found two inconsistencies: the Completed and In focus metrics were static sample values unrelated to the task list, and the initial activity entry called a newly created task a record.
+- **Neutral requirement:** Every overview metric must help explain the current state and be derived from the demonstration's actual data; event text must describe the corresponding action.
+- **Alternatives considered:** Keep illustrative numbers with a demo disclaimer; remove the metrics; replace them with three consistent counters for the current task list. The last option was selected.
+- **Decision:** Active, completed, and total task counts are derived from the same DOM task list whenever it changes. Static sample values for weekly completions and focus hours were removed. The initial task-creation event label was corrected. Russian and English specifications and QA criteria were synchronized.
+- **Implementation:** `examples/overview/index.html`, `examples/overview/app.js`, both editions of `INTERFACE_CONCEPTS.md`, both editions of `QUALITY_ASSURANCE.md`, and both editions of `DECISION_LOG.md`.
+- **Acceptance criteria:** All three metrics match the number and state of list items; adding or toggling a task updates every metric; the initial event uses the term task; both localizations preserve the same meaning.
+- **Validation:** Repository automation and manual browser checks must be recorded separately for the final commit. Browser checks had not been performed when this entry was written.
+- **Limitations:** Demo data remains in page memory only; counters represent the current list, not historical statistics.

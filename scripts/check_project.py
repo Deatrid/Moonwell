@@ -36,6 +36,16 @@ MEDIA_CATEGORY_TYPES = {
     "ui-sound": {"audio"},
 }
 
+# Common media formats must follow the media-system asset layout. Binary files
+# are checked separately so uncommon formats are covered without fixing codecs.
+MEDIA_FILE_EXTENSIONS = {
+    ".aac", ".aif", ".aiff", ".apng", ".avif", ".avi", ".bmp", ".flac",
+    ".gif", ".heic", ".heif", ".ico", ".jpeg", ".jpg", ".m4a", ".m4v",
+    ".mid", ".midi", ".mkv", ".mov", ".mp3", ".mp4", ".oga", ".ogg",
+    ".ogv", ".opus", ".png", ".svg", ".svgz", ".tif", ".tiff", ".wav",
+    ".webm", ".webp", ".wmv",
+}
+
 REQUIRED = {
     ".editorconfig",
     "LICENSE",
@@ -363,6 +373,12 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
     """Validate every admitted asset and reject unregistered files under assets/."""
     root = ROOT if root is None else root
     known = set(paths)
+    for path in sorted(known):
+        if path.endswith(".license"):
+            continue
+        suffix = PurePosixPath(path).suffix.lower()
+        if suffix in MEDIA_FILE_EXTENSIONS and not path.startswith("assets/"):
+            fail(f"{path}: media files must be stored under assets/ and registered in {ASSET_REGISTRY}")
     raw = read(ASSET_REGISTRY, root)
     if raw is None:
         return

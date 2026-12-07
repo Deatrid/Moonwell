@@ -26,6 +26,11 @@ Moonwell/
 ├── docs/
 │   ├── *.md
 │   └── en-US/
+├── examples/
+│   └── overview/
+│       ├── app.js
+│       ├── index.html
+│       └── styles.css
 ├── scripts/
 ├── tests/
 ├── ASSET_PROVENANCE.toml
@@ -33,7 +38,8 @@ Moonwell/
 ├── README.md
 ├── README.en-US.md
 ├── requirements-doc-checks.txt
-└── SPDX_POLICY.toml~~~
+└── SPDX_POLICY.toml
+~~~
 
 This layout describes the current foundation. It does not imply that a component library, application, or public API has already been implemented.
 
@@ -89,3 +95,9 @@ Do not create package.json, Vite configuration, Playwright setup, or other infra
 A structural change is complete only when the purpose of the new path, structure map, README links, SPDX and asset registry, validator and tests, and affected Russian and English editions have been updated.
 
 A decision that changes the public component architecture must also be recorded in the project decision log.
+
+## 8. Initial demonstration concepts
+
+The `examples/overview/` directory contains Moonwell's first standalone prototype: `index.html`, `styles.css`, and `app.js`. It validates visual and interaction principles; it is not a stable library, component, or API. Demonstrations use original source files only, load no external resources, and require no build system.
+
+The normative concept map and acceptance criteria are described in [INTERFACE_CONCEPTS.md](INTERFACE_CONCEPTS.md). Further concept areas are added one at a time after their user task, states, and acceptance criteria have been specified.

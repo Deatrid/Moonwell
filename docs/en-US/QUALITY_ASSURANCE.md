@@ -58,3 +58,17 @@ The current CI checks the repository, SPDX, and documentation. Component, browse
 ## 6. Media review
 
 Media is reviewed before a file is admitted to the public tree. This supplements automated ASSET_PROVENANCE.toml and SPDX validation. Graphics are checked for purpose, scaling, distinguishability, contrast, and iconography consistency; textures must not interfere with reading; illustrations must be appropriate and must not replace required text; animation must have a functional reason, avoid irritating flashing, and respect reduced-motion preferences; sounds must be distinguishable, moderate in loudness, and not fatiguing when repeated. Important states and actions must remain understandable without sound and with animation disabled. Manual review is recorded in the Pull Request and is not replaced by a passing CI run.
+
+## 7. Checks for the first Overview prototype
+
+The following manual checks apply to `examples/overview/` before the prototype is considered complete:
+
+- open `index.html` directly in current desktop and mobile browsers without a network connection;
+- check 320 px, intermediate, and wide viewports for horizontal overflow or lost content;
+- operate every interactive element with the keyboard and verify visible focus and the skip-navigation link;
+- add a task, check and uncheck it, and verify that active, completed, and total counters are all derived from the same list, alongside activity-feed entries and live-region announcements;
+- switch between Russian and English and verify that labels, the date, input errors, events, and announcements change without reloading;
+- check long English strings, text scaling, and the system reduced-motion preference;
+- confirm that the demonstration requests no external resources and stores no data outside the page.
+
+The repository CI currently validates source metadata and structure but does not run browser tests. Until these checks are actually performed, their status is NOT RUN, not PASS.

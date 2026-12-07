@@ -520,6 +520,24 @@ class AssetRegistryTests(unittest.TestCase):
             paths = self.make_root(root, "version = 1\nassets = []\n")
             self.assertEqual(self.validate(root, paths), [])
 
+    def test_media_file_outside_assets_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = self.make_root(root, "version = 1\nassets = []\n")
+            (root / "outside.svg").write_text("<svg/>", encoding="utf-8")
+            paths.append("outside.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("media files must be stored under assets/" in item for item in errors))
+
+    def test_binary_media_file_outside_assets_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = self.make_root(root, "version = 1\nassets = []\n")
+            (root / "outside.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            paths.append("outside.png")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("media files must be stored under assets/" in item for item in errors))
+
     def test_unregistered_asset_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

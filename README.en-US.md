@@ -13,7 +13,7 @@ Its purpose is to develop clear ways of presenting information and organizing in
 
 ## Current status
 
-The repository is establishing the project's normative and technical foundation, including project principles and documentation for material provenance, the media system, licensing, and automated validation. It does not yet include media files or claim to provide an application, a stable component library, or a public API.
+The repository contains the project's normative and technical foundation and its first standalone interactive Overview prototype. The prototype is a demonstration, not a full application, stable component library, or public API. The current prototype uses no separate media files or external media resources.
 
 ## Language and localization
 
@@ -33,6 +33,7 @@ Choose the page language:
 - [Media System](docs/en-US/MEDIA_SYSTEM.md)
 - [Development Workflow](docs/en-US/DEVELOPMENT.md)
 - [Project Structure](docs/en-US/PROJECT_STRUCTURE.md)
+- [Interface Concepts](docs/en-US/INTERFACE_CONCEPTS.md)
 - [UI Quality Assurance](docs/en-US/QUALITY_ASSURANCE.md)
 - [Decision Log](docs/en-US/DECISION_LOG.md)
 
@@ -47,3 +48,9 @@ Automated checks supplement manual review. They do not replace review of asset p
 ## License
 
 Original Moonwell materials are distributed under GNU GPL version 3 only — SPDX: `GPL-3.0-only`. The complete, unmodified license text is in [LICENSE](LICENSE). Third-party materials retain their own licenses and rights-holder terms.
+
+## Initial interface concepts
+
+Implementation has started with the first demonstration direction — [Overview](examples/overview/index.html). It is a standalone HTML/CSS/JavaScript prototype, not a stable component or API. It demonstrates a summary, tasks, and activity without frameworks, third-party libraries, or external assets.
+
+The planned concept areas are Overview, Settings, Library, Workspace, and Dialogs. Their purpose and criteria are described in the [interface concepts specification](docs/en-US/INTERFACE_CONCEPTS.md).
