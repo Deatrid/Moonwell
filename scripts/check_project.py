@@ -19,7 +19,7 @@ POLICY = "SPDX_POLICY.toml"
 ASSET_REGISTRY = "ASSET_PROVENANCE.toml"
 PROJECT_LICENSE = "GPL-3.0-only"
 LICENSE_SHA256 = "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
-ASSET_REGISTRY_VERSION = 2
+ASSET_REGISTRY_VERSION = 3
 
 MEDIA_CATEGORY_PATHS = {
     "icon": "assets/graphics/icons/",
@@ -252,6 +252,7 @@ def check_tags(
     tags: dict[str, list[str]],
     path: str,
     third_party: dict | None = None,
+    expected_copyright: list[str] | None = None,
 ) -> None:
     licenses = tags.get("License-Identifier", [])
     if len(licenses) != 1:
@@ -261,11 +262,14 @@ def check_tags(
     if expression != expected:
         fail(f"{path}: expected SPDX license {expected!r}, found {expression!r}")
     validate_expression(expression, path)
+    actual = sorted(tags.get("FileCopyrightText", []))
     if third_party:
-        actual = sorted(tags.get("FileCopyrightText", []))
         expected_notices = sorted(third_party["copyright"])
         if actual != expected_notices:
             fail(f"{path}: SPDX-FileCopyrightText does not match registered third-party notices")
+    elif expected_copyright is not None:
+        if actual != sorted(expected_copyright):
+            fail(f"{path}: SPDX-FileCopyrightText does not match ASSET_PROVENANCE.toml")
 
 
 def normalized_registry_path(path: str) -> bool:
@@ -387,7 +391,8 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
     policy = load_policy(known, root)
     required = {
         "id", "path", "kind", "media_type", "category", "creator",
-        "rights_holder", "created_or_obtained", "purpose", "origin", "status",
+        "rights_holder", "copyright", "created_or_obtained", "purpose",
+        "origin", "status",
     }
     optional = {"attribution", "notes"}
     seen_ids: set[str] = set()
@@ -462,6 +467,15 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
             if not isinstance(value, str) or not value.strip():
                 fail(f"{label}: {field} must be a non-empty string")
 
+        copyright_notices = entry["copyright"]
+        copyright_valid = (
+            isinstance(copyright_notices, list)
+            and bool(copyright_notices)
+            and all(isinstance(item, str) and item.strip() for item in copyright_notices)
+        )
+        if not copyright_valid:
+            fail(f"{label}: copyright must be a non-empty list of SPDX-FileCopyrightText notices")
+
         if entry["status"] != "approved":
             fail(f"{label}: only approved assets may be present in the public repository")
 
@@ -483,8 +497,15 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
                 fail(f"{label}: third-party origin must be an HTTPS URL")
             if not policy_entry or policy_entry.get("classification") != "third-party":
                 fail(f"{label}: third-party asset requires an exact third-party entry in {POLICY}")
-            elif policy_entry.get("source") != origin:
-                fail(f"{label}: origin does not match the HTTPS source in {POLICY}")
+            else:
+                if policy_entry.get("source") != origin:
+                    fail(f"{label}: origin does not match the HTTPS source in {POLICY}")
+                if (
+                    copyright_valid
+                    and isinstance(policy_entry.get("copyright"), list)
+                    and sorted(copyright_notices) != sorted(policy_entry["copyright"])
+                ):
+                    fail(f"{label}: copyright notices do not match {POLICY}")
 
     unregistered = sorted(
         path for path in known
@@ -499,6 +520,23 @@ def check_spdx(paths: list[str], root: Path | None = None) -> None:
     root = ROOT if root is None else root
     known = set(paths)
     policy = load_policy(known, root)
+    asset_copyrights: dict[str, list[str]] = {}
+    manifest = read(ASSET_REGISTRY, root)
+    if manifest is not None:
+        try:
+            manifest_data = tomllib.loads(manifest)
+        except tomllib.TOMLDecodeError:
+            manifest_data = {}
+        records = manifest_data.get("assets", [])
+        if isinstance(records, list):
+            for record in records:
+                if (
+                    isinstance(record, dict)
+                    and isinstance(record.get("path"), str)
+                    and isinstance(record.get("copyright"), list)
+                    and all(isinstance(item, str) for item in record["copyright"])
+                ):
+                    asset_copyrights[record["path"]] = record["copyright"]
     sidecars: dict[str, str] = {}
 
     for path in paths:
@@ -579,7 +617,11 @@ def check_spdx(paths: list[str], root: Path | None = None) -> None:
                 continue
             check_tags(tags, metadata_path, entry)
         else:
-            check_tags(tags, metadata_path)
+            check_tags(
+                tags,
+                metadata_path,
+                expected_copyright=asset_copyrights.get(path),
+            )
 
 
 def markdown_without_fences(content: str) -> str:
