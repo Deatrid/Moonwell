@@ -20,7 +20,9 @@ A directory must not be created "for the future" without a defined purpose, cont
 ~~~text
 Moonwell/
 ├── .editorconfig
+├── .gitattributes
 ├── .github/workflows/
+├── .gitignore
 ├── docs/
 │   ├── *.md
 │   └── en-US/
@@ -30,7 +32,9 @@ Moonwell/
 ├── SPDX_POLICY.toml
 ├── LICENSE
 ├── README.md
-└── README.en-US.md
+├── README.en-US.md
+├── requirements-doc-checks.txt
+└── SPDX_POLICY.toml
 ~~~
 
 This layout describes the current foundation. It does not imply that a component library, application, or public API has already been implemented.
@@ -45,11 +49,30 @@ This layout describes the current foundation. It does not imply that a component
 | tests/ | Automated tests | Organized by checked logic and test level |
 | src/ | Future component and shared-module sources | After the library architecture is approved |
 | examples/ | Standalone usage demonstrations | A demo does not replace component source or claim to be a stable API |
-| assets/ | Original or admitted third-party resources | Every file is registered in ASSET_PROVENANCE.toml and has SPDX metadata |
+| assets/ | Original or admitted third-party media resources | Directories are created with the first admitted file; every file is registered in ASSET_PROVENANCE.toml and has SPDX metadata |
 
-The src/, examples/, and assets/ directories do not need to exist before their corresponding content does.
+## 4. Target media layout
 
-## 4. Separation of source, demonstrations, and tests
+The following layout describes permitted locations for future materials. It is not the current tree and does not require empty directories or placeholder files.
+
+~~~text
+assets/
+├── graphics/
+│   ├── icons/
+│   ├── textures/
+│   └── illustrations/
+├── motion/
+└── audio/
+    └── ui/
+~~~
+
+Locations are determined by the category in ASSET_PROVENANCE.toml: `icon`, `texture`, `illustration`, `motion`, or `ui-sound`. The validator checks that category and path agree. Background music is not part of the baseline media set.
+
+Each media file must have a provenance record with its media type, category, creator, rights holder, creation or acquisition date, purpose, source, and admission status. Binary formats use a `.license` sidecar when the format does not support suitable comments.
+
+The src/, examples/, and assets/ subdirectories do not need to exist before their corresponding content does.
+
+## 5. Separation of source, demonstrations, and tests
 
 - A component has one primary source; demonstrations use it rather than copying its implementation.
 - A prototype is labeled as such and is not presented as a stable component.
@@ -57,13 +80,13 @@ The src/, examples/, and assets/ directories do not need to exist before their c
 - Compiled files, temporary artifacts, caches, virtual environments, and local reports are not committed without a separate rationale.
 - Screenshots and visual baselines are admitted only after the test environment, purpose, and provenance of each set have been defined.
 
-## 5. Technology neutrality
+## 6. Technology neutrality
 
 The structure does not prescribe a specific UI framework, language, bundler, package manager, or browser-testing stack. Technology choices must be based on a project need and assessed for accessibility, maintenance, compatibility, performance, security, licensing, and complexity.
 
 Do not create package.json, Vite configuration, Playwright setup, or other infrastructure before an implementation exists that it will serve.
 
-## 6. Structural changes
+## 7. Structural changes
 
 A structural change is complete only when the purpose of the new path, structure map, README links, SPDX and asset registry, validator and tests, and affected Russian and English editions have been updated.
 
