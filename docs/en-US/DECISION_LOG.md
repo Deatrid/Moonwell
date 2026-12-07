@@ -76,7 +76,7 @@ Each entry must contain:
 - **Basis:** The user's artistic research into Nintendo 64-era interfaces, including Ocarina of Time and Majora's Mask; Moonwell principles for Clean Room, technology neutrality, material provenance, licensing, accessibility, and proportional complexity.
 - **Implementation:** docs/MEDIA_SYSTEM.md, docs/en-US/MEDIA_SYSTEM.md, updated README, PROJECT_STRUCTURE, ASSET_PROVENANCE, SPDX_POLICY, QUALITY_ASSURANCE, VALIDATION_POLICY, and DEVELOPMENT documents in both localizations; ASSET_PROVENANCE.toml; scripts/check_project.py; tests/test_check_project.py.
 - **Acceptance criteria:** Both media-specification editions exist and are linked; the register remains empty and contains no fictional assets; the validator checks type, category, path, rights holder, and ISO date; tests cover valid and invalid records; CI passes on the final Pull Request revision.
-- **Validation:** Pending the workflow for this Pull Request. A successful validation is not claimed before the CI result is available.
+- **Validation:** On revision `43685a2cb47962759bdedad241e9119dca1e8370` in PR #7, GitHub Actions run #10 completed successfully: all 40 tests passed, and `scripts/check_project.py` passed for 32 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47878036823). The final Pull Request revision must pass a fresh check after this log update.
 - **Limitations:** Specific graphic and audio formats, synthesis and editing tools, sound parameters, palette, typography, and final visual system remain open decisions. No media files were added.
 
 ---
