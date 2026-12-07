@@ -27,9 +27,11 @@ Moonwell — самостоятельный проект по созданию �
 - [Политика проверок проекта](docs/VALIDATION_POLICY.md)
 - [Реестр происхождения активов](docs/ASSET_PROVENANCE.md)
 - [Процесс разработки](docs/DEVELOPMENT.md)
+- [Структура проекта](docs/PROJECT_STRUCTURE.md)
+- [Обеспечение качества UI](docs/QUALITY_ASSURANCE.md)
 - [Журнал проектных решений](docs/DECISION_LOG.md)
 
-Английские редакции документов находятся в каталоге [английская версия основных принципов](docs/en-US/PROJECT_PRINCIPLES.md).
+Английские редакции документов находятся в каталоге [docs/en-US](docs/en-US/PROJECT_PRINCIPLES.md).
 
 ## Проверка проекта
 

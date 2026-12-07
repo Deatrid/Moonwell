@@ -44,6 +44,8 @@ The automated validator checks:
 
 The required-file list and localization pairs are maintained in the validator and must be updated together when normative documents are added.
 
+Asset-register checks and future UI validation levels are also described in [Quality Assurance](QUALITY_ASSURANCE.md) and the [Asset Provenance Register](ASSET_PROVENANCE.md).
+
 ## 4. Validator unit tests
 
 The `tests/test_check_project.py` suite tests the validation mechanism itself, not just the current project files. Tests must cover valid cases and fail-closed behavior for malformed or duplicate SPDX tags, unsupported formats, missing sidecars, invalid registry entries, unsafe paths, symbolic links, broken Markdown links, mismatched translation structures, and modifications to the license text.

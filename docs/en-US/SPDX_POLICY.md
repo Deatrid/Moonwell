@@ -77,7 +77,11 @@ The `LICENSE` file contains the complete, unmodified standard text of GNU GPL ve
 
 A changed license text must not be accepted merely by updating the digest. If a replacement is genuinely required, it must be handled as a separate change with verification of the official text and manual review of the diff. Project SPDX headers and fictitious copyright notices must not be added to the standard license text.
 
-## 7. Automated validation
+## 7. Relationship to the asset register
+
+SPDX_POLICY.toml points to ASSET_PROVENANCE.toml as the separate machine-readable asset register. The asset register defines the ID, path, origin type, and admission status; the SPDX policy defines the license, source, and actual notices. Both records must agree for each third-party asset.
+
+## 8. Automated validation
 
 `scripts/check_project.py` validates the Git inventory, classifications, headers, sidecars, registry, SPDX License Expressions, local Markdown links, localization pairs, and integrity of `LICENSE`.
 

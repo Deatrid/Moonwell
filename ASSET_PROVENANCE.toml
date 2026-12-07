@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Machine-readable asset admission register.
+# Only assets reviewed and approved for repository distribution belong here.
+
+version = 1
+assets = []
