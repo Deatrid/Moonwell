@@ -26,6 +26,11 @@ Moonwell/
 ├── docs/
 │   ├── *.md
 │   └── en-US/
+├── examples/
+│   └── overview/
+│       ├── app.js
+│       ├── index.html
+│       └── styles.css
 ├── scripts/
 ├── tests/
 ├── ASSET_PROVENANCE.toml
