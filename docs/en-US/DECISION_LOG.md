@@ -133,3 +133,17 @@ Each entry must contain:
 - **Validation:** Criteria and checks actually performed.
 - **Limitations:** Known uncertainties and deferred questions.
 ```
+
+### MW-DEC-016 — First applied interface concept: Overview
+
+- **Type:** Current decision
+- **Decision date:** 2026-12-07
+- **Context:** Moonwell's normative and technical foundation is in place, but the repository has no user-facing demonstration yet. Without a first vertical slice, the principles of simplicity, clear hierarchy, and proportional complexity cannot be evaluated in a real interface.
+- **Neutral requirement:** Create a standalone overview interface that presents key information and supports small actions without unnecessary infrastructure.
+- **Alternatives considered:** Start with an overview scenario or implement all five concepts first. One vertical slice was selected to validate decisions incrementally.
+- **Decision:** Start with Overview as a standalone HTML, CSS, and JavaScript demonstration without frameworks, third-party libraries, a build system, or external resources. Its main areas are navigation, welcome content, summary metrics, a task list with add and toggle actions, and an activity feed. The visual direction uses a restrained natural palette and calm composition; the 70/30 Ocarina of Time / Majora's Mask reference is an atmosphere guide, not permission to copy recognizable designs.
+- **Basis:** Moonwell's previously established concept: five applied areas—Overview, Settings, Library, Workspace, and Dialogs; functional, concise interfaces; lightweight HTML/CSS/JS demonstrations.
+- **Implementation:** `examples/overview/index.html`, `styles.css`, `app.js`; paired specifications `docs/INTERFACE_CONCEPTS.md` and `docs/en-US/INTERFACE_CONCEPTS.md`; README, PROJECT_STRUCTURE, and QUALITY_ASSURANCE updates.
+- **Acceptance criteria:** offline standalone loading; responsive layout without content loss; semantic markup and keyboard access; task creation and toggling; correct count updates and live announcements; no external dependencies or network requests; prototype remains explicitly non-stable.
+- **Validation:** Source files have been added to the feature branch. Repository CI, manual browser checks, keyboard checks, and screen-reader checks have not yet been run on this branch; no passing result is claimed before those checks are performed.
+- **Limitations:** Demo data exists only in page memory; there is no authentication, server storage, synchronization, or browser-support guarantee. The other four concept areas are not implemented yet.
