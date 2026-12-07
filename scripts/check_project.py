@@ -521,7 +521,7 @@ def check_spdx(paths: list[str], root: Path | None = None) -> None:
     known = set(paths)
     policy = load_policy(known, root)
     asset_copyrights: dict[str, list[str]] = {}
-    manifest = read(ASSET_REGISTRY, root)
+    manifest = read(ASSET_REGISTRY, root) if ASSET_REGISTRY in known else None
     if manifest is not None:
         try:
             manifest_data = tomllib.loads(manifest)
