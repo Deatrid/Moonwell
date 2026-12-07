@@ -533,7 +533,7 @@ class AssetRegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             paths = self.make_root(root, "version = 1\nassets = []\n")
-            (root / "outside.bin").write_bytes(b"\\x00\\x01")
+            (root / "outside.bin").write_bytes(b"\x00\x01")
             paths.append("outside.bin")
             errors = self.validate(root, paths)
             self.assertTrue(any("binary files must be stored under assets/" in item for item in errors))
