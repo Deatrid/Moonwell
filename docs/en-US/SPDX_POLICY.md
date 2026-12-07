@@ -94,3 +94,14 @@ Automated validation does not replace manual review of permitted use, license co
 ## 9. Media files
 
 This policy applies to all graphic, animation, and audio files. Binary formats and files without suitable comment syntax require an accompanying `.license` file. The provenance register additionally records media type, category, rights holder, creation or acquisition date, and the exact `copyright` notice list. For original media, this list must match `SPDX-FileCopyrightText` in the file or sidecar; for third-party material, it must also match the notices in `SPDX_POLICY.toml`. The presence of an SPDX header or sidecar does not establish that rights are valid.
+## 10. External development and validation tools
+
+The following tools are used only in development or CI environments. They are not copied into the Moonwell tree or distributed as part of the project's source files. The listed licenses apply to the respective external packages and action; they do not change the license of original Moonwell files.
+
+| Tool | Pinned version | License | Purpose |
+|---|---:|---|---|
+| [boolean.py](https://pypi.org/project/boolean.py/5.0/) | 5.0 | BSD-2-Clause | Boolean logic used by the SPDX expression parser |
+| [license-expression](https://pypi.org/project/license-expression/30.4.4/) | 30.4.4 | Apache-2.0 | SPDX License Expression validation |
+| [actions/checkout](https://github.com/actions/checkout/tree/3d3c42e5aac5ba805825da76410c181273ba90b1) | 7.0.1, pinned by full commit SHA | MIT | Source checkout in GitHub Actions |
+
+Python package versions and SHA-256 artifact hashes are pinned in `requirements-doc-checks.txt`; the GitHub Action is pinned by full commit SHA in the workflow. Their licenses are not file-level exceptions in the repository: the packages and action are not vendored or included in the distributed Moonwell tree. If copies of their source code or binaries are added in the future, each included file will require a separate review and registration.
