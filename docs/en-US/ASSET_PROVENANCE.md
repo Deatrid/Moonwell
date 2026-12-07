@@ -54,11 +54,11 @@ Each admitted asset is registered in ASSET_PROVENANCE.toml as a separate record 
 - a unique ID and exact repository path;
 - its purpose and place of use in Moonwell;
 - its author and rights holder;
-- the exact source for third-party material or a description of independent creation in `notes`/a linked record; its media type and category;
+- the exact HTTPS source for third-party material or `created-internally` for original material; a brief creation-process description may be added to `notes`; its media type and category;
 - the date obtained or created;
 - the exact `SPDX-FileCopyrightText` notices in the required `copyright` field;
 - license and terms of use through the SPDX header/sidecar and the exact `SPDX_POLICY.toml` entry for third-party material;
-- required attribution and usage limitations.
+- required attribution and usage limitations;
 - compatibility with the project license;
 - review status and limitations.
 
