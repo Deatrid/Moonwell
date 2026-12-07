@@ -93,4 +93,4 @@ Automated validation does not replace manual review of permitted use, license co
 
 ## 9. Media files
 
-This policy applies to all graphic, animation, and audio files. Binary formats and files without suitable comment syntax require an accompanying `.license` file. The provenance register additionally records media type, category, rights holder, and creation or acquisition date. The presence of an SPDX header or sidecar does not establish that rights are valid.
+This policy applies to all graphic, animation, and audio files. Binary formats and files without suitable comment syntax require an accompanying `.license` file. The provenance register additionally records media type, category, rights holder, creation or acquisition date, and the exact `copyright` notice list. For original media, this list must match `SPDX-FileCopyrightText` in the file or sidecar; for third-party material, it must also match the notices in `SPDX_POLICY.toml`. The presence of an SPDX header or sidecar does not establish that rights are valid.
