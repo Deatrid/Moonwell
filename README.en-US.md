@@ -11,7 +11,7 @@ Its purpose is to develop clear ways of presenting information and organizing in
 
 ## Current status
 
-The repository is establishing the project's normative and technical foundation. The current version contains project principles and documentation for material provenance, licensing, and automated validation. It does not yet claim to provide an application, a stable component library, or a public API.
+The repository is establishing the project's normative and technical foundation, including project principles and documentation for material provenance, the media system, licensing, and automated validation. It does not yet include media files or claim to provide an application, a stable component library, or a public API.
 
 ## Language and localization
 
@@ -26,6 +26,7 @@ Russian is the project's primary language. The English (US) edition is maintaine
 - [CI Trust Model](docs/en-US/CI_TRUST_MODEL.md)
 - [Project Validation Policy](docs/en-US/VALIDATION_POLICY.md)
 - [Asset Provenance Register](docs/en-US/ASSET_PROVENANCE.md)
+- [Media System](docs/en-US/MEDIA_SYSTEM.md)
 - [Development Workflow](docs/en-US/DEVELOPMENT.md)
 - [Project Structure](docs/en-US/PROJECT_STRUCTURE.md)
 - [UI Quality Assurance](docs/en-US/QUALITY_ASSURANCE.md)

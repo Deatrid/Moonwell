@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from datetime import date
 import re
 import subprocess
 import sys
@@ -18,6 +19,22 @@ POLICY = "SPDX_POLICY.toml"
 ASSET_REGISTRY = "ASSET_PROVENANCE.toml"
 PROJECT_LICENSE = "GPL-3.0-only"
 LICENSE_SHA256 = "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+ASSET_REGISTRY_VERSION = 2
+
+MEDIA_CATEGORY_PATHS = {
+    "icon": "assets/graphics/icons/",
+    "texture": "assets/graphics/textures/",
+    "illustration": "assets/graphics/illustrations/",
+    "motion": "assets/motion/",
+    "ui-sound": "assets/audio/ui/",
+}
+MEDIA_CATEGORY_TYPES = {
+    "icon": {"vector-image", "raster-image"},
+    "texture": {"raster-image"},
+    "illustration": {"vector-image", "raster-image"},
+    "motion": {"animation"},
+    "ui-sound": {"audio"},
+}
 
 REQUIRED = {
     ".editorconfig",
@@ -41,6 +58,8 @@ REQUIRED = {
     "docs/en-US/CI_TRUST_MODEL.md",
     "docs/ASSET_PROVENANCE.md",
     "docs/en-US/ASSET_PROVENANCE.md",
+    "docs/MEDIA_SYSTEM.md",
+    "docs/en-US/MEDIA_SYSTEM.md",
     "docs/DEVELOPMENT.md",
     "docs/en-US/DEVELOPMENT.md",
     "docs/DECISION_LOG.md",
@@ -59,6 +78,7 @@ PAIRS = (
     ("docs/SPDX_POLICY.md", "docs/en-US/SPDX_POLICY.md"),
     ("docs/CI_TRUST_MODEL.md", "docs/en-US/CI_TRUST_MODEL.md"),
     ("docs/ASSET_PROVENANCE.md", "docs/en-US/ASSET_PROVENANCE.md"),
+    ("docs/MEDIA_SYSTEM.md", "docs/en-US/MEDIA_SYSTEM.md"),
     ("docs/DEVELOPMENT.md", "docs/en-US/DEVELOPMENT.md"),
     ("docs/DECISION_LOG.md", "docs/en-US/DECISION_LOG.md"),
 )
@@ -356,8 +376,8 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
 
     if set(data) != {"version", "assets"}:
         fail(f"{ASSET_REGISTRY}: only version and assets root keys are allowed")
-    if type(data.get("version")) is not int or data.get("version") != 1:
-        fail(f"{ASSET_REGISTRY}: version must be the integer 1")
+    if type(data.get("version")) is not int or data.get("version") != ASSET_REGISTRY_VERSION:
+        fail(f"{ASSET_REGISTRY}: version must be the integer {ASSET_REGISTRY_VERSION}")
 
     entries = data.get("assets")
     if not isinstance(entries, list):
@@ -365,7 +385,10 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
         return
 
     policy = load_policy(known, root)
-    required = {"id", "path", "kind", "creator", "purpose", "origin", "status"}
+    required = {
+        "id", "path", "kind", "media_type", "category", "creator",
+        "rights_holder", "created_or_obtained", "purpose", "origin", "status",
+    }
     optional = {"attribution", "notes"}
     seen_ids: set[str] = set()
     seen_paths: set[str] = set()
@@ -410,7 +433,31 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
             fail(f"{label}: kind must be original or third-party")
             continue
 
-        for field in ("creator", "purpose"):
+        category = entry["category"]
+        media_type = entry["media_type"]
+        if not isinstance(category, str) or category not in MEDIA_CATEGORY_PATHS:
+            fail(f"{label}: category must be one of {', '.join(sorted(MEDIA_CATEGORY_PATHS))}")
+            continue
+        if not isinstance(media_type, str) or media_type not in MEDIA_CATEGORY_TYPES[category]:
+            allowed = ", ".join(sorted(MEDIA_CATEGORY_TYPES[category]))
+            fail(f"{label}: media_type is incompatible with category {category!r}; expected {allowed}")
+            continue
+        if not asset_path.startswith(MEDIA_CATEGORY_PATHS[category]):
+            fail(f"{label}: asset path does not match category {category!r}; expected directory {MEDIA_CATEGORY_PATHS[category]}")
+
+        created_or_obtained = entry["created_or_obtained"]
+        if not isinstance(created_or_obtained, str):
+            fail(f"{label}: created_or_obtained must be an ISO date in YYYY-MM-DD format")
+        else:
+            try:
+                parsed_date = date.fromisoformat(created_or_obtained)
+            except ValueError:
+                fail(f"{label}: created_or_obtained must be an ISO date in YYYY-MM-DD format")
+            else:
+                if parsed_date.isoformat() != created_or_obtained:
+                    fail(f"{label}: created_or_obtained must use exact YYYY-MM-DD format")
+
+        for field in ("creator", "rights_holder", "purpose"):
             value = entry[field]
             if not isinstance(value, str) or not value.strip():
                 fail(f"{label}: {field} must be a non-empty string")

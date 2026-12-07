@@ -65,6 +65,20 @@ Each entry must contain:
 - **Validation:** The validator must reject unregistered assets, duplicate IDs or paths, invalid sources, missing files, and inconsistent SPDX entries; tests cover valid and invalid cases.
 - **Limitation:** While no executable components exist, browser, integration, and visual tests describe future implementation criteria and are not claimed to be existing infrastructure.
 
+### MW-DEC-013 — Media system and media admission rules
+
+- **Type:** Current decision.
+- **Decision date:** 2026-12-07.
+- **Context:** Moonwell is defining an artistic direction that includes original graphics, textures, illustrations, animation, and optional user-interface sound effects. The project needs a coherent structure before any media files are introduced.
+- **Neutral requirement:** Future media must have a defined category, purpose, storage location, verified provenance, licensing information, and applicable quality criteria. Preparation must not create empty directories, fictional assets, or premature technology infrastructure.
+- **Alternatives considered:** Introduce unrelated directories; implement a specialized graphics and audio pipeline in advance; define a shared media system, machine-readable provenance contract, and validation without adding media files.
+- **Decision:** Add paired Russian and English media-system specifications; define the icon, texture, illustration, motion, and ui-sound categories; establish target paths under assets/ without creating empty directories; migrate ASSET_PROVENANCE.toml to schema version 2 with media_type, category, creator, rights_holder, and created_or_obtained; extend the validator and regression tests. Sound effects remain optional and must be independently created or used under a verified legal basis. Background music is not part of the baseline set.
+- **Basis:** The user's artistic research into Nintendo 64-era interfaces, including Ocarina of Time and Majora's Mask; Moonwell principles for Clean Room, technology neutrality, material provenance, licensing, accessibility, and proportional complexity.
+- **Implementation:** docs/MEDIA_SYSTEM.md, docs/en-US/MEDIA_SYSTEM.md, updated README, PROJECT_STRUCTURE, ASSET_PROVENANCE, SPDX_POLICY, QUALITY_ASSURANCE, VALIDATION_POLICY, and DEVELOPMENT documents in both localizations; ASSET_PROVENANCE.toml; scripts/check_project.py; tests/test_check_project.py.
+- **Acceptance criteria:** Both media-specification editions exist and are linked; the register remains empty and contains no fictional assets; the validator checks type, category, path, rights holder, and ISO date; tests cover valid and invalid records; CI passes on the final Pull Request revision.
+- **Validation:** On revision `43685a2cb47962759bdedad241e9119dca1e8370` in PR #7, GitHub Actions run #10 completed successfully: all 40 tests passed, and `scripts/check_project.py` passed for 32 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47878036823). The final Pull Request revision must pass a fresh check after this log update.
+- **Limitations:** Specific graphic and audio formats, synthesis and editing tools, sound parameters, palette, typography, and final visual system remain open decisions. No media files were added.
+
 ---
 
 ## New entry template

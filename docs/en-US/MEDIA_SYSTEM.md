@@ -1,0 +1,213 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+
+# Moonwell Media System
+
+**Status:** Normative media-system foundation; specific artistic decisions remain subject to further design  
+**Authoritative edition:** Russian  
+**Russian edition:** [Медиа-система Moonwell](../MEDIA_SYSTEM.md)
+
+## 1. Purpose and scope
+
+This document defines Moonwell media categories and the rules for organizing, admitting, documenting, and evaluating media materials. It covers graphics, textures, illustrations, animation, and user-interface sound effects.
+
+At this stage, the document prepares the project for future media without **adding media files**, empty directories, demonstration placeholders, an audio player, a graphics pipeline, or technology dependencies.
+
+Final palette, typography, component geometry, formats, animation parameters, and sound characteristics are not established here. They require separate specifications after the artistic identity and information architecture have been discussed.
+
+## 2. Artistic references and independent creation
+
+The artistic and functional research references are:
+
+- *The Legend of Zelda: Ocarina of Time* (1998, Nintendo 64) — functional clarity, contextual actions, grouping of items and information, readable states, and natural spatial organization.
+- *The Legend of Zelda: Majora's Mask* (2000, Nintendo 64) — distinctive identities for information areas, symbolic iconography, information-rich presentations, and recognizable categories.
+
+Moonwell studies general principles of information organization, feedback, visual hierarchy, and artistic expression. These works are not templates to reproduce.
+
+Without a verified legal basis, Moonwell must not transfer or reproduce recognizable game assets, specific screen compositions, original icons, logos, fonts, textures, images, audio recordings, musical themes, or distinctive sound sequences. Original Moonwell materials must be independently designed and created.
+
+## 3. Media categories
+
+The media system uses these categories:
+
+| Registry category | Contents | Intended location |
+| --- | --- | --- |
+| `icon` | Functional and supplementary icons | `assets/graphics/icons/` |
+| `texture` | Backgrounds, surfaces, and subtle textures | `assets/graphics/textures/` |
+| `illustration` | Illustrations, thematic images, and visual explanations | `assets/graphics/illustrations/` |
+| `motion` | Standalone animation assets, only when separate files are justified | `assets/motion/` |
+| `ui-sound` | Short user-interface sound effects | `assets/audio/ui/` |
+
+This is a target layout, not a requirement to create directories in advance. A directory is added together with the first admitted file in its category.
+
+Background music and musical compositions are not part of the baseline media set. Any future inclusion requires separate justification and a separate decision.
+
+## 4. Media requirements
+
+### 4.1. Graphics and iconography
+
+Graphic materials may include vector and raster icons, state indicators, navigation symbols, textures, and illustrations.
+
+Requirements:
+
+- an element's shape and content must remain distinguishable at its intended display size;
+- icons must communicate a recognizable function and use a consistent visual grammar;
+- color must not be the sole means of communicating a state or meaning;
+- textures and decorative surfaces must not reduce readability, contrast, or visual hierarchy;
+- illustrations must explain, identify, or support content rather than replace necessary labels;
+- adaptation to screen size and content density must preserve meaning and distinguishability.
+
+Late-1990s aesthetics may inform expressive shapes, materials, composition, and icon character. Reproducing Nintendo 64 limitations such as low resolution or a restricted palette is not a requirement.
+
+### 4.2. Textures and surfaces
+
+Textures may distinguish functional areas and establish a material character for the interface. Possible research directions include matte, stone, metal, paper, fabric, and wood surfaces, as well as soft color transitions and geometric textures.
+
+A texture is justified only when it does not interfere with reading, recognition, or interaction. Decorative texture must not become persistent visual noise.
+
+### 4.3. Illustrations
+
+Illustrations may be used in empty states, welcome and information areas, catalog sections, visual explanations, and demonstrations.
+
+Each illustration must have a defined purpose, placement, and expected contribution to understanding. Illustrations must not be added merely to fill empty space.
+
+### 4.4. Animation and motion
+
+Animation primarily supports state changes, navigation, and feedback: revealing or closing areas, expanding content, selection, confirmation, and indicator updates.
+
+Requirements:
+
+- motion must have a clear functional reason;
+- transitions must be predictable and must not delay task completion;
+- essential information must not be communicated through motion alone;
+- irritating flashing and excessively repetitive effects are not permitted;
+- the user's reduced-motion preference must be respected;
+- a static presentation must retain meaning and accessibility when animation is disabled.
+
+Standalone animation files are admitted only when there is a demonstrated need. Simple interface transitions do not require a pre-existing media asset library.
+
+## 5. Optional sound design
+
+### 5.1. Purpose
+
+Sound effects may provide supplementary feedback for selection, navigation, activation, confirmation, cancellation, notification, warning, error, completion, or transition events.
+
+Sound is optional. All actions, states, and results must remain understandable with sound fully disabled. A sound event does not replace text, an icon, a visual state, or an accessible announcement.
+
+Continuous musical accompaniment is not part of the baseline design.
+
+### 5.2. Proposed sound vocabulary
+
+| Event | Sound direction |
+| --- | --- |
+| Selection | Quiet, short tonal accent |
+| Navigation | Soft, short pulse |
+| Activation | More pronounced but muted signal |
+| Confirmation | Short two-tone rising sequence |
+| Cancel or return | Short descending signal |
+| Notification | Small, distinguishable tonal accent |
+| Warning | Short sequence with a distinguishable rhythm or interval |
+| Error | Muted signal with a different tonal character |
+| Completion | Short sequence of two or three tones |
+| Transition | Subtle pulse with a short decay |
+
+These are functional descriptions, not finished sounds. Specific frequencies, timbres, durations, intervals, loudness, and envelopes are not yet approved.
+
+### 5.3. Synthesis and originality
+
+The preferred creation method is independent synthesis of short signals from simple waveforms and controlled envelopes. Research may use sine, triangle, and pulse waves, combinations of several tones, short noise impulses, filtering, and time-varying frequency or amplitude.
+
+The sound character may reflect the concise and functional expressiveness of Nintendo 64-era interfaces, but must not copy recognizable sounds, melodies, interval sequences, or recordings from specific games.
+
+For synthesized sounds, preserve the original generation parameters, creation method, and editable source where reasonable. This makes the signal reproducible and helps maintain a consistent sound system.
+
+### 5.4. Restraint and controls
+
+Do not play a sound for every pointer hover or insignificant change. Sounds should be short, quiet, distinguishable, and not fatiguing during repeated use.
+
+An interface specification that uses sound must define:
+
+- a way to disable all sound effects;
+- independent sound-effect volume control;
+- the ability to disable individual categories, where provided;
+- no critical information communicated only through sound;
+- behavior during repeated and frequent events.
+
+The presence and placement of controls, as well as the initial sound state, are defined by the specification of the relevant interface. Sound must respect user choice and applicable environment restrictions.
+
+## 6. Formats and technology neutrality
+
+This document does not prescribe graphic or audio formats, sample rates, codecs, containers, synthesis algorithms, playback libraries, editing tools, or build systems.
+
+Format selection must consider quality, size, support in target environments, editability, source availability, licensing terms, and maintenance complexity.
+
+Binary files and formats without suitable comment syntax require an accompanying `.license` file under the [SPDX Policy](SPDX_POLICY.md). No dependency is introduced solely to populate a media directory.
+
+## 7. Registry and media admission
+
+Every distributed media file must be recorded in `ASSET_PROVENANCE.toml` before it is included in the project. Registry version 2 provides:
+
+- `id` — permanent unique identifier;
+- `path` — exact file path;
+- `kind` — `original` or `third-party`;
+- `media_type` — `vector-image`, `raster-image`, `audio`, or `animation`;
+- `category` — one of the categories in section 3;
+- `creator` — author or creator;
+- `rights_holder` — rights holder;
+- `created_or_obtained` — creation or acquisition date in ISO 8601 `YYYY-MM-DD` format;
+- `purpose` — purpose;
+- `origin` — `created-internally` for original material or the exact HTTPS source for third-party material;
+- `status` — `approved` for material admitted to the public tree;
+- `attribution` and `notes` — optional explanations.
+
+The category determines the permitted directory and media type. The validator checks that these fields agree. An `approved` status does not replace human confirmation of authorship and rights.
+
+Third-party material is admitted only after review of its source, rights holder, license, permitted use, attribution, and compatibility with the project. Third-party material retains its own license terms and does not automatically become GPL-3.0-only.
+
+## 8. Media quality assurance
+
+Before admission, each material receives category-appropriate review:
+
+- purpose and placement are defined;
+- dimensions, scaling, and quality suit the intended use;
+- graphics remain readable and distinguishable;
+- textures do not reduce contrast or readability;
+- illustrations do not mislead or replace required text;
+- animation does not interfere with interaction and respects reduced motion;
+- sound is distinguishable, not excessively loud, and not fatiguing when repeated;
+- the interface remains understandable without sound and without animation;
+- source, authorship, rights holder, date, and license are documented;
+- editable source files and creation parameters are preserved where reasonable.
+
+Automated registry and SPDX checks do not establish visual quality, originality, legal clearance, or usability. These aspects require human review.
+
+## 9. Media-system requirements
+
+- **MW-REQ-001:** every distributed media file has an individual provenance record and correct license notices.
+- **MW-REQ-002:** the category, media type, and file path agree with the approved structure.
+- **MW-REQ-003:** each admitted item documents its creator, rights holder, purpose, origin, and creation or acquisition date.
+- **MW-REQ-004:** unknown provenance or unverified rights block admission to the public tree.
+- **MW-REQ-005:** sound is supplementary feedback; the interface remains understandable when sound is disabled.
+- **MW-REQ-006:** sound effects are independently created or used under a verified legal basis; recognizable sounds and music from third-party works are not copied.
+- **MW-REQ-007:** synthesis parameters and editable sources of original sounds are preserved where reasonable.
+- **MW-REQ-008:** animation is not the sole carrier of information and respects the reduced-motion preference.
+
+Identifiers are permanent and must not be reused. Changes to requirements are handled through the project decision log.
+
+## 10. Current state and future work
+
+No media files are added in the current Moonwell revision. The registry remains empty, and future directories are not created until admitted content exists.
+
+The following decisions remain open:
+
+- final visual style and palette;
+- a specific iconography system;
+- the approach to textures and illustrations;
+- whether standalone animation files are needed;
+- the exact sound palette and set of interface signals;
+- media formats and creation tools;
+- playback architecture and sound controls.
+
+**Core principle:** every media item must have a purpose, documented provenance, and measurable value for perception or interaction. Artistic expression supports functionality; it does not replace it.

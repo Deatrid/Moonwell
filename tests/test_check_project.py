@@ -372,6 +372,15 @@ class AssetRegistryTests(unittest.TestCase):
         check_project.ERRORS.clear()
 
     def make_root(self, root: Path, manifest: str, policy_extra: str = "") -> list[str]:
+        manifest = manifest.replace("version = 1\n", "version = 2\n", 1)
+        manifest = manifest.replace(
+            "[[assets]]\n",
+            "[[assets]]\n"
+            'media_type = "vector-image"\n'
+            'category = "icon"\n'
+            'rights_holder = "Test Rights Holder"\n'
+            'created_or_obtained = "2026-12-07"\n',
+        )
         (root / "LICENSE").write_text("GNU GENERAL PUBLIC LICENSE", encoding="utf-8")
         (root / "SPDX_POLICY.toml").write_text(
             "# SPDX-FileCopyrightText: 2026 Deatrid\n"
@@ -404,10 +413,10 @@ class AssetRegistryTests(unittest.TestCase):
     def test_unregistered_asset_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "assets").mkdir()
-            (root / "assets/icon.svg").write_text("<svg/>", encoding="utf-8")
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
             paths = self.make_root(root, "version = 1\nassets = []\n")
-            paths.append("assets/icon.svg")
+            paths.append("assets/graphics/icons/icon.svg")
             errors = self.validate(root, paths)
             self.assertTrue(any("missing from ASSET_PROVENANCE.toml" in item for item in errors))
 
@@ -418,7 +427,7 @@ class AssetRegistryTests(unittest.TestCase):
                 'version = 1\n'
                 '[[assets]]\n'
                 'id = "example-icon"\n'
-                'path = "assets/icon.svg"\n'
+                'path = "assets/graphics/icons/icon.svg"\n'
                 'kind = "original"\n'
                 'creator = "Test Author"\n'
                 'purpose = "Fixture asset."\n'
@@ -432,51 +441,51 @@ class AssetRegistryTests(unittest.TestCase):
     def test_duplicate_asset_id_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "assets").mkdir()
+            (root / "assets/graphics/icons").mkdir(parents=True)
             for name in ("one.svg", "two.svg"):
-                (root / "assets" / name).write_text("<svg/>", encoding="utf-8")
+                (root / "assets/graphics/icons" / name).write_text("<svg/>", encoding="utf-8")
             common = (
                 'id = "same-id"\nkind = "original"\ncreator = "Test"\n'
                 'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
             )
             manifest = (
-                'version = 1\n[[assets]]\n' + common + 'path = "assets/one.svg"\n'
-                '[[assets]]\n' + common + 'path = "assets/two.svg"\n'
+                'version = 1\n[[assets]]\n' + common + 'path = "assets/graphics/icons/one.svg"\n'
+                '[[assets]]\n' + common + 'path = "assets/graphics/icons/two.svg"\n'
             )
             paths = self.make_root(root, manifest)
-            paths.extend(["assets/one.svg", "assets/two.svg"])
+            paths.extend(["assets/graphics/icons/one.svg", "assets/graphics/icons/two.svg"])
             errors = self.validate(root, paths)
             self.assertTrue(any("unique lowercase identifier" in item for item in errors))
 
     def test_original_asset_requires_internal_origin(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "assets").mkdir()
-            (root / "assets/icon.svg").write_text("<svg/>", encoding="utf-8")
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
                 'version = 1\n[[assets]]\n'
-                'id = "icon"\npath = "assets/icon.svg"\nkind = "original"\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\nkind = "original"\n'
                 'creator = "Test"\npurpose = "Fixture."\n'
                 'origin = "https://example.org/icon.svg"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
-            paths.append("assets/icon.svg")
+            paths.append("assets/graphics/icons/icon.svg")
             errors = self.validate(root, paths)
             self.assertTrue(any("origin = created-internally" in item for item in errors))
 
     def test_third_party_asset_requires_exact_spdx_registration(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "assets").mkdir()
-            (root / "assets/vendor.svg").write_text("<svg/>", encoding="utf-8")
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/vendor.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
                 'version = 1\n[[assets]]\n'
-                'id = "vendor-icon"\npath = "assets/vendor.svg"\nkind = "third-party"\n'
+                'id = "vendor-icon"\npath = "assets/graphics/icons/vendor.svg"\nkind = "third-party"\n'
                 'creator = "Vendor"\npurpose = "Fixture."\n'
                 'origin = "https://example.org/vendor.svg"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
-            paths.append("assets/vendor.svg")
+            paths.append("assets/graphics/icons/vendor.svg")
             errors = self.validate(root, paths)
             self.assertTrue(any("requires an exact third-party entry" in item for item in errors))
 
@@ -487,56 +496,155 @@ class AssetRegistryTests(unittest.TestCase):
     def test_third_party_source_must_match_spdx_policy(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "assets").mkdir()
-            (root / "assets/vendor.svg").write_text("<svg/>", encoding="utf-8")
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/vendor.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
                 'version = 1\n[[assets]]\n'
-                'id = "vendor-icon"\npath = "assets/vendor.svg"\nkind = "third-party"\n'
+                'id = "vendor-icon"\npath = "assets/graphics/icons/vendor.svg"\nkind = "third-party"\n'
                 'creator = "Vendor"\npurpose = "Fixture."\n'
                 'origin = "https://example.org/other.svg"\nstatus = "approved"\n'
             )
             extra = (
-                '[files."assets/vendor.svg"]\nclassification = "third-party"\n'
+                '[files."assets/graphics/icons/vendor.svg"]\nclassification = "third-party"\n'
                 'reason = "Fixture."\nsource = "https://example.org/vendor.svg"\n'
                 'license = "MIT"\ncopyright = ["2024 Vendor"]\n'
             )
             paths = self.make_root(root, manifest, extra)
-            paths.append("assets/vendor.svg")
+            paths.append("assets/graphics/icons/vendor.svg")
             errors = self.validate(root, paths)
             self.assertTrue(any("origin does not match" in item for item in errors))
 
     def test_unapproved_asset_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "assets").mkdir()
-            (root / "assets/icon.svg").write_text("<svg/>", encoding="utf-8")
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
                 'version = 1\n[[assets]]\n'
-                'id = "icon"\npath = "assets/icon.svg"\nkind = "original"\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\nkind = "original"\n'
                 'creator = "Test"\npurpose = "Fixture."\n'
                 'origin = "created-internally"\nstatus = "pending"\n'
             )
             paths = self.make_root(root, manifest)
-            paths.append("assets/icon.svg")
+            paths.append("assets/graphics/icons/icon.svg")
             errors = self.validate(root, paths)
             self.assertTrue(any("only approved assets" in item for item in errors))
 
     def test_malformed_asset_entry_does_not_crash(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "assets").mkdir()
-            (root / "assets/item.svg").write_text("<svg/>", encoding="utf-8")
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/item.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
                 'version = 1\n[[assets]]\n'
-                'id = "invalid"\npath = "assets/item.svg"\nkind = ["original"]\n'
+                'id = "invalid"\npath = "assets/graphics/icons/item.svg"\nkind = ["original"]\n'
                 'creator = "Test"\npurpose = "Fixture."\n'
                 'origin = "created-internally"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
-            paths.append("assets/item.svg")
+            paths.append("assets/graphics/icons/item.svg")
             errors = self.validate(root, paths)
             self.assertTrue(any("kind must be original or third-party" in item for item in errors))
 
+
+
+    def test_media_date_must_be_a_valid_iso_date(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            registry = root / "ASSET_PROVENANCE.toml"
+            registry.write_text(
+                registry.read_text(encoding="utf-8").replace(
+                    'created_or_obtained = "2026-12-07"',
+                    'created_or_obtained = "2026-02-30"',
+                ),
+                encoding="utf-8",
+            )
+            paths.append("assets/graphics/icons/icon.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("created_or_obtained must be an ISO date" in item for item in errors))
+
+    def test_missing_rights_holder_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            registry = root / "ASSET_PROVENANCE.toml"
+            registry.write_text(
+                registry.read_text(encoding="utf-8").replace(
+                    'rights_holder = "Test Rights Holder"\n', "",
+                ),
+                encoding="utf-8",
+            )
+            paths.append("assets/graphics/icons/icon.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("required fields or allowed fields" in item for item in errors))
+
+    def test_media_type_must_match_category(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            registry = root / "ASSET_PROVENANCE.toml"
+            registry.write_text(
+                registry.read_text(encoding="utf-8").replace(
+                    'media_type = "vector-image"',
+                    'media_type = "audio"',
+                ),
+                encoding="utf-8",
+            )
+            paths.append("assets/graphics/icons/icon.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("media_type is incompatible with category" in item for item in errors))
+
+    def test_media_category_must_match_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets/graphics/icons").mkdir(parents=True)
+            (root / "assets/graphics/icons/icon.svg").write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "icon"\npath = "assets/graphics/icons/icon.svg"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Fixture."\norigin = "created-internally"\nstatus = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            registry = root / "ASSET_PROVENANCE.toml"
+            registry.write_text(
+                registry.read_text(encoding="utf-8").replace(
+                    'category = "icon"',
+                    'category = "texture"',
+                ).replace(
+                    'media_type = "vector-image"',
+                    'media_type = "raster-image"',
+                ),
+                encoding="utf-8",
+            )
+            paths.append("assets/graphics/icons/icon.svg")
+            errors = self.validate(root, paths)
+            self.assertTrue(any("asset path does not match category" in item for item in errors))
 
 
 
