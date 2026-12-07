@@ -73,7 +73,7 @@ This example illustrates the record format. It does not authorize inclusion of t
 
 ## 6. Root LICENSE
 
-The `LICENSE` file contains the complete, unmodified standard text of GNU GPL version 3. The validator checks its key markers, regular-file status, and pinned SHA-256 digest.
+The `LICENSE` file contains the complete, unmodified standard text of GNU GPL version 3. The validator checks its key markers, regular-file status, and pinned SHA-256 digest. GitHub repository metadata currently displays the generic identifier `GPL-3.0`; Moonwell's precise normative identifier remains `GPL-3.0-only`, as pinned in `SPDX_POLICY.toml` and the file headers. When resolving this difference, follow the project's SPDX policy rather than GitHub's less-specific automatically displayed field.
 
 A changed license text must not be accepted merely by updating the digest. If a replacement is genuinely required, it must be handled as a separate change with verification of the official text and manual review of the diff. Project SPDX headers and fictitious copyright notices must not be added to the standard license text.
 
