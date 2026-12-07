@@ -7,7 +7,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 **Status:** Material provenance and admission register  
 **Authoritative edition:** Russian  
-**Russian edition:** [Реестр происхождения активов](../ASSET_PROVENANCE.md)
+**Russian edition:** [Реестр происхождения активов](../ASSET_PROVENANCE.md)  
+**Machine-readable register:** Root file ASSET_PROVENANCE.toml
 
 ## 1. Purpose
 
@@ -15,13 +16,13 @@ This register records the provenance of Moonwell artwork and other visual or cre
 
 ## 2. Current state
 
-The current repository revision contains no separately distributed images, icons, fonts, audio, animations, or other visual assets. Therefore, the register currently has no admitted assets.
+The current tree contains no separately distributed assets under assets/. Therefore, ASSET_PROVENANCE.toml contains an empty assets = [] array.
 
 The absence of an entry does not establish original authorship. Every new asset must be reviewed and recorded before it is included in a distributed project revision.
 
 ## 3. Required information
 
-Each asset record must identify:
+Each admitted asset is registered in ASSET_PROVENANCE.toml as a separate record with a unique ID and exact path. Each record must identify:
 
 - a unique ID and exact repository path;
 - its purpose and place of use in Moonwell;
@@ -43,6 +44,6 @@ Unknown provenance, missing permission, or unclear terms mean the asset is **not
 
 ## 5. Register changes
 
-Adding, replacing, or removing an asset must be recorded in the register in the same project change as the asset itself. The Pull Request must identify affected IDs, the reason for the change, and the validation performed.
+Adding, replacing, or removing an asset and its machine-readable record must happen in the same project change. The Pull Request must identify affected IDs, the reason for the change, and the validation performed.
 
 Checking for SPDX notices does not establish actual rights ownership and does not replace human review.
