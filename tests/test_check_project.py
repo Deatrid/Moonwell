@@ -107,6 +107,29 @@ class AssetTests(unittest.TestCase):
             self.assertEqual(result, {})
             self.assertTrue(any("missing from ASSET_PROVENANCE.toml" in item for item in errors))
 
+    def test_malformed_asset_entry_is_reported_without_crashing(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            (root / "assets" / "item.svg").write_text("<svg/>", encoding="utf-8")
+            (root / "ASSET_PROVENANCE.toml").write_text(
+                'version = 1\\n'
+                '[[assets]]\\n'
+                'id = "fixture"\\n'
+                'path = "assets/item.svg"\\n'
+                'kind = ["original"]\\n'
+                'creator = "Test"\\n'
+                'source = "created-internally"\\n'
+                'license = "GPL-3.0-only"\\n'
+                'status = "approved"\\n'
+                'copyright = "not-an-array"\\n',
+                encoding="utf-8",
+            )
+            errors: list[str] = []
+            check_project.load_asset_registry(root, {"assets/item.svg"}, errors)
+            self.assertTrue(any("kind must be original or third-party" in item for item in errors))
+            self.assertTrue(any("copyright must be a non-empty string array" in item for item in errors))
+
     def test_license_file_symlink_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
