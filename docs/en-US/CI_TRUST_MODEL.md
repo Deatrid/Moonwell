@@ -43,7 +43,7 @@ The following components require particular attention:
 - `tests/**`;
 - `SPDX_POLICY.toml`;
 - `requirements-doc-checks.txt`;
-- `SPDX_POLICY.*` and `VALIDATION_POLICY.*`;
+- `SPDX_POLICY.*`, `ASSET_PROVENANCE.toml`, `VALIDATION_POLICY.*`, `QUALITY_ASSURANCE.*`, and `PROJECT_STRUCTURE.*`;
 - `LICENSE` and its pinned digest.
 
 Changes to these components should be narrowly scoped and reviewed carefully. Before merging, manually compare the diff with the target branch and confirm that checks, token permissions, Action and dependency pinning, path handling, and error reporting have not been weakened.
