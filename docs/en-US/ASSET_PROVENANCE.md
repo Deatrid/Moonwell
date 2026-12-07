@@ -20,7 +20,26 @@ The current tree contains no separately distributed assets under assets/. Theref
 
 The absence of an entry does not establish original authorship. Every new asset must be reviewed and recorded before it is included in a distributed project revision.
 
-## 3. Required information
+## 3. Machine-readable record
+
+Each ASSET_PROVENANCE.toml record must contain id, path, kind, creator, purpose, origin, and status. The ID is a unique lowercase identifier. The path must identify an existing regular file under assets/. Optional attribution and notes fields provide additional text.
+
+Example of an original asset:
+
+~~~toml
+[[assets]]
+id = "moonwell-example-icon"
+path = "assets/icons/example.svg"
+kind = "original"
+creator = "Deatrid"
+purpose = "Icon used by an approved Moonwell example."
+origin = "created-internally"
+status = "approved"
+~~~
+
+For a third-party asset, kind is third-party and origin contains an HTTPS source. The exact path, source, license, and copyright notices must match the third-party entry in SPDX_POLICY.toml. Do not set the status to approved before the rights and terms have been reviewed.
+
+## 4. Required information
 
 Each admitted asset is registered in ASSET_PROVENANCE.toml as a separate record with a unique ID and exact path. Each record must identify:
 
@@ -36,13 +55,13 @@ Each admitted asset is registered in ASSET_PROVENANCE.toml as a separate record 
 
 For independently created assets, preserve an editable source file when reasonable and briefly record the creation process. Do not invent an author, date, or source retroactively.
 
-## 4. Admission of third-party materials
+## 5. Admission of third-party materials
 
 A third-party asset may be admitted only after its rights, source, license, terms of use, attribution, and compatibility have been reviewed. Its SPDX classification and entry in `SPDX_POLICY.toml` must agree with this register.
 
 Unknown provenance, missing permission, or unclear terms mean the asset is **not admitted**. It must not be published until the uncertainty is resolved.
 
-## 5. Register changes
+## 6. Register changes
 
 Adding, replacing, or removing an asset and its machine-readable record must happen in the same project change. The Pull Request must identify affected IDs, the reason for the change, and the validation performed.
 
