@@ -93,6 +93,20 @@ Each entry must contain:
 - **Validation:** Pending CI for this Pull Request; a successful result is not claimed before the final revision checks complete.
 - **Limitations:** Matching notices automatically does not establish legal ownership and does not replace manual review of the license, permission, and actual authorship.
 
+### MW-DEC-015 — Unified localization principle and automatic document-pair discovery
+
+- **Type:** Current decision.
+- **Decision date:** 2026-12-07.
+- **Context:** After language switches were introduced on the README landing pages and Russian and English navigation was synchronized, an audit found that the localization principle did not fully describe translation workflow and language routing. The validator checked only a predefined list of pairs, so a new Markdown document under docs/ could remain untranslated without causing a failure.
+- **Neutral requirement:** Russian and English documentation must remain aligned; landing pages must lead to documentation in the corresponding language; missing document pairs and incorrect language links must be detected before integration.
+- **Alternatives considered:** Continue maintaining a fixed list of pairs manually; rely on manual review; discover Markdown documents automatically from the docs/ layout and validate paired paths while retaining an explicit register of exact-path exceptions.
+- **Decision:** Establish the Russian edition as the original and authoritative source and the English edition as its complete translation; document synchronized updates, language navigation, and README link routing; automatically discover all Markdown files under docs/ and require the corresponding file under docs/en-US/; allow exceptions only by the exact path of the Russian edition with a non-empty rationale in LOCALIZATION_EXCEPTIONS. Extend validation to check the language switch and documentation links on both landing pages.
+- **Basis:** Moonwell localization requirements and implementation audit after PR #9.
+- **Implementation:** Both editions of PROJECT_PRINCIPLES.md and VALIDATION_POLICY.md; scripts/check_project.py; tests/test_check_project.py.
+- **Acceptance criteria:** New Markdown documents under docs/ are automatically checked for a matching edition; missing Russian or English editions are rejected; an exact-path exception is accepted only while its source file exists and it has a non-empty rationale; README pages have the correct language switch and link to documents in their own locale; paired documents have matching heading structure.
+- **Validation:** Unit-test and GitHub Actions results for this change will be recorded after the checks have run; a successful status is not claimed in advance.
+- **Limitations:** Automated checks do not assess translation quality, preservation of semantic nuance, or readability; these require manual review.
+
 ---
 
 ## New entry template
