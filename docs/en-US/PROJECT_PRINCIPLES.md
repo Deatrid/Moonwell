@@ -11,7 +11,7 @@ SPDX-License-Identifier: GPL-3.0-only
 - **English edition:** [Русская версия](../PROJECT_PRINCIPLES.md).
 - **License for original materials:** GNU GPL version 3 only (`GPL-3.0-only`).
 - **Status:** Foundational normative document proposal; effective after adoption into `main`.
-- **Version:** 0.2.
+- **Version:** 0.3.
 - **Date:** 2026-12-07.
 
 > The Russian edition is the primary and authoritative text. The English edition is published as a separate file and must preserve the same meaning, requirements, and limitations.
@@ -22,13 +22,13 @@ SPDX-License-Identifier: GPL-3.0-only
 
 This document establishes five mandatory principles for Moonwell. All project requirements, specifications, interface concepts, components, demonstration materials, source code, and other original materials must be created and maintained in accordance with them.
 
-Moonwell is an independent project for creating compact, understandable, and reusable user-interface concepts. Its purpose is to develop clear ways of presenting information and organising interaction without unjustified complexity, excessive infrastructure, or premature commitment to a specific technology stack.
+Moonwell is an independent project for creating compact, understandable, and reusable user-interface concepts. Its purpose is to develop clear ways of presenting information and organizing interaction without unjustified complexity, excessive infrastructure, or premature commitment to a specific technology stack.
 
 Demonstration concepts do not automatically become stable components or a public API. Extracting a library, choosing a framework, packaging, and publishing are separate decisions that must be based on a demonstrated need.
 
 ## 1. Clean Room
 
-Moonwell uses a **Clean Room-inspired workflow** as a method for independently defining requirements, designing, implementing, and documenting the project. The repository contains only materials created for Moonwell and checked for purpose, provenance, licensing, and compliance with project requirements.
+Moonwell uses a **Clean Room-inspired workflow** as a method for independently defining requirements, designing, implementing, and documenting the project. The repository may contain original materials independently created for Moonwell and third-party materials only when there is a verified legal basis for their inclusion and the applicable terms are respected. The purpose, provenance, licensing, and compliance of all included materials must be checked.
 
 ### 1.1. Bases for requirements and sources
 
@@ -69,7 +69,7 @@ Substantive changes follow these stages:
 4. **Approval:** check the specification against Moonwell's purpose and these principles before implementation begins.
 5. **Implementation:** independently implement the approved solution.
 6. **Validation:** compare the result with the acceptance criteria and record the actual results.
-7. **Audit:** check specification compliance, quality, localization, licensing, material provenance, and change safety.
+7. **Audit:** check specification compliance, interface quality, localization synchronization, licensing, material provenance, and change safety.
 8. **Integration:** integrate the change into `main` through the established review process.
 
 Requirements use identifiers in the form `MW-REQ-NNN`; project decisions use `MW-DEC-NNN`. Identifiers are permanent and must not be reused. A substantive decision record must include the problem, user need, constraints, rationale, affected documents and files, acceptance criteria, checks actually performed, and related commits or Pull Requests.
@@ -117,7 +117,7 @@ Automation must have only the permissions it needs. Secrets and privileged event
 
 Before merging, review the final diff, documentation, localization, licensing, CI, and compliance with the specification. A project with one maintainer may use a formal self-review checklist; a second independent reviewer must not be implied when none actually exists. Protection of `main` against force-pushes and deletion must be configured separately in GitHub and verified independently of this document.
 
-Substantive changes to these principles require a separate proposal explaining the rationale, effects on other documents, and the plan for synchronising both locales. Git history preserves earlier editions; decisions must not be rewritten retroactively.
+Substantive changes to these principles require a separate proposal explaining the rationale, effects on other documents, and the plan for synchronizing both locales. Git history preserves earlier editions; decisions must not be rewritten retroactively.
 
 ### 1.7. Limits of the Clean Room approach
 
@@ -127,9 +127,9 @@ Moonwell is maintained by a single author and must not claim independence betwee
 
 ## 2. Reasonable preference for free and open-source software
 
-Moonwell prefers free and open-source software and open standards without imposing artificial restrictions that prevent the project from meeting real needs.
+Moonwell prefers free and open-source software, open standards, and open protocols without imposing artificial restrictions that prevent the project from meeting real needs.
 
-- Free and open solutions are considered by default when selecting tools and dependencies.
+- Free and open solutions are considered by default when selecting tools, dependencies, data formats, and protocols; open formats and data-exchange protocols are preferred.
 - A specific JavaScript framework, build system, or infrastructure is not selected in advance; its necessity must be demonstrated through practical validation.
 - Proprietary tools or dependencies are acceptable when justified by a specific need. Their purpose, provider, license, limitations, and effects on compatibility, security, and reproducibility must be stated clearly.
 - Every new dependency is reviewed for purpose, maintenance, security, provenance, and licensing.
@@ -147,14 +147,14 @@ The Russian edition is the primary, original, and authoritative version. The Eng
 - The English edition must preserve the meaning, requirements, warnings, limitations, and technical accuracy of the Russian edition.
 - Identifiers, filenames, paths, commands, package names, APIs, and other technical labels are not translated.
 - Changes to normative content must be reflected in both editions as part of the same project change, preferably in one Pull Request.
-- A document is not considered fully localised if one of its required editions is missing, outdated, or contains unverified differences in meaning.
+- A document is not considered fully localized if one of its required editions is missing, outdated, or contains unverified differences in meaning.
 - A temporary absence or incomplete state of a translation must be labeled clearly; incomplete localization must not be presented as current.
 
 ## 4. Authorship, ownership, and attribution
 
 Authorship, rights ownership, provenance, and terms of use must be clear for original and third-party Moonwell materials.
 
-- The repository owner and current project maintainer is **@Deatrid**. This does not automatically transfer the copyright in contributions by other authors to that person.
+- The repository's owner and maintainer is **@Deatrid**. This does not automatically transfer the copyright in contributions by other authors to that person.
 - Original materials must carry copyright information and an SPDX identifier where the file format supports them.
 - For files that support comments, use a format-appropriate notice, for example:
 
@@ -177,7 +177,7 @@ Original Moonwell materials may be published under the **GNU General Public Lice
 
 - **SPDX identifier:** `GPL-3.0-only`.
 - Choosing `GPL-3.0-only` means GNU GPL version 3 specifically and does not automatically permit the use of later versions.
-- The license applies to original source code, documentation, specifications, demonstration materials, original artwork, and other copyright-protected project materials unless different terms are explicitly stated for a particular item.
+- The license applies to original source code, documentation, specifications, demonstration materials, original artwork, and other copyright-protected project materials.
 - The repository root must contain the complete, unmodified text of GNU GPL version 3 in the `LICENSE` file.
 - Each original file must contain an appropriate authorship and SPDX license notice or have an unambiguous entry in a supporting register.
 - Third-party materials under separate licenses retain their own terms. Compatibility and compliance with rights-holder requirements must be checked before inclusion; the Moonwell license does not automatically relicense them.
