@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-3.0-only
 - **Project:** Moonwell.
 - **Repository owner and maintainer:** [@Deatrid](https://github.com/Deatrid).
 - **Primary localisation:** Russian.
-- **English edition:** [PROJECT_PRINCIPLES.md](PROJECT_PRINCIPLES.md).
+- **English edition:** [Русская версия](../PROJECT_PRINCIPLES.md).
 - **Licence for original materials:** GNU GPL version 3 only (`GPL-3.0-only`).
 - **Status:** Foundational normative document proposal; effective after adoption into `main`.
 - **Version:** 0.2.
