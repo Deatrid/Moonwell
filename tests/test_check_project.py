@@ -310,6 +310,115 @@ class MarkdownTests(unittest.TestCase):
             check_project.check_markdown(["ru.md", "en.md"], root, (("ru.md", "en.md"),))
             self.assertTrue(any("heading structure does not match" in item for item in check_project.ERRORS))
 
+    def test_docs_markdown_pairs_are_discovered_automatically(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/en-US").mkdir(parents=True)
+            (root / "docs/NEW_GUIDE.md").write_text("# Новый документ\n\n## 1. Назначение\n", encoding="utf-8")
+            (root / "docs/en-US/NEW_GUIDE.md").write_text("# New document\n\n## 1. Purpose\n", encoding="utf-8")
+            check_project.check_markdown(
+                ["docs/NEW_GUIDE.md", "docs/en-US/NEW_GUIDE.md"],
+                root,
+                (),
+            )
+            self.assertEqual(check_project.ERRORS, [])
+
+    def test_missing_docs_translation_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "docs/NEW_GUIDE.md").write_text("# New guide\n", encoding="utf-8")
+            check_project.check_markdown(["docs/NEW_GUIDE.md"], root, ())
+            self.assertTrue(any("localization pair is incomplete" in item for item in check_project.ERRORS))
+
+    def test_orphan_english_docs_translation_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/en-US").mkdir(parents=True)
+            (root / "docs/en-US/ORPHAN.md").write_text("# Orphan\n", encoding="utf-8")
+            check_project.check_markdown(["docs/en-US/ORPHAN.md"], root, ())
+            self.assertTrue(any("localization pair is incomplete" in item for item in check_project.ERRORS))
+
+    def test_registered_localization_exception_is_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "docs/EXEMPT.md").write_text("# Exempt document\n", encoding="utf-8")
+            with mock.patch.object(
+                check_project,
+                "LOCALIZATION_EXCEPTIONS",
+                {"docs/EXEMPT.md": "A documented non-user-facing format transition."},
+            ):
+                check_project.check_markdown(["docs/EXEMPT.md"], root, ())
+            self.assertEqual(check_project.ERRORS, [])
+
+    def test_localization_exception_requires_a_rationale(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "docs/EXEMPT.md").write_text("# Exempt document\n", encoding="utf-8")
+            with mock.patch.object(
+                check_project,
+                "LOCALIZATION_EXCEPTIONS",
+                {"docs/EXEMPT.md": "   "},
+            ):
+                check_project.check_markdown(["docs/EXEMPT.md"], root, ())
+            self.assertTrue(any("non-empty rationale" in item for item in check_project.ERRORS))
+            self.assertTrue(any("localization pair is incomplete" in item for item in check_project.ERRORS))
+
+    def test_stale_localization_exception_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            with mock.patch.object(
+                check_project,
+                "LOCALIZATION_EXCEPTIONS",
+                {"docs/REMOVED.md": "No longer applicable."},
+            ):
+                check_project.check_markdown([], root, ())
+            self.assertTrue(any("stale localization exception" in item for item in check_project.ERRORS))
+
+    def test_readme_requires_language_switch_and_locale_correct_links(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/en-US").mkdir(parents=True)
+            (root / "docs/GUIDE.md").write_text("# Руководство\n", encoding="utf-8")
+            (root / "docs/en-US/GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                "[![English](https://example.org/badge.svg)](README.en-US.md)\n\n[Guide](docs/GUIDE.md)\n",
+                encoding="utf-8",
+            )
+            (root / "README.en-US.md").write_text(
+                "[![Русский](https://example.org/badge.svg)](README.md)\n\n[Guide](docs/en-US/GUIDE.md)\n",
+                encoding="utf-8",
+            )
+            check_project.check_markdown(
+                [
+                    "README.md", "README.en-US.md",
+                    "docs/GUIDE.md", "docs/en-US/GUIDE.md",
+                ],
+                root,
+                (),
+            )
+            self.assertEqual(check_project.ERRORS, [])
+
+    def test_readme_rejects_cross_locale_document_links(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/en-US").mkdir(parents=True)
+            (root / "docs/GUIDE.md").write_text("# Руководство\n", encoding="utf-8")
+            (root / "docs/en-US/GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                "[![English](https://example.org/badge.svg)](README.en-US.md)\n\n[Guide](docs/en-US/GUIDE.md)\n",
+                encoding="utf-8",
+            )
+            check_project.check_markdown(
+                ["README.md", "README.en-US.md", "docs/GUIDE.md", "docs/en-US/GUIDE.md"],
+                root,
+                (),
+            )
+            self.assertTrue(any("Russian landing page must link to Russian documentation" in item for item in check_project.ERRORS))
+
     def test_missing_local_link_fails(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

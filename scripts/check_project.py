@@ -71,17 +71,11 @@ REQUIRED = {
 
 PAIRS = (
     ("README.md", "README.en-US.md"),
-    ("docs/PROJECT_PRINCIPLES.md", "docs/en-US/PROJECT_PRINCIPLES.md"),
-    ("docs/PROJECT_STRUCTURE.md", "docs/en-US/PROJECT_STRUCTURE.md"),
-    ("docs/QUALITY_ASSURANCE.md", "docs/en-US/QUALITY_ASSURANCE.md"),
-    ("docs/VALIDATION_POLICY.md", "docs/en-US/VALIDATION_POLICY.md"),
-    ("docs/SPDX_POLICY.md", "docs/en-US/SPDX_POLICY.md"),
-    ("docs/CI_TRUST_MODEL.md", "docs/en-US/CI_TRUST_MODEL.md"),
-    ("docs/ASSET_PROVENANCE.md", "docs/en-US/ASSET_PROVENANCE.md"),
-    ("docs/MEDIA_SYSTEM.md", "docs/en-US/MEDIA_SYSTEM.md"),
-    ("docs/DEVELOPMENT.md", "docs/en-US/DEVELOPMENT.md"),
-    ("docs/DECISION_LOG.md", "docs/en-US/DECISION_LOG.md"),
 )
+
+# Keys are exact paths of Russian Markdown documents. Each exception requires
+# a rationale and is valid only while the referenced document exists.
+LOCALIZATION_EXCEPTIONS: dict[str, str] = {}
 
 HASH_EXT = {
     ".bash", ".cfg", ".conf", ".desktop", ".env", ".ini",
@@ -655,6 +649,91 @@ def heading_signature(content: str) -> list[tuple[int, str | None]]:
     return result
 
 
+def discover_document_localization_pairs(
+    paths: list[str],
+    exceptions: dict[str, str] | None = None,
+) -> list[tuple[str, str]]:
+    known = set(paths)
+    exceptions = LOCALIZATION_EXCEPTIONS if exceptions is None else exceptions
+    valid_exceptions: set[str] = set()
+
+    for exception_path, reason in exceptions.items():
+        if (
+            not isinstance(exception_path, str)
+            or not exception_path.startswith("docs/")
+            or exception_path.startswith("docs/en-US/")
+            or PurePosixPath(exception_path).suffix.lower() != ".md"
+            or PurePosixPath(exception_path).as_posix() != exception_path
+        ):
+            fail(f"invalid localization exception path: {exception_path}")
+            continue
+        if not isinstance(reason, str) or not reason.strip():
+            fail(f"{exception_path}: localization exception must have a non-empty rationale")
+            continue
+        if exception_path not in known:
+            fail(f"{exception_path}: stale localization exception refers to a missing document")
+            continue
+        valid_exceptions.add(exception_path)
+
+    pairs: set[tuple[str, str]] = set()
+    for path in sorted(known):
+        if not path.startswith("docs/") or PurePosixPath(path).suffix.lower() != ".md":
+            continue
+        if path.startswith("docs/en-US/"):
+            relative = path[len("docs/en-US/"):]
+        else:
+            relative = path[len("docs/"):]
+        russian = f"docs/{relative}"
+        english = f"docs/en-US/{relative}"
+
+        if russian in valid_exceptions:
+            if russian in known and english in known:
+                pairs.add((russian, english))
+            continue
+
+        if russian not in known or english not in known:
+            fail(f"{russian} and {english}: localization pair is incomplete")
+            continue
+        pairs.add((russian, english))
+
+    return sorted(pairs)
+
+
+def check_readme_language_routing(paths: list[str], root: Path) -> None:
+    known = set(paths)
+    landing_pages = (
+        ("README.md", "README.en-US.md", "Russian"),
+        ("README.en-US.md", "README.md", "English"),
+    )
+    for page, switch_target, locale in landing_pages:
+        if page not in known:
+            continue
+        content = read(page, root)
+        if content is None:
+            continue
+        targets = re.findall(r"\]\(([^)]+)\)", markdown_without_fences(content))
+        local_targets: list[str] = []
+        for raw_target in targets:
+            target = raw_target.strip().strip("<>")
+            parsed = urlsplit(target)
+            if parsed.scheme or parsed.netloc:
+                continue
+            local_targets.append(unquote(parsed.path))
+
+        if switch_target not in local_targets:
+            fail(f"{page}: missing language switch link to {switch_target}")
+
+        for target in local_targets:
+            if locale == "Russian" and target.startswith("docs/en-US/"):
+                fail(f"{page}: Russian landing page must link to Russian documentation, not {target}")
+            elif (
+                locale == "English"
+                and target.startswith("docs/")
+                and not target.startswith("docs/en-US/")
+            ):
+                fail(f"{page}: English landing page must link to English documentation, not {target}")
+
+
 def check_markdown(
     paths: list[str],
     root: Path | None = None,
@@ -704,7 +783,10 @@ def check_markdown(
             elif not candidate.is_file():
                 fail(f"{path}: local link target does not exist as a file: {target}")
 
-    for russian, english in pairs:
+    all_pairs = list(pairs) + discover_document_localization_pairs(paths)
+    check_readme_language_routing(paths, root)
+
+    for russian, english in sorted(set(all_pairs)):
         if russian not in known or english not in known:
             fail(f"{russian} and {english}: localization pair is incomplete")
             continue

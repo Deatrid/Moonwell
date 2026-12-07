@@ -11,7 +11,7 @@ SPDX-License-Identifier: GPL-3.0-only
 - **English edition:** [Русская версия](../PROJECT_PRINCIPLES.md).
 - **License for original materials:** GNU GPL version 3 only (`GPL-3.0-only`).
 - **Status:** Foundational normative document proposal; effective after adoption into `main`.
-- **Version:** 0.3.
+- **Version:** 0.4.
 - **Date:** 2026-12-07.
 
 > The Russian edition is the primary and authoritative text. The English edition is published as a separate file and must preserve the same meaning, requirements, and limitations.
@@ -138,19 +138,46 @@ Moonwell prefers free and open-source software, open standards, and open protoco
 
 The goal is to preserve technological independence, choose the minimum necessary complexity, and document the limitations of selected tools and components honestly. Preferring free software does not automatically prohibit justified third-party technologies or change their licenses.
 
-## 3. Separate Russian and English editions of documents
+## 3. Localization and language-navigation principle
 
-The Russian edition is the primary, original, and authoritative version. The English (US) edition is published as a complete standalone translation.
+The Russian edition is the primary, original, and authoritative version. The English (US) edition is a complete standalone translation derived from the Russian version. Both editions must remain accessible to readers and maintained as one body of project documentation.
 
-- For documents in `docs/`, the Russian edition uses the main path, and the English edition is placed in `docs/en-US/` with the same filename. For example: `docs/PROJECT_PRINCIPLES.md` and `docs/en-US/PROJECT_PRINCIPLES.md`.
-- Each language edition must be a standalone document and contain its own authorship and licensing notices.
-- The English edition must preserve the meaning, requirements, warnings, limitations, and technical accuracy of the Russian edition.
-- Identifiers, filenames, paths, commands, package names, APIs, and other technical labels are not translated.
-- Translation exceptions are limited to materials that are not user-facing documentation: the `LICENSE` text, source code, tests, scripts, configuration, machine-readable registries, and metadata. No artificial language copies are created for these materials; technical identifiers and syntax remain unchanged.
-- All Markdown documents in `docs/` are localizable documentation and must have Russian and English editions. An exception for an individual document is permitted only when explicitly justified and registered in the localization rules and validator. There are currently no exceptions among Markdown documentation files.
-- Changes to normative content must be reflected in both editions as part of the same project change, preferably in one Pull Request.
-- A document is not considered fully localized if one of its required editions is missing, outdated, or contains unverified differences in meaning.
-- A temporary absence or incomplete state of a translation must be labeled clearly; incomplete localization must not be presented as current.
+### 3.1. Source and synchronization
+
+- New normative requirements and changes are first drafted and agreed in the Russian edition. The English edition is updated from the approved Russian text.
+- A change that affects a document's content must update both editions as part of the same project change, preferably in one Pull Request.
+- A translation must preserve meaning, scope, requirement strength, warnings, limitations, examples, and technical accuracy. Word-for-word translation must not come at the expense of clarity.
+- The English edition is not an alternative source of requirements and must not independently diverge from the Russian edition. When a discrepancy is found, the Russian edition is authoritative and the English edition must be corrected.
+- A temporary absence or incomplete translation must not be presented as completed localization. Any exception must be explicitly justified and registered in the localization rules and validator.
+
+### 3.2. Document layout
+
+- Repository landing pages: README.md is the Russian edition; README.en-US.md is the English edition.
+- For documentation under docs/, the Russian edition uses the primary path, and the English edition uses the same relative path and filename under docs/en-US/. For example: docs/PROJECT_PRINCIPLES.md and docs/en-US/PROJECT_PRINCIPLES.md.
+- Each language edition is a standalone document and contains its own authorship and licensing notices.
+- All Markdown documents under docs/ are considered localizable documentation and must have both editions. Adding a new Markdown document automatically requires its paired edition; manually updating a fixed pair list must not be the only way to include a document in validation.
+- Requirement and decision identifiers, filenames, paths, commands, package names, APIs, code fragments, configuration keys, and other technical labels remain untranslated. Explanatory text around them is translated.
+
+### 3.3. Language navigation and links
+
+- Both repository landing pages must provide a visible language switch linking to the corresponding README: from the Russian page to README.en-US.md, and from the English page to README.md.
+- The documentation list on the Russian landing page must link to Russian document editions; the English landing page must link to English editions under docs/en-US/. A link to another language is for switching editions, not a substitute for linking to the current-language document.
+- Relative links within each documentation edition should normally target documents in the same locale. A link to the paired edition is permitted when it explicitly provides a language switch.
+- When a document is moved or renamed, update both editions, all related links, and navigation. Relative links must remain valid in GitHub and local previews.
+
+### 3.4. Localization quality checks
+
+- Both editions must be checked for completeness, semantic equivalence, matching section structure, terminology consistency, and current links.
+- Heading structure and numbering of corresponding sections must match. A structural change in one edition requires the same change in the other.
+- Interface text additionally requires checks for wrapping, overflow, context, accessibility, date and number formats, and consistent terminology and actions.
+- Automated checks for structure, pair completeness, and links supplement manual proofreading. A successful validator does not prove translation quality or complete semantic equivalence.
+
+### 3.5. Localization exceptions
+
+- Materials that are not user-facing documentation are not translated or artificially duplicated: the unmodified LICENSE text, source code, tests, scripts, configuration, machine-readable registries, and metadata. Their syntax, identifiers, and technical values remain unchanged.
+- An exception for an individual Markdown document under docs/ is permitted only when justified. It must be registered by the exact path of the Russian edition with a non-empty explanation in the validator's LOCALIZATION_EXCEPTIONS and reflected in these localization rules.
+- Exceptions must not cover a directory, glob, entire locale, or undefined group of files. A stale exception whose path no longer exists is a validation error.
+- There are currently no exceptions among Markdown documentation files under docs/.
 
 ## 4. Authorship, ownership, and attribution
 
