@@ -19,6 +19,7 @@ A directory must not be created "for the future" without a defined purpose, cont
 
 ~~~text
 Moonwell/
+├── .editorconfig
 ├── .github/workflows/
 ├── docs/
 │   ├── *.md
