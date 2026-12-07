@@ -29,10 +29,9 @@ const translations = {
     activeTasksLabel: "Активные задачи",
     activeTasksDescription: "В текущем списке",
     completedLabel: "Завершено",
-    completedDescription: "Пример за последние 7 дней",
-    focusLabel: "В фокусе",
-    focusValue: "2 ч",
-    focusDescription: "Пример за сегодня",
+    completedDescription: "В текущем списке",
+    totalTasksLabel: "Всего задач",
+    totalTasksDescription: "В текущем списке",
     tasksEyebrow: "ВАШ ПЛАН",
     tasksTitle: "Текущие задачи",
     taskOne: "Продумать структуру проекта",
@@ -93,10 +92,9 @@ const translations = {
     activeTasksLabel: "Active tasks",
     activeTasksDescription: "In the current list",
     completedLabel: "Completed",
-    completedDescription: "Sample for the last 7 days",
-    focusLabel: "In focus",
-    focusValue: "2 hr",
-    focusDescription: "Sample for today",
+    completedDescription: "In the current list",
+    totalTasksLabel: "Total tasks",
+    totalTasksDescription: "In the current list",
     tasksEyebrow: "YOUR PLAN",
     tasksTitle: "Current tasks",
     taskOne: "Plan the project structure",
@@ -136,6 +134,8 @@ const taskList = document.querySelector("#task-list");
 const taskForm = document.querySelector("#task-form");
 const taskInput = document.querySelector("#task-input");
 const activeCount = document.querySelector("#active-count");
+const completedCount = document.querySelector("#completed-count");
+const totalCount = document.querySelector("#total-count");
 const taskCount = document.querySelector("#task-count");
 const activityList = document.querySelector("#activity-list");
 const announcement = document.querySelector("#announcement");
@@ -170,8 +170,11 @@ function formatTaskCount(count) {
 
 function updateCounters() {
   const tasks = [...taskList.querySelectorAll(".task-toggle")];
-  const active = tasks.filter((task) => !task.checked).length;
+  const completed = tasks.filter((task) => task.checked).length;
+  const active = tasks.length - completed;
   activeCount.textContent = String(active);
+  completedCount.textContent = String(completed);
+  totalCount.textContent = String(tasks.length);
   taskCount.textContent = formatTaskCount(tasks.length);
 }
 
