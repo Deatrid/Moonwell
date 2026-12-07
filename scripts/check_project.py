@@ -266,34 +266,50 @@ def load_asset_registry(root: Path, paths: set[str], errors: list[str]) -> dict[
         source = root / asset_path
         if asset_path not in paths or not source.is_file() or source.is_symlink():
             errors.append(f"{label}: asset path must exist as a regular non-symlink file: {asset_path}")
-        if entry["kind"] not in {"original", "third-party"}:
+        entry_valid = True
+        kind = entry["kind"]
+        if not isinstance(kind, str) or kind not in {"original", "third-party"}:
             errors.append(f"{label}: kind must be original or third-party")
+            entry_valid = False
+            kind = ""
         if not isinstance(entry["creator"], str) or not entry["creator"].strip():
             errors.append(f"{label}: creator is required")
+            entry_valid = False
         if entry["status"] != "approved":
             errors.append(f"{label}: only approved assets may be registered for distribution")
-        if not isinstance(entry["copyright"], list) or not entry["copyright"] or any(
-            not isinstance(item, str) or not item.strip() for item in entry["copyright"]
+            entry_valid = False
+        copyright_notices = entry["copyright"]
+        if not isinstance(copyright_notices, list) or not copyright_notices or any(
+            not isinstance(item, str) or not item.strip() for item in copyright_notices
         ):
             errors.append(f"{label}: copyright must be a non-empty string array")
+            entry_valid = False
+            copyright_notices = []
         license_value = entry["license"]
         if not isinstance(license_value, str) or not license_value.strip():
             errors.append(f"{label}: license is required")
+            entry_valid = False
+            license_value = ""
         else:
             validate_license_expression(license_value, label, errors)
-        if entry["kind"] == "original":
+        if kind == "original":
             if entry["source"] != "created-internally":
                 errors.append(f"{label}: original assets must use source = created-internally")
+                entry_valid = False
             if license_value != PROJECT_LICENSE:
                 errors.append(f"{label}: original assets must use {PROJECT_LICENSE}")
-        elif entry["kind"] == "third-party":
+                entry_valid = False
+        elif kind == "third-party":
             source_url = entry["source"]
             parsed = urlsplit(source_url) if isinstance(source_url, str) else None
             if not parsed or parsed.scheme != "https" or not parsed.netloc:
                 errors.append(f"{label}: third-party assets require an HTTPS source")
+                entry_valid = False
             if not isinstance(entry.get("attribution"), str) or not entry["attribution"].strip():
                 errors.append(f"{label}: third-party assets require attribution text")
-        by_path[asset_path] = entry
+                entry_valid = False
+        if entry_valid:
+            by_path[asset_path] = entry
 
     for item in paths:
         if Path(item).suffix.lower() in ASSET_EXTENSIONS and not item.endswith(".license"):
@@ -363,7 +379,7 @@ def check_spdx(paths: list[str], root: Path, assets: dict[str, dict], errors: li
         if expression != expected:
             errors.append(f"{metadata_path}: expected SPDX license {expected!r}, found {expression!r}")
         validate_license_expression(expression, metadata_path, errors)
-        if entry and entry["kind"] == "third-party":
+        if entry:
             expected_notices = sorted(entry["copyright"])
             actual_notices = sorted(tags.get("FileCopyrightText", []))
             if actual_notices != expected_notices:
