@@ -27,6 +27,8 @@ Russian is the project's primary language. The English (US) edition is maintaine
 - [Project Validation Policy](docs/en-US/VALIDATION_POLICY.md)
 - [Asset Provenance Register](docs/en-US/ASSET_PROVENANCE.md)
 - [Development Workflow](docs/en-US/DEVELOPMENT.md)
+- [Project Structure](docs/en-US/PROJECT_STRUCTURE.md)
+- [UI Quality Assurance](docs/en-US/QUALITY_ASSURANCE.md)
 - [Decision Log](docs/en-US/DECISION_LOG.md)
 
 The Russian-language project documentation begins with the [Project Principles](docs/PROJECT_PRINCIPLES.md).
