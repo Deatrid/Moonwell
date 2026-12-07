@@ -524,6 +524,8 @@ class AssetRegistryTests(unittest.TestCase):
     def test_malformed_asset_entry_does_not_crash(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            (root / "assets").mkdir()
+            (root / "assets/item.svg").write_text("<svg/>", encoding="utf-8")
             manifest = (
                 'version = 1\n[[assets]]\n'
                 'id = "invalid"\npath = "assets/item.svg"\nkind = ["original"]\n'
@@ -531,6 +533,7 @@ class AssetRegistryTests(unittest.TestCase):
                 'origin = "created-internally"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
+            paths.append("assets/item.svg")
             errors = self.validate(root, paths)
             self.assertTrue(any("kind must be original or third-party" in item for item in errors))
 
