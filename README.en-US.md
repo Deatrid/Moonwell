@@ -33,6 +33,7 @@ Choose the page language:
 - [Media System](docs/en-US/MEDIA_SYSTEM.md)
 - [Development Workflow](docs/en-US/DEVELOPMENT.md)
 - [Project Structure](docs/en-US/PROJECT_STRUCTURE.md)
+- [Interface Concepts](docs/en-US/INTERFACE_CONCEPTS.md)
 - [UI Quality Assurance](docs/en-US/QUALITY_ASSURANCE.md)
 - [Decision Log](docs/en-US/DECISION_LOG.md)
 
