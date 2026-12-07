@@ -29,13 +29,11 @@ Moonwell/
 ├── scripts/
 ├── tests/
 ├── ASSET_PROVENANCE.toml
-├── SPDX_POLICY.toml
 ├── LICENSE
 ├── README.md
 ├── README.en-US.md
 ├── requirements-doc-checks.txt
-└── SPDX_POLICY.toml
-~~~
+└── SPDX_POLICY.toml~~~
 
 This layout describes the current foundation. It does not imply that a component library, application, or public API has already been implemented.
 
