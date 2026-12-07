@@ -14,88 +14,130 @@ SPDX-License-Identifier: GPL-3.0-only
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Перейти к содержимому</a>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Основная навигация">
-      <a class="brand" href="#main" aria-label="Moonwell, главная">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" data-i18n-aria="brandLabel" aria-label="Moonwell, главная">
         <span class="brand-mark" aria-hidden="true">M</span>
-        <span><strong>Moonwell</strong><small>Interface concepts</small></span>
+        <span class="brand-copy"><strong>Moonwell</strong><small>Interface concepts</small></span>
       </a>
-      <p class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</p>
-      <nav>
-        <a class="nav-link active" href="#overview" aria-current="page"><span aria-hidden="true">◫</span> Обзор</a>
-        <a class="nav-link" href="#activity"><span aria-hidden="true">◷</span> Активность</a>
-        <a class="nav-link" href="#tasks"><span aria-hidden="true">✓</span> Задачи</a>
+
+      <p class="nav-caption" data-i18n="navCaption">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+      <nav aria-label="Основная навигация" data-i18n-aria="navLabel">
+        <a class="nav-link" href="#overview" aria-current="location">
+          <span class="nav-icon" aria-hidden="true">◫</span><span data-i18n="navOverview">Обзор</span>
+        </a>
+        <a class="nav-link" href="#activity">
+          <span class="nav-icon" aria-hidden="true">◷</span><span data-i18n="navActivity">Активность</span>
+        </a>
+        <a class="nav-link" href="#tasks">
+          <span class="nav-icon" aria-hidden="true">✓</span><span data-i18n="navTasks">Задачи</span>
+        </a>
       </nav>
+
       <div class="sidebar-note">
         <span class="note-dot" aria-hidden="true"></span>
-        <p>Спокойный обзор без лишнего шума.</p>
+        <p data-i18n="sidebarNote">Спокойный обзор без лишнего шума.</p>
       </div>
       <div class="profile">
         <span class="avatar" aria-hidden="true">D</span>
-        <span><strong>Демонстрационный профиль</strong><small>Локальный пример</small></span>
+        <span><strong data-i18n="profileName">Демонстрационный профиль</strong><small data-i18n="profileType">Локальный пример</small></span>
       </div>
     </aside>
 
     <main id="main" class="main-content">
       <header class="topbar">
-        <div><span class="eyebrow">ПОНЕДЕЛЬНИК, 7 ДЕКАБРЯ</span><p class="breadcrumb">Рабочее пространство <span>/</span> Обзор</p></div>
-        <button class="icon-button" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true">♧</span><i></i></button>
+        <div class="topbar-context">
+          <time id="current-date" class="eyebrow" datetime="2026-12-07">ПОНЕДЕЛЬНИК, 7 ДЕКАБРЯ</time>
+          <p class="breadcrumb"><span data-i18n="breadcrumbWorkspace">Рабочее пространство</span><span aria-hidden="true">/</span><span data-i18n="breadcrumbOverview">Обзор</span></p>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-note" data-i18n="demoNote">ДЕМО-ДАННЫЕ · ТОЛЬКО В ПАМЯТИ СТРАНИЦЫ</span>
+          <button id="locale-toggle" class="language-button" type="button" aria-label="Переключить язык на английский">English</button>
+        </div>
       </header>
 
-      <section id="overview" class="welcome">
-        <div>
-          <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО</p>
-          <h1>Добрый день.</h1>
-          <p class="welcome-copy">Всё важное — перед вами. Продолжайте в своём темпе.</p>
+      <section id="overview" class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy-block">
+          <p class="eyebrow" data-i18n="welcomeEyebrow">ВАШЕ ПРОСТРАНСТВО</p>
+          <h1 id="welcome-title" data-i18n="welcomeTitle">Добрый день.</h1>
+          <p class="welcome-copy" data-i18n="welcomeDescription">Всё важное — перед вами. Продолжайте в своём темпе.</p>
         </div>
         <div class="welcome-orbit" aria-hidden="true"><span></span><i></i></div>
       </section>
 
-      <section class="summary-grid" aria-label="Сводка">
+      <section class="summary-grid" aria-label="Сводка" data-i18n-aria="summaryLabel">
         <article class="summary-card">
-          <div class="card-top"><span>Активные задачи</span><span class="metric-icon sage" aria-hidden="true">✓</span></div>
+          <div class="card-top"><span data-i18n="activeTasksLabel">Активные задачи</span><span class="metric-icon sage" aria-hidden="true">✓</span></div>
           <strong class="metric" id="active-count">3</strong>
-          <p>На текущей неделе</p>
+          <p data-i18n="activeTasksDescription">В текущем списке</p>
         </article>
         <article class="summary-card">
-          <div class="card-top"><span>Завершено</span><span class="metric-icon sand" aria-hidden="true">↗</span></div>
+          <div class="card-top"><span data-i18n="completedLabel">Завершено</span><span class="metric-icon sand" aria-hidden="true">↗</span></div>
           <strong class="metric">8</strong>
-          <p>За последние 7 дней</p>
+          <p data-i18n="completedDescription">Пример за последние 7 дней</p>
         </article>
         <article class="summary-card">
-          <div class="card-top"><span>В фокусе</span><span class="metric-icon blue" aria-hidden="true">◷</span></div>
-          <strong class="metric">2 ч</strong>
-          <p>Сегодня уделено работе</p>
+          <div class="card-top"><span data-i18n="focusLabel">В фокусе</span><span class="metric-icon blue" aria-hidden="true">◷</span></div>
+          <strong class="metric" data-i18n="focusValue">2 ч</strong>
+          <p data-i18n="focusDescription">Пример за сегодня</p>
         </article>
       </section>
 
       <div class="content-grid">
-        <section id="tasks" class="panel task-panel">
-          <div class="section-heading"><div><p class="eyebrow">ВАШ ПЛАН</p><h2>Текущие задачи</h2></div><span class="quiet-count">3 задачи</span></div>
+        <section id="tasks" class="panel task-panel" aria-labelledby="tasks-title">
+          <div class="section-heading">
+            <div><p class="eyebrow" data-i18n="tasksEyebrow">ВАШ ПЛАН</p><h2 id="tasks-title" data-i18n="tasksTitle">Текущие задачи</h2></div>
+            <span class="quiet-count" id="task-count">3 задачи</span>
+          </div>
           <ul class="task-list" id="task-list">
-            <li><label><input type="checkbox"><span class="task-check" aria-hidden="true"></span><span class="task-copy"><strong>Продумать структуру проекта</strong><small>Рабочее пространство · Сегодня</small></span></label><span class="priority">Важно</span></li>
-            <li><label><input type="checkbox"><span class="task-check" aria-hidden="true"></span><span class="task-copy"><strong>Подготовить материалы концепта</strong><small>Дизайн · Сегодня</small></span></label><span class="priority muted">Обычная</span></li>
-            <li><label><input type="checkbox"><span class="task-check" aria-hidden="true"></span><span class="task-copy"><strong>Проверить обратную связь</strong><small>Исследование · Завтра</small></span></label><span class="priority muted">Обычная</span></li>
+            <li>
+              <label><input class="task-toggle" type="checkbox"><span class="task-check" aria-hidden="true"></span><span class="task-copy"><strong data-i18n="taskOne">Продумать структуру проекта</strong><small data-i18n="taskToday">Рабочее пространство · Сегодня</small></span></label>
+              <span class="priority" data-i18n="priorityImportant">Важно</span>
+            </li>
+            <li>
+              <label><input class="task-toggle" type="checkbox"><span class="task-check" aria-hidden="true"></span><span class="task-copy"><strong data-i18n="taskTwo">Подготовить материалы концепта</strong><small data-i18n="taskDesignToday">Дизайн · Сегодня</small></span></label>
+              <span class="priority muted" data-i18n="priorityNormal">Обычная</span>
+            </li>
+            <li>
+              <label><input class="task-toggle" type="checkbox"><span class="task-check" aria-hidden="true"></span><span class="task-copy"><strong data-i18n="taskThree">Проверить обратную связь</strong><small data-i18n="taskResearchTomorrow">Исследование · Завтра</small></span></label>
+              <span class="priority muted" data-i18n="priorityNormal">Обычная</span>
+            </li>
           </ul>
           <form id="task-form" class="add-task">
-            <label class="visually-hidden" for="task-input">Название новой задачи</label>
-            <input id="task-input" name="task" maxlength="80" placeholder="Добавить задачу…" required>
-            <button type="submit">Добавить</button>
+            <label class="visually-hidden" for="task-input" data-i18n="taskInputLabel">Название новой задачи</label>
+            <input id="task-input" name="task" type="text" maxlength="80" placeholder="Добавить задачу…" data-i18n-placeholder="taskInputPlaceholder" required>
+            <button type="submit" data-i18n="addTaskButton">Добавить</button>
           </form>
         </section>
 
-        <section id="activity" class="panel activity-panel">
-          <div class="section-heading"><div><p class="eyebrow">ПОСЛЕДНИЕ СОБЫТИЯ</p><h2>Активность</h2></div><span class="activity-mark" aria-hidden="true">✳</span></div>
-          <ol class="activity-list">
-            <li><span class="activity-symbol sage" aria-hidden="true">✓</span><div><strong>Задача завершена</strong><p>Подготовить заметки</p><time datetime="2026-12-07T10:20">Сегодня, 10:20</time></div></li>
-            <li><span class="activity-symbol sand" aria-hidden="true">＋</span><div><strong>Создана запись</strong><p>Идеи для нового проекта</p><time datetime="2026-12-07T09:45">Сегодня, 09:45</time></div></li>
-            <li><span class="activity-symbol blue" aria-hidden="true">↗</span><div><strong>Рабочее пространство обновлено</strong><p>Личная область</p><time datetime="2026-12-06T16:10">Вчера, 16:10</time></div></li>
+        <section id="activity" class="panel activity-panel" aria-labelledby="activity-title">
+          <div class="section-heading">
+            <div><p class="eyebrow" data-i18n="activityEyebrow">ПОСЛЕДНИЕ СОБЫТИЯ</p><h2 id="activity-title" data-i18n="activityTitle">Активность</h2></div>
+            <span class="activity-mark" aria-hidden="true">✳</span>
+          </div>
+          <ol class="activity-list" id="activity-list" aria-label="Последние события" data-i18n-aria="activityListLabel">
+            <li>
+              <span class="activity-symbol sage" aria-hidden="true">✓</span>
+              <div><strong data-i18n="eventCompleted">Задача завершена</strong><p data-i18n="eventPrepareNotes">Подготовить заметки</p><time data-minutes-ago="22">Сегодня, 10:20</time></div>
+            </li>
+            <li>
+              <span class="activity-symbol sand" aria-hidden="true">＋</span>
+              <div><strong data-i18n="eventCreated">Создана запись</strong><p data-i18n="eventProjectIdeas">Идеи для нового проекта</p><time data-minutes-ago="57">Сегодня, 09:45</time></div>
+            </li>
+            <li>
+              <span class="activity-symbol blue" aria-hidden="true">↗</span>
+              <div><strong data-i18n="eventUpdated">Рабочее пространство обновлено</strong><p data-i18n="eventPersonalSpace">Личная область</p><time data-minutes-ago="1440">Вчера, 16:10</time></div>
+            </li>
           </ol>
         </section>
       </div>
-      <footer class="footer"><span>MOONWELL · КОНЦЕПТ ОБЗОРА</span><span>Самостоятельная демонстрация · 0.1</span></footer>
-      <div id="announcement" class="visually-hidden" role="status" aria-live="polite"></div>
+
+      <footer class="footer">
+        <span>MOONWELL · <span data-i18n="footerConcept">КОНЦЕПТ ОБЗОРА</span></span>
+        <span data-i18n="footerVersion">Самостоятельная демонстрация · 0.1</span>
+      </footer>
+      <div id="announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
     </main>
   </div>
 </body>
