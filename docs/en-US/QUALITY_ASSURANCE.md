@@ -54,3 +54,7 @@ A change is ready for integration when acceptance criteria are met, applicable a
 Known problems, deferred checks, and limitations must be stated explicitly. Do not claim general accessibility, visual stability, or cross-browser compatibility based on one narrow automated test.
 
 The current CI checks the repository, SPDX, and documentation. Component, browser, and visual checks will be introduced together with real components and a justified choice of tools.
+
+## 6. Media review
+
+Media is reviewed before a file is admitted to the public tree. This supplements automated ASSET_PROVENANCE.toml and SPDX validation. Graphics are checked for purpose, scaling, distinguishability, contrast, and iconography consistency; textures must not interfere with reading; illustrations must be appropriate and must not replace required text; animation must have a functional reason, avoid irritating flashing, and respect reduced-motion preferences; sounds must be distinguishable, moderate in loudness, and not fatiguing when repeated. Important states and actions must remain understandable without sound and with animation disabled. Manual review is recorded in the Pull Request and is not replaced by a passing CI run.
