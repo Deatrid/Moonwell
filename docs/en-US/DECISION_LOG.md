@@ -52,6 +52,19 @@ Each entry must contain:
 - **Validation:** All unit tests must pass; the validator must exit with status 0 on a valid tree and a nonzero status on violations; the same checks run in GitHub Actions.
 - **Limitation:** CI validates the revision, including its own validator and workflow; it is not an independent attestation of its own infrastructure. Changes to validation infrastructure require manual review.
 
+
+### MW-DEC-012 — Machine-readable asset register and layered UI validation
+
+- **Type:** Current decision.
+- **Decision date:** 2026-12-07.
+- **Context:** Moonwell is developing independent UI concepts with the prospect of component reuse. General Markdown and SPDX checks alone are insufficient to track artwork provenance and the future quality of interactive components.
+- **Neutral requirement:** Every distributed asset must have a verifiable provenance record; UI quality must be checked at appropriate levels without prematurely introducing browser or build infrastructure.
+- **Decision:** Add ASSET_PROVENANCE.toml as a machine-readable register, link third-party assets to exact SPDX entries, define the repository structure, a layered quality model, and component specification requirements. Introduce UI checks as executable components and a justified test stack become available.
+- **Basis:** Technical audit of the current main branch and comparison of two technical-foundation variants; Clean Room, GPL-3.0-only, localization, and provenance requirements.
+- **Implementation:** ASSET_PROVENANCE.toml, docs/PROJECT_STRUCTURE.md, docs/QUALITY_ASSURANCE.md, updated docs/DEVELOPMENT.md, docs/VALIDATION_POLICY.md, docs/SPDX_POLICY.md, scripts/check_project.py, and tests/test_check_project.py.
+- **Validation:** The validator must reject unregistered assets, duplicate IDs or paths, invalid sources, missing files, and inconsistent SPDX entries; tests cover valid and invalid cases.
+- **Limitation:** While no executable components exist, browser, integration, and visual tests describe future implementation criteria and are not claimed to be existing infrastructure.
+
 ---
 
 ## New entry template
