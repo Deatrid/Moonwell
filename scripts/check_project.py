@@ -735,7 +735,7 @@ def check_readme_language_routing(paths: list[str], root: Path) -> None:
             continue
 
         targets: list[str] = []
-        for raw_target in re.findall(r"!?[[^\]]*\]\(([^)]+)\)", markdown_without_fences(content)):
+        for raw_target in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", markdown_without_fences(content)):
             target = raw_target.strip().strip("<>")
             parsed = urlsplit(target)
             if parsed.scheme or parsed.netloc or not parsed.path:
