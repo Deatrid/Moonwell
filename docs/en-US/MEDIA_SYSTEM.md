@@ -13,9 +13,9 @@ SPDX-License-Identifier: GPL-3.0-only
 
 This document defines Moonwell media categories and the rules for organizing, admitting, documenting, and evaluating media materials. It covers graphics, textures, illustrations, animation, and user-interface sound effects.
 
-At this stage, the document prepares the project for future media without **adding media files**, empty directories, demonstration placeholders, an audio player, a graphics pipeline, or technology dependencies.
+The first edition includes an original set of 16 SVG icons and a local gallery for visual inspection. This does not introduce a component library, public API, empty directories, graphics pipeline, audio player, or technology dependencies.
 
-Final palette, typography, component geometry, formats, animation parameters, and sound characteristics are not established here. They require separate specifications after the artistic identity and information architecture have been discussed.
+The final palette, typography, component geometry, texture and illustration styles, animation parameters, and sound characteristics are not established here. The first iconography edition is defined in a separate [Media Style Guide](MEDIA_STYLE.md); other categories will be specified when concrete use cases exist.
 
 ## 2. Artistic references and independent creation
 
@@ -139,7 +139,7 @@ The presence and placement of controls, as well as the initial sound state, are 
 
 ## 6. Formats and technology neutrality
 
-This document does not prescribe graphic or audio formats, sample rates, codecs, containers, synthesis algorithms, playback libraries, editing tools, or build systems.
+This document does not establish universal formats for every media category, sample rates, codecs, containers, synthesis algorithms, playback libraries, processing tools, or a build system. The first icon system uses standalone editable SVG files; other categories remain technology-neutral until a concrete need exists.
 
 Format selection must consider quality, size, support in target environments, editability, source availability, licensing terms, and maintenance complexity.
 
@@ -199,12 +199,12 @@ Identifiers are permanent and must not be reused. Changes to requirements are ha
 
 ## 10. Current state and future work
 
-No media files are added in the current Moonwell revision. The registry remains empty, and future directories are not created until admitted content exists.
+The current tree contains the first edition of 16 original SVG icons under `assets/graphics/icons/`; every file is registered in `ASSET_PROVENANCE.toml`. A local gallery is available under `examples/media/`. Other media categories are not represented yet, and their empty directories are not created.
 
 The following decisions remain open:
 
-- final visual style and palette;
-- a specific iconography system;
+- the overall final visual system, palette, and typography;
+- iconography beyond the first edition;
 - the approach to textures and illustrations;
 - whether standalone animation files are needed;
 - the exact sound palette and set of interface signals;

@@ -13,7 +13,7 @@ Its purpose is to develop clear ways of presenting information and organizing in
 
 ## Current status
 
-The repository contains the project's normative and technical foundation and its first standalone interactive Overview prototype. The prototype is a demonstration, not a full application, stable component library, or public API. The current prototype uses no separate media files or external media resources.
+The repository contains the project's normative and technical foundation, its first standalone interactive Overview prototype, and the first set of original SVG icons. The prototype remains a demonstration, not a full application, stable component library, or public API. Media files are local; no external resources are used.
 
 ## Language and localization
 
@@ -31,6 +31,7 @@ Choose the page language:
 - [Project Validation Policy](docs/en-US/VALIDATION_POLICY.md)
 - [Asset Provenance Register](docs/en-US/ASSET_PROVENANCE.md)
 - [Media System](docs/en-US/MEDIA_SYSTEM.md)
+- [Media Style Guide](docs/en-US/MEDIA_STYLE.md)
 - [Development Workflow](docs/en-US/DEVELOPMENT.md)
 - [Project Structure](docs/en-US/PROJECT_STRUCTURE.md)
 - [Interface Concepts](docs/en-US/INTERFACE_CONCEPTS.md)
@@ -61,6 +62,6 @@ Original Moonwell materials are distributed under GNU GPL version 3 only — SPD
 
 ## Initial interface concepts
 
-Implementation has started with the first demonstration direction — [Overview](examples/overview/index.html). It is a standalone HTML/CSS/JavaScript prototype, not a stable component or API. It demonstrates a summary, tasks, and activity without frameworks, third-party libraries, or external assets.
+Implementation has started with the first demonstration direction — [Overview](examples/overview/index.html). Original icons have been prepared for it; the set can be viewed in the [media gallery](examples/media/index.html). This remains a standalone HTML/CSS/JavaScript prototype, not a stable component or API. It uses no frameworks, third-party libraries, or external resources.
 
 The planned concept areas are Overview, Settings, Library, Workspace, and Dialogs. Their purpose and criteria are described in the [interface concepts specification](docs/en-US/INTERFACE_CONCEPTS.md).

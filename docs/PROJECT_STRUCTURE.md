@@ -23,10 +23,16 @@ Moonwell/
 ├── .gitattributes
 ├── .github/workflows/
 ├── .gitignore
+├── assets/
+│   └── graphics/
+│       └── icons/
+│           └── *.svg
 ├── docs/
 │   ├── *.md
 │   └── en-US/
 ├── examples/
+│   ├── media/
+│   │   └── index.html
 │   └── overview/
 │       ├── app.js
 │       ├── index.html
@@ -57,17 +63,18 @@ Moonwell/
 
 ## 4. Целевая организация медиа
 
-Следующая схема описывает допустимое расположение будущих материалов. Она не является текущим деревом и не требует создавать пустые каталоги или файлы-заглушки.
+Схема показывает текущий каталог пиктограмм и допустимые будущие области. Каталоги текстур, иллюстраций, анимации и звука создаются только вместе с первым проверенным файлом.
 
 ~~~text
 assets/
-├── graphics/
-│   ├── icons/
-│   ├── textures/
-│   └── illustrations/
-├── motion/
-└── audio/
-    └── ui/
+└── graphics/
+    ├── icons/          # current: original SVG icon set
+    ├── textures/       # future, when justified
+    └── illustrations/  # future, when justified
+
+# Future categories, not created:
+# assets/motion/
+# assets/audio/ui/
 ~~~
 
 Расположение определяется категорией из ASSET_PROVENANCE.toml: `icon`, `texture`, `illustration`, `motion` или `ui-sound`. Валидатор проверяет соответствие категории и пути. Фоновая музыка не входит в базовый набор медиа.

@@ -1,0 +1,7 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect x="3.5" y="5.1" width="17" height="15.2" rx="2"/><path d="M7.7 3.5v3.2M16.3 3.5v3.2M3.8 9.2h16.4M7.6 12.6h2.1M14.3 12.6h2.1M7.6 16.1h2.1M14.3 16.1h2.1"/>
+</svg>

@@ -258,7 +258,7 @@ function announce(message) {
   announcement.textContent = message;
 }
 
-function addActivity(eventKey, taskTitle, symbol, tone) {
+function addActivity(eventKey, taskTitle, iconName, tone) {
   const item = document.createElement("li");
   item.dataset.event = eventKey;
   item.dataset.title = taskTitle;
@@ -266,7 +266,12 @@ function addActivity(eventKey, taskTitle, symbol, tone) {
   const icon = document.createElement("span");
   icon.className = `activity-symbol ${tone}`;
   icon.setAttribute("aria-hidden", "true");
-  icon.textContent = symbol;
+  const image = document.createElement("img");
+  image.src = `../../assets/graphics/icons/${iconName}.svg`;
+  image.width = 16;
+  image.height = 16;
+  image.alt = "";
+  icon.append(image);
 
   const content = document.createElement("div");
   const heading = document.createElement("strong");
@@ -302,10 +307,10 @@ taskList.addEventListener("change", (event) => {
 
   const taskTitle = event.target.closest("li").querySelector(".task-copy strong").textContent;
   if (event.target.checked) {
-    addActivity("eventCompleted", taskTitle, "✓", "sage");
+    addActivity("eventCompleted", taskTitle, "check", "sage");
     announce(currentStrings().completeAnnouncement.replace("{task}", taskTitle));
   } else {
-    addActivity("eventRestored", taskTitle, "↶", "blue");
+    addActivity("eventRestored", taskTitle, "tasks", "blue");
     announce(currentStrings().restoreAnnouncement.replace("{task}", taskTitle));
   }
   updateCounters();
@@ -356,7 +361,7 @@ taskForm.addEventListener("submit", (event) => {
   taskInput.value = "";
   taskInput.setCustomValidity("");
   updateCounters();
-  addActivity("eventCreated", title, "＋", "sand");
+  addActivity("eventCreated", title, "add", "sand");
   announce(currentStrings().addAnnouncement.replace("{task}", title));
   taskInput.focus();
 });
