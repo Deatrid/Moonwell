@@ -3,38 +3,70 @@ SPDX-FileCopyrightText: 2026 Deatrid
 SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
-  <!-- Ground contact and soft cast shadows -->
-  <path d="M16 213C72 207 116 211 158 210C211 210 252 209 290 209C326 209 357 210 384 214" stroke="#b8c6b4" stroke-width="2" stroke-linecap="round"/>
-  <ellipse cx="65" cy="210" rx="19" ry="4" fill="#aab8a5" opacity=".36"/>
-  <ellipse cx="215" cy="211" rx="76" ry="6" fill="#9eac99" opacity=".28"/>
+  <!-- A quiet landscape establishes distance before the tree and well enter the scene. -->
+  <path id="background-ridge" d="M0 169C30 160 51 143 81 145C108 147 121 160 147 159C176 158 192 137 222 139C250 141 269 157 295 155C327 153 348 137 374 143C385 146 393 151 400 155L400 202C367 197 346 203 326 199C300 193 280 195 255 198C230 201 207 198 184 203C158 209 134 204 111 206C82 209 43 204 0 209Z" fill="#dce4d5" opacity=".72"/>
+  <path id="middle-ground" d="M0 187C38 177 75 179 112 186C151 193 175 181 211 176C249 171 279 182 311 179C345 176 371 181 400 190L400 210C377 205 361 215 340 210C319 205 299 215 277 211C251 207 231 218 207 215C180 211 158 221 133 216C107 211 83 220 58 216C36 213 18 219 0 216Z" fill="#cbd7c5" opacity=".82"/>
 
-  <!-- One deciduous tree with a tapered trunk, branching limbs, and an organic leaf crown -->
-  <path d="M51 210C57 188 59 168 56 149C54 134 46 119 36 105L43 100C55 115 62 130 64 145C70 126 84 110 101 98L107 104C90 119 77 137 70 155C70 175 73 194 79 210Z" fill="#756b55"/>
-  <path d="M61 155C47 140 35 130 24 125M65 149C77 131 91 117 109 107M62 143C60 126 62 111 69 98" stroke="#625e4b" stroke-width="4.5" stroke-linecap="round"/>
-  <path id="tree-crown" d="M19 126C13 117 16 105 26 99C22 88 29 78 40 76C43 64 55 58 67 63C73 52 88 51 97 61C111 57 122 67 121 80C133 87 135 101 126 110C132 121 124 134 112 136C105 147 91 149 80 141C69 149 54 145 49 136C37 143 23 137 19 126Z" fill="#8ea285" stroke="#6b8068" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M32 102C38 91 46 86 56 85M70 71C80 65 91 68 97 76M102 128C111 127 117 121 119 113" stroke="#afbea2" stroke-width="2" stroke-linecap="round"/>
+  <!-- The ground plane joins the landscape and gives each object a clear contact point. -->
+  <path id="foreground-ground" d="M0 208C45 202 82 207 119 208C151 209 176 205 207 205C247 205 278 207 310 204C344 201 373 204 400 210L400 225C380 220 365 232 345 228C325 224 308 232 288 229C264 225 246 234 223 231C199 228 182 236 159 233C136 230 115 235 94 232C70 228 47 233 25 230C15 229 8 227 0 226Z" fill="#b8c7b2"/>
+  <path d="M0 208C45 202 82 207 119 208C151 209 176 205 207 205C247 205 278 207 310 204C344 201 373 204 400 210" stroke="#91a48f" stroke-width="1.4" stroke-linecap="round" opacity=".72"/>
 
-  <!-- Low, restrained grass tufts rooted in the same ground plane -->
-  <g stroke="#748d70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M125 210C121 204 120 200 121 196M125 210C126 202 130 198 134 195M125 210C118 207 114 203 112 199"/>
-    <path d="M299 210C296 204 296 200 298 196M299 210C303 203 307 201 312 200M299 210C292 207 288 204 285 200"/>
+  <!-- The path is layered over the ground but remains behind the tree and well. -->
+  <path id="well-path" d="M321 226C316 218 307 212 293 208C284 204 276 202 266 201L278 226Z" fill="#d4c6a9" opacity=".86"/>
+  <path d="M319 226C313 217 304 211 291 208" stroke="#b8aa8f" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
+
+  <!-- A single deciduous tree: a tapered trunk, visible branching, roots, and layered foliage. -->
+  <ellipse cx="72" cy="211" rx="29" ry="5" fill="#879985" opacity=".22"/>
+  <path id="tree-trunk" d="M57 211C62 195 66 177 64 158C63 143 55 130 44 119L49 113C63 126 69 141 71 154C77 137 91 123 107 112L113 118C97 133 83 151 78 166C76 183 81 199 88 212C78 209 70 207 63 212Z" fill="#756b55"/>
+  <path d="M64 157C53 145 39 134 25 129M69 151C79 132 94 117 111 106M67 143C64 126 66 111 73 96M77 165C88 155 101 149 113 148" stroke="#625e4b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M69 173C67 185 67 196 69 206M58 194L49 202M79 194L87 204" stroke="#9b8967" stroke-width="1.5" stroke-linecap="round" opacity=".68"/>
+
+  <path id="tree-crown" d="M18 127C12 117 16 105 27 99C22 88 29 77 41 75C44 63 57 57 68 63C75 51 89 51 98 61C111 57 123 67 122 80C134 87 136 101 127 111C133 122 124 135 112 137C105 148 91 150 80 142C69 150 54 145 49 137C37 144 22 138 18 127Z" fill="#879c7e" stroke="#657d67" stroke-width="1.5" stroke-linejoin="round"/>
+  <g fill="#9bad8e" opacity=".92">
+    <path d="M25 111C23 103 29 96 38 96C43 87 53 87 59 93C63 102 57 111 48 113C41 120 30 118 25 111Z"/>
+    <path d="M54 81C58 71 70 68 78 75C85 68 96 72 98 82C96 91 87 97 78 94C68 99 57 92 54 81Z"/>
+    <path d="M91 92C94 82 106 79 114 86C123 88 125 99 119 106C118 116 106 120 98 114C89 110 86 100 91 92Z"/>
+    <path d="M42 126C46 116 57 114 64 120C73 119 79 129 73 137C65 144 52 140 49 134C44 134 41 131 42 126Z"/>
+    <path d="M81 124C87 114 100 113 107 120C117 122 119 133 111 139C101 145 88 139 85 133Z"/>
+  </g>
+  <g fill="#b4c1a5" opacity=".86">
+    <path d="M31 101C35 93 42 90 49 93C46 101 40 105 31 101Z"/>
+    <path d="M68 68C74 61 84 62 89 68C84 75 76 76 68 68Z"/>
+    <path d="M103 79C111 76 118 82 118 89C111 92 105 88 103 79Z"/>
+    <path d="M91 132C98 125 107 126 111 132C105 139 97 139 91 132Z"/>
+  </g>
+  <g stroke="#6f876c" stroke-width="1.15" stroke-linecap="round" opacity=".72">
+    <path d="M35 112C40 106 45 103 51 102M67 85C74 80 81 80 87 83M101 105C107 101 113 100 118 102M57 132C62 128 68 127 72 129"/>
   </g>
 
-  <!-- Wooden draw frame: paired uprights support the crossbeam and pulley -->
-  <g id="well-draw-frame" stroke="#635642" stroke-width="1.6" stroke-linejoin="round">
+  <!-- A few rooted grasses provide scale without turning the foreground into visual noise. -->
+  <g stroke="#718b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M125 211C121 205 120 201 121 197M125 211C127 203 131 199 135 197M125 211C118 208 114 204 112 201"/>
+    <path d="M306 207C303 201 303 197 305 193M306 207C310 201 315 199 320 199M306 207C300 204 296 201 294 197"/>
+    <path d="M363 207C360 202 359 198 360 195M363 207C366 201 371 198 375 197"/>
+  </g>
+  <g fill="#a8b99d" stroke="#718b70" stroke-width="1">
+    <path d="M337 205C339 198 346 195 352 198C356 202 352 207 345 208Z"/>
+    <path d="M345 205C349 197 357 196 362 201C363 205 357 209 350 209Z"/>
+  </g>
+
+  <!-- Paired timber uprights, a pegged crossbeam, and a suspended pulley form one coherent mechanism. -->
+  <g id="well-draw-frame" stroke="#635642" stroke-width="1.55" stroke-linejoin="round">
     <path d="M159 149L159 89L168 89L170 151Z" fill="#8a7658"/>
     <path d="M260 151L262 89L271 89L271 149Z" fill="#806d52"/>
     <path d="M153 91L277 91L274 100L156 100Z" fill="#9a805e"/>
   </g>
-  <path d="M162 96L162 141M266 96L266 141M160 94L273 94" stroke="#b29a73" stroke-width="1.3" stroke-linecap="round"/>
-  <circle cx="215" cy="101" r="8" fill="#6f6049" stroke="#514b3e" stroke-width="1.6"/>
-  <circle cx="215" cy="101" r="3" fill="#c1ad88"/>
-  <path d="M215 109C214 119 216 132 215 146" stroke="#b79a68" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#b29a73" stroke-width="1.25" stroke-linecap="round" opacity=".9">
+    <path d="M162 96L162 141M266 96L266 141M160 94L273 94"/>
+    <path d="M161 105L168 105M263 105L270 105"/>
+  </g>
+  <circle cx="215" cy="101" r="9" fill="#6f6049" stroke="#514b3e" stroke-width="1.6"/>
+  <circle cx="215" cy="101" r="5.4" fill="#917d5c" stroke="#c1ad88" stroke-width="1"/>
+  <circle cx="215" cy="101" r="2" fill="#d0bd98"/>
 
-  <!-- Cylindrical stone well -->
+  <!-- Stone shaft and staggered masonry retain the detailed original well construction. -->
+  <ellipse cx="215" cy="214" rx="68" ry="5" fill="#758574" opacity=".24"/>
   <path d="M150 145C150 165 153 189 159 204C190 218 241 218 272 204C278 189 281 165 280 145Z" fill="#9da795" stroke="#606e62" stroke-width="2" stroke-linejoin="round"/>
-
-  <!-- Individually laid stone blocks with staggered joints -->
   <g id="well-masonry" stroke="#657264" stroke-width="1.3" stroke-linejoin="round">
     <path d="M156 157C164 159 174 160 184 158L184 172C175 174 165 173 158 170Z" fill="#b9b8a6"/>
     <path d="M185 158C194 160 204 160 215 159L215 174C204 175 194 174 184 172Z" fill="#c6c1ae"/>
@@ -51,16 +83,21 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M228 191C239 190 249 188 258 186L255 202C246 206 236 207 227 207Z" fill="#b1b4a3"/>
     <path d="M259 186C265 184 270 182 274 180L271 197C267 200 261 202 255 202Z" fill="#a2aa9b"/>
   </g>
+  <g stroke="#d0cbb9" stroke-width="1.1" stroke-linecap="round" opacity=".68">
+    <path d="M165 163L176 164M195 165L207 165M228 165L240 164M166 181L178 183M200 182L212 183M232 182L244 180M169 198L181 200M202 199L215 200"/>
+  </g>
 
-  <!-- Dark, visibly deep well shaft -->
+  <!-- Deep opening, thick coping, and the rope with a small bucket make the well's use legible. -->
   <path d="M165 145C165 156 169 165 177 171C198 178 234 178 254 171C262 165 266 156 265 145Z" fill="#344541"/>
   <path d="M173 151C183 158 197 161 215 161C233 161 247 158 257 151" stroke="#52665d" stroke-width="1.5" stroke-linecap="round"/>
-
-  <!-- Solid stone coping around the opening -->
   <ellipse cx="215" cy="145" rx="72" ry="19" fill="#d0c5aa" stroke="#657467" stroke-width="2.2"/>
   <ellipse cx="215" cy="145" rx="51" ry="11" fill="#344541" stroke="#657467" stroke-width="1.8"/>
   <path d="M151 145C161 154 185 160 215 160C245 160 269 154 279 145" stroke="#a49c84" stroke-width="1.5"/>
+  <path id="well-rope" d="M215 109C211 118 219 124 215 132C212 138 216 143 215 150" stroke="#b79a68" stroke-width="2" stroke-linecap="round"/>
+  <path id="well-bucket" d="M208 149L222 149L220 158C217 161 213 161 210 158Z" fill="#8c7858" stroke="#594f40" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M208 150C211 146 219 146 222 150" stroke="#c5ad80" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M210 153L220 153" stroke="#b49a70" stroke-width="1" opacity=".8"/>
 
-  <!-- Crescent formed by the outer arc of the lit moon and the offset inner terminator -->
+  <!-- The crescent keeps the original quiet celestial accent and open sky. -->
   <path id="moon-crescent" d="M320.97 28.69A25 25 0 1 0 320.97 75.31A23.5 23.5 0 0 1 320.97 28.69Z" fill="#d7c49a" stroke="#a99268" stroke-width="1.4" stroke-linejoin="round"/>
 </svg>
