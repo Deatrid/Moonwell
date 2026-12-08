@@ -51,11 +51,11 @@ def contrast_ratio(first: str, second: str) -> float:
 
 def css_rule_property(css: str, selector: str, property_name: str) -> str:
     """Extract a simple declaration from one exact CSS selector rule."""
-    match = re.search(rf"{re.escape(selector)}\\s*\\{{([^{{}}]*)\\}}", css)
+    match = re.search(rf"{re.escape(selector)}\s*\\{{([^{{}}]*)\\}}", css)
     if match is None:
         raise AssertionError(f"Missing CSS rule for {selector!r}")
     declaration = re.search(
-        rf"(?:^|;)\\s*{re.escape(property_name)}\\s*:\\s*([^;]+)",
+        rf"(?:^|;)\s*{re.escape(property_name)}\s*:\s*([^;]+)",
         match.group(1),
     )
     if declaration is None:
