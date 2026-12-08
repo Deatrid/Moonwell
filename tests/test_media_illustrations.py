@@ -135,7 +135,33 @@ class IllustrationTests(unittest.TestCase):
         self.assertIn("well-masonry", elements)
         self.assertIn("well-rope", elements)
         self.assertIn("well-bucket", elements)
+        self.assertIn("well-outer-coping", elements)
+        self.assertIn("well-opening", elements)
+        self.assertIn("well-opening-front-edge", elements)
         self.assertIn("moon-crescent", elements)
+
+        # The near coping edge must be painted after the rope and bucket.
+        layer_order = [
+            element.attrib.get("id")
+            for element in root.iter()
+            if element.attrib.get("id") in {
+                "well-outer-coping",
+                "well-opening",
+                "well-rope",
+                "well-bucket",
+                "well-opening-front-edge",
+            }
+        ]
+        self.assertEqual(
+            layer_order,
+            [
+                "well-outer-coping",
+                "well-opening",
+                "well-rope",
+                "well-bucket",
+                "well-opening-front-edge",
+            ],
+        )
 
         crescent = elements["moon-crescent"].attrib.get("d", "")
         self.assertEqual(crescent.count("A"), 2)
