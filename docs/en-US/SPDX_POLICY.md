@@ -11,7 +11,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ## 1. Purpose
 
-This policy defines a consistent method for recording authorship, licensing, and provenance for every Moonwell file. It applies to all files in the Git inventory and supplements the [Project Principles](../PROJECT_PRINCIPLES.md).
+This policy defines a consistent method for recording authorship, licensing, and provenance for every Moonwell file. It applies to all files in the Git inventory and supplements the [Project Principles](PROJECT_PRINCIPLES.md).
 
 ## 2. Inventory and classification
 
