@@ -65,8 +65,8 @@ class IllustrationTests(unittest.TestCase):
 
     def test_svg_has_no_external_or_active_content(self) -> None:
         forbidden = {
-            "script", "foreignObject", "image", "use", "animate",
-            "animateMotion", "animateTransform", "set",
+            "script", "foreignObject", "image", "use", "text", "style",
+            "animate", "animateMotion", "animateTransform", "set",
         }
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
         for element in root.iter():
