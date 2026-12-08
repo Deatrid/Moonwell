@@ -91,9 +91,11 @@ Automated icon tests check set membership, XML structure, dimensions, viewBox, c
 | Use | To the right of welcome text; responsive sizing without clipping or text overlap |
 | Accessibility | Decorative image beside complete text; `alt=""` and `aria-hidden="true"` |
 
-The original composition depicts moonlight, water, and a stone well. It uses restrained natural hues, clear geometric forms, and limited detail. The illustration does not convey essential data, replace text, establish the interface's final palette, or copy recognizable symbols or compositions from third-party works.
+The composition depicts a crescent moon, a deciduous tree, and a stone shaft well with a wooden draw frame, crossbeam, pulley, and rope. The well is built from individual masonry blocks with staggered vertical joints and a stone coping; its shaft is shown as a recessed dark space. The crescent is formed by two coordinated arcs defining the outer circle and inner boundary of the illuminated phase. The tree has a tapering trunk, primary branches, and one connected deciduous crown.
 
-The SVG contains no text, scripts, animation, filters, masks, embedded raster images, external links, or network dependencies. Its size and placement are evaluated inside the actual Overview welcome area; XML and registry checks do not replace manual visual inspection at different viewport widths.
+The style simplifies hues, linework, and small textures while preserving object construction, plausible proportions, and spatial relationships. Random starbursts, ambiguous stones, twig-like marks, and other details that imitate real objects without a clear form are not used. The illustration does not convey essential data, replace text, establish the interface's final palette, or copy recognizable symbols or compositions from third-party works.
+
+The SVG contains no text, scripts, animation, filters, masks, embedded raster images, external links, or network dependencies. Its size and placement are evaluated inside the actual Overview welcome area; XML and registry checks do not replace manual visual inspection at different viewport widths. Manual review must also verify object recognition, coherent construction, natural connections, perspective, and the absence of details that misrepresent a real-world referent.
 
 ## 8. Deferred categories
 
