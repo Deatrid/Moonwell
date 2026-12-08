@@ -1,0 +1,16 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
+<g id="surface-layer">
+  <!-- A skewed tabletop slab gives the objects a clear ground plane and perspective. -->
+  <path id="tabletop" d="M30 147L343 126L376 146L371 184L76 220L24 185Z" fill="#c9bea9"/>
+  <path id="tabletop-light-plane" d="M40 151L344 132L365 146L105 180L34 178Z" fill="#e0d5c0" opacity=".72"/>
+  <path id="table-front-face" d="M24 185L76 220L371 184L369 194L77 229L22 195Z" fill="#a99e87" opacity=".72"/>
+  <path id="table-front-highlight" d="M79 222L367 187" fill="none" stroke="#e7dece" stroke-width=".95" stroke-linecap="round" opacity=".72"/>
+  <path id="table-grain-one" d="M42 171L113 161M298 145L358 151" fill="none" stroke="#b7aa91" stroke-width=".7" stroke-linecap="round" opacity=".32"/>
+  <path id="folio-contact-shadow" d="M69 199C111 185 157 174 207 171C235 173 262 184 281 193C241 205 190 213 140 213C108 210 83 205 69 199Z" fill="#665f50" opacity=".15"/>
+  <path id="vessel-contact-shadow" d="M307 171C323 165 346 167 360 174C345 180 321 181 307 171Z" fill="#6f6d5c" opacity=".13"/>
+</g>
+</svg>
