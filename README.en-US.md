@@ -13,7 +13,7 @@ Its purpose is to develop clear ways of presenting information and organizing in
 
 ## Current status
 
-The repository contains the project's normative and technical foundation, its first standalone interactive Overview prototype, and the first set of original SVG icons. The prototype remains a demonstration, not a full application, stable component library, or public API. Media files are local; no external resources are used.
+The repository contains the project's normative and technical foundation, its first standalone interactive Overview prototype, 16 original SVG icons, and its first vector illustration. The prototype remains a demonstration, not a full application, stable component library, or public API. Media files are local; no external resources are used.
 
 ## Language and localization
 
@@ -62,6 +62,6 @@ Original Moonwell materials are distributed under GNU GPL version 3 only — SPD
 
 ## Initial interface concepts
 
-Implementation has started with the first demonstration direction — [Overview](examples/overview/index.html). Original icons have been prepared for it; the set can be viewed in the [media gallery](examples/media/index.html). This remains a standalone HTML/CSS/JavaScript prototype, not a stable component or API. It uses no frameworks, third-party libraries, or external resources.
+Implementation has started with the first demonstration direction — [Overview](examples/overview/index.html). Original icons and a welcome illustration have been prepared for it; all media can be viewed in the [local media gallery](examples/media/index.html). This remains a standalone HTML/CSS/JavaScript prototype, not a stable component or API. It uses no frameworks, third-party libraries, or external resources.
 
 The planned concept areas are Overview, Settings, Library, Workspace, and Dialogs. Their purpose and criteria are described in the [interface concepts specification](docs/en-US/INTERFACE_CONCEPTS.md).
