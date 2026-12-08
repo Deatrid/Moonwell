@@ -297,6 +297,68 @@ class MarkdownTests(unittest.TestCase):
     def setUp(self) -> None:
         check_project.ERRORS.clear()
 
+    def test_document_language_routing_allows_explicit_edition_switches(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/en-US").mkdir(parents=True)
+            (root / "docs/GUIDE.md").write_text(
+                "# Руководство\\n\\n**Английская редакция:** [English](en-US/GUIDE.md)\\n",
+                encoding="utf-8",
+            )
+            (root / "docs/en-US/GUIDE.md").write_text(
+                "# Guide\\n\\n**Russian edition:** [Русская версия](../GUIDE.md)\\n",
+                encoding="utf-8",
+            )
+            check_project.check_document_language_routing(
+                ["docs/GUIDE.md", "docs/en-US/GUIDE.md"],
+                root,
+            )
+            self.assertEqual(check_project.ERRORS, [])
+
+    def test_document_language_routing_rejects_cross_language_body_links(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/en-US").mkdir(parents=True)
+            (root / "docs/GUIDE.md").write_text(
+                "# Руководство\\n\\nСм. [English edition](en-US/GUIDE.md).\\n",
+                encoding="utf-8",
+            )
+            (root / "docs/en-US/GUIDE.md").write_text(
+                "# Guide\\n\\nSee [Russian edition](../GUIDE.md).\\n",
+                encoding="utf-8",
+            )
+            check_project.check_document_language_routing(
+                ["docs/GUIDE.md", "docs/en-US/GUIDE.md"],
+                root,
+            )
+            self.assertEqual(
+                sum("document link crosses into the" in item for item in check_project.ERRORS),
+                2,
+                check_project.ERRORS,
+            )
+
+    def test_document_language_routing_requires_a_labelled_paired_target(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/en-US").mkdir(parents=True)
+            (root / "docs/GUIDE.md").write_text(
+                "# Руководство\\n\\n**См. также:** [English](en-US/GUIDE.md)\\n",
+                encoding="utf-8",
+            )
+            (root / "docs/en-US/GUIDE.md").write_text(
+                "# Guide\\n\\n**See also:** [Russian](../GUIDE.md)\\n",
+                encoding="utf-8",
+            )
+            check_project.check_document_language_routing(
+                ["docs/GUIDE.md", "docs/en-US/GUIDE.md"],
+                root,
+            )
+            self.assertEqual(
+                sum("document link crosses into the" in item for item in check_project.ERRORS),
+                2,
+                check_project.ERRORS,
+            )
+
     def test_matching_heading_structure(self) -> None:
         ru = "# Документ\n\n## 1. Назначение\n\nТекст.\n"
         en = "# Document\n\n## 1. Purpose\n\nText.\n"
