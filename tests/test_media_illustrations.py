@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import re
 import tomllib
 import unittest
 import xml.etree.ElementTree as ET
@@ -53,6 +54,16 @@ class ImageParser(HTMLParser):
             self.images.append(dict(attrs))
         if tag == "div":
             self.divs.append(dict(attrs))
+
+
+def path_coordinate_pairs(data: str) -> list[tuple[float, float]]:
+    """Read coordinate pairs from a path using only M, C, Q, and Z commands."""
+    if re.search(r"[AaHhLlSsTtVv]", data):
+        raise AssertionError(f"Unexpected path command in bounded geometry: {data}")
+    numbers = [float(value) for value in re.findall(r"[-+]?(?:\d*\.\d+|\d+\.?\d*)", data)]
+    if len(numbers) % 2:
+        raise AssertionError(f"Unpaired path coordinates: {data}")
+    return list(zip(numbers[0::2], numbers[1::2]))
 
 
 class IllustrationTests(unittest.TestCase):
@@ -133,6 +144,73 @@ class IllustrationTests(unittest.TestCase):
                 asset.name,
             )
             self.assertIn("SPDX-License-Identifier: GPL-3.0-only", fragment_source)
+
+    def test_landscape_background_and_path_keep_breathing_room(self) -> None:
+        root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
+        elements = {
+            element.attrib["id"]: element
+            for element in root.iter()
+            if "id" in element.attrib
+        }
+        bounded_shapes = (
+            "distant-ridge",
+            "middle-slope",
+            "foreground-ground",
+            "winding-path",
+            "path-light-edge",
+            "path-shadow-edge",
+        )
+        for shape_id in bounded_shapes:
+            path_data = elements[shape_id].attrib.get("d", "")
+            points = path_coordinate_pairs(path_data)
+            self.assertTrue(points, shape_id)
+            xs, ys = zip(*points)
+            self.assertGreaterEqual(min(xs), 10, shape_id)
+            self.assertLessEqual(max(xs), 390, shape_id)
+            self.assertGreaterEqual(min(ys), 10, shape_id)
+            self.assertLessEqual(max(ys), 230, shape_id)
+
+        # The filled road has two deliberate ends and is closed inside the scene.
+        road = elements["winding-path"].attrib.get("d", "")
+        self.assertTrue(road.startswith("M148 215"))
+        self.assertIn("207 173", road)
+        self.assertIn("218 177", road)
+        self.assertTrue(road.endswith("Z"))
+        self.assertIn("path-light-edge", elements)
+        self.assertIn("path-shadow-edge", elements)
+
+    def test_tree_and_well_dimensions_share_a_plausible_scale(self) -> None:
+        root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
+        elements = {
+            element.attrib["id"]: element
+            for element in root.iter()
+            if "id" in element.attrib
+        }
+        crown_points = path_coordinate_pairs(elements["tree-crown"].attrib["d"])
+        crown_x, crown_y = zip(*crown_points)
+        crown_width = max(crown_x) - min(crown_x)
+        tree_height = max(
+            point[1] for point in path_coordinate_pairs(elements["tree-root-contact"].attrib["d"])
+        ) - min(crown_y)
+
+        shaft_points = path_coordinate_pairs(elements["well-shaft"].attrib["d"])
+        shaft_x, shaft_y = zip(*shaft_points)
+        shaft_height = max(shaft_y) - min(shaft_y)
+        shaft_top_width = 336 - 222
+        shaft_base_width = 322 - 236
+
+        self.assertGreaterEqual(crown_width, 100)
+        self.assertLessEqual(crown_width, 115)
+        self.assertGreater(tree_height, shaft_height)
+        self.assertLess(tree_height, shaft_height * 1.2)
+        self.assertGreater(shaft_top_width, shaft_base_width)
+        self.assertGreater(shaft_top_width / shaft_base_width, 1.2)
+        self.assertLess(shaft_top_width / shaft_base_width, 1.4)
+
+        opening = elements["well-opening"].attrib
+        self.assertEqual(opening.get("rx"), "48")
+        self.assertEqual(opening.get("ry"), "10.5")
+        self.assertGreater(float(opening["rx"]), float(opening["ry"]) * 4)
 
     def test_composition_uses_three_semantic_layers_in_paint_order(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
