@@ -25,8 +25,10 @@ Moonwell/
 ├── .gitignore
 ├── assets/
 │   └── graphics/
-│       └── icons/
-│           └── *.svg
+│       ├── icons/
+│       │   └── *.svg
+│       └── illustrations/
+│           └── overview-welcome.svg
 ├── docs/
 │   ├── *.md
 │   └── en-US/
@@ -63,14 +65,14 @@ Moonwell/
 
 ## 4. Целевая организация медиа
 
-Схема показывает текущий каталог пиктограмм и допустимые будущие области. Каталоги текстур, иллюстраций, анимации и звука создаются только вместе с первым проверенным файлом.
+Схема показывает текущие каталоги пиктограмм и иллюстрации Overview. Каталоги текстур, дополнительных иллюстраций, анимации и звука создаются только вместе с первым обоснованным и проверенным файлом.
 
 ~~~text
 assets/
 └── graphics/
     ├── icons/          # current: original SVG icon set
-    ├── textures/       # future, when justified
-    └── illustrations/  # future, when justified
+    ├── illustrations/  # current: Overview welcome illustration
+    └── textures/       # future, when justified
 
 # Future categories, not created:
 # assets/motion/

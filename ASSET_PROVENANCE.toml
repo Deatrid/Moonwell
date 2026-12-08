@@ -245,3 +245,18 @@ purpose = "Move or expand to the right."
 origin = "created-internally"
 status = "approved"
 notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-illustration-overview-welcome"
+path = "assets/graphics/illustrations/overview-welcome.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "A visual anchor for the Overview welcome area that reinforces Moonwell's calm natural identity without conveying essential information."
+origin = "created-internally"
+status = "approved"
+notes = "Original AI-assisted SVG artwork drafted specifically for Moonwell; no third-party assets, external resources, or embedded raster images; see docs/MEDIA_STYLE.md."

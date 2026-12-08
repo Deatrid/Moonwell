@@ -119,12 +119,8 @@ nav { display: grid; gap: 5px; }
 h1, h2, p { margin-top: 0; }
 h1 { margin-bottom: 7px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 4vw, 43px); font-weight: 400; letter-spacing: -.035em; line-height: 1.2; }
 .welcome-copy { max-width: 540px; margin: 0; color: #526254; font-size: 15px; }
-.welcome-orbit { position: absolute; top: -80px; right: 8%; width: 310px; height: 310px; border: 1px solid rgba(102, 126, 103, .19); border-radius: 50%; pointer-events: none; }
-.welcome-orbit:before, .welcome-orbit:after { position: absolute; content: ""; border: 1px solid rgba(102, 126, 103, .16); border-radius: 50%; }
-.welcome-orbit:before { inset: 27px; }
-.welcome-orbit:after { inset: 57px; }
-.welcome-orbit span { position: absolute; top: 71px; left: 65px; width: 14px; height: 14px; border-radius: 50%; background: #9bad91; }
-.welcome-orbit i { position: absolute; right: 57px; bottom: 64px; width: 9px; height: 9px; border-radius: 50%; background: #c7b58f; }
+.welcome-copy-block { position: relative; z-index: 1; max-width: 58%; }
+.welcome-illustration { position: absolute; top: 50%; right: 3%; display: block; width: min(36%, 340px); max-height: 180px; height: auto; transform: translateY(-50%); pointer-events: none; }
 .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
 .summary-card, .panel { border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
 .summary-card { min-height: 132px; padding: 17px 19px; }
@@ -207,13 +203,17 @@ h2 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 400; 
   .demo-note { max-width: 128px; font-size: 9px; }
   .language-button { min-height: 38px; padding: 0 10px; }
   .welcome { min-height: 174px; margin-top: 18px; padding: 26px 22px; }
-  .welcome-orbit { right: -180px; opacity: .7; }
+  .welcome-illustration { right: 2%; width: min(33%, 220px); opacity: .82; }
   .summary-grid { grid-template-columns: 1fr; gap: 9px; }
   .summary-card:last-child { grid-column: auto; }
   .summary-card { min-height: 108px; padding: 13px 16px; }
   .metric { font-size: 27px; }
   .panel { padding: 18px 15px; }
   .footer { flex-direction: column; }
+}
+@media (max-width: 520px) {
+  .welcome-copy-block { max-width: 100%; }
+  .welcome-illustration { display: none; }
 }
 @media (max-width: 420px) {
   .topbar { flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 13px 0; }

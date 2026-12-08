@@ -5,15 +5,15 @@ SPDX-License-Identifier: GPL-3.0-only
 
 # Moonwell Media Style Guide
 
-**Status:** Normative specification for the first original iconography edition  
+**Status:** Normative specification for the first original iconography edition and the first Overview illustration  
 **Authoritative edition:** Russian  
 **Russian edition:** [Визуальная спецификация медиа Moonwell](../MEDIA_STYLE.md)
 
 ## 1. Purpose and scope
 
-This document defines the visual contract for Moonwell's first original icon set. It refines the [Media System](MEDIA_SYSTEM.md) requirements but does not declare a component library, stable API, final palette, or completed visual system.
+This document defines the visual contract for Moonwell's first original icon set and first Overview vector illustration. It refines the [Media System](MEDIA_SYSTEM.md) requirements but does not declare a component library, stable API, final palette, or completed visual system.
 
-The first edition contains 16 standalone SVG files under `assets/graphics/icons/`. They support navigation across Moonwell's five concept areas and represent common interface actions and states.
+The first iconography edition contains 16 standalone SVG files under `assets/graphics/icons/`. They support navigation across Moonwell's five concept areas and represent common interface actions and states. The first original illustration, `assets/graphics/illustrations/overview-welcome.svg`, is also included for the Overview welcome area.
 
 ## 2. Artistic direction
 
@@ -75,10 +75,26 @@ An icon inherits color from its surrounding element. Usage size may differ from 
 
 ## 6. Provenance and validation
 
-All 16 files are original Moonwell materials and carry embedded SPDX notices `2026 Deatrid` and `GPL-3.0-only`. Each file has an individual schema version 3 record in `ASSET_PROVENANCE.toml`. No third-party icons, fonts, or graphic dependencies are used.
+All 16 icons and the Overview illustration are original Moonwell materials and carry embedded SPDX notices `2026 Deatrid` and `GPL-3.0-only`. Each file has an individual schema version 3 record in `ASSET_PROVENANCE.toml`. No third-party icons, fonts, or graphic dependencies are used.
 
-Automated tests check the set, XML structure, dimensions, viewBox, color model, SPDX headers, absence of external references, and registry consistency. These checks do not replace manual visual review at different scales and on different backgrounds.
+Automated icon tests check set membership, XML structure, dimensions, viewBox, color model, SPDX headers, absence of external references, and registry consistency. The illustration tests check XML, dimensions, viewBox, SPDX notices, absence of external or active content, and provenance consistency. These checks do not replace manual visual review at different scales, on different backgrounds, and across welcome-area widths.
 
-## 7. Deferred categories
+## 7. First Overview illustration
 
-This edition does not add textures, illustrations, standalone animation files, or sound effects. Their inclusion requires a concrete use case, a separate specification, quality criteria, and provenance records. Empty directories are not created.
+| Property | Contract |
+| --- | --- |
+| File | `overview-welcome.svg` |
+| Category | `illustration` |
+| Format and canvas | SVG, 400 × 240; `viewBox="0 0 400 240"` |
+| Background | Transparent; the scene contains its own flat color areas |
+| Purpose | A visual anchor for the Overview welcome area and support for Moonwell's calm natural identity |
+| Use | To the right of welcome text; responsive sizing without clipping or text overlap |
+| Accessibility | Decorative image beside complete text; `alt=""` and `aria-hidden="true"` |
+
+The original composition depicts moonlight, water, and a stone well. It uses restrained natural hues, clear geometric forms, and limited detail. The illustration does not convey essential data, replace text, establish the interface's final palette, or copy recognizable symbols or compositions from third-party works.
+
+The SVG contains no text, scripts, animation, filters, masks, embedded raster images, external links, or network dependencies. Its size and placement are evaluated inside the actual Overview welcome area; XML and registry checks do not replace manual visual inspection at different viewport widths.
+
+## 8. Deferred categories
+
+Textures, additional illustrations, standalone animation files, and sound effects are not added yet. Their inclusion requires a concrete use case, a separate specification, quality criteria, and provenance records. Empty directories are not created.

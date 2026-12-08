@@ -25,8 +25,10 @@ Moonwell/
 ├── .gitignore
 ├── assets/
 │   └── graphics/
-│       └── icons/
-│           └── *.svg
+│       ├── icons/
+│       │   └── *.svg
+│       └── illustrations/
+│           └── overview-welcome.svg
 ├── docs/
 │   ├── *.md
 │   └── en-US/
@@ -63,14 +65,14 @@ This layout describes the current foundation. It does not imply that a component
 
 ## 4. Target media layout
 
-The layout shows the current icon directory and permitted future areas. Texture, illustration, motion, and audio directories are created only with the first reviewed file.
+The layout shows the current icon and Overview illustration directories. Texture, additional illustration, motion, and audio directories are created only with the first justified and reviewed file.
 
 ~~~text
 assets/
 └── graphics/
     ├── icons/          # current: original SVG icon set
-    ├── textures/       # future, when justified
-    └── illustrations/  # future, when justified
+    ├── illustrations/  # current: Overview welcome illustration
+    └── textures/       # future, when justified
 
 # Future categories, not created:
 # assets/motion/
