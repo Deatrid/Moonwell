@@ -101,25 +101,34 @@ class MediaAssetTests(unittest.TestCase):
         contents = [path.read_bytes() for path in ASSET_ROOT.glob("*.svg")]
         self.assertEqual(len(contents), len(set(contents)), "Duplicate SVG assets found")
 
-    def test_overview_and_gallery_use_only_local_registered_icons(self) -> None:
-        registered = {f"{name}.svg" for name in EXPECTED_ICONS}
+    def test_overview_and_gallery_use_only_local_registered_media(self) -> None:
+        registered = {record["path"] for record in self.records}
+        registered_icons = {
+            record["path"] for record in self.records if record["category"] == "icon"
+        }
         for page in (OVERVIEW, GALLERY):
             parser = ImageSourceParser()
             parser.feed(page.read_text(encoding="utf-8"))
             parser.close()
-            self.assertTrue(parser.sources, f"No icon resources found in {page}")
+            self.assertTrue(parser.sources, f"No media resources found in {page}")
             for source in parser.sources:
                 parsed = urlsplit(source)
                 self.assertFalse(parsed.scheme or parsed.netloc, f"External resource: {source}")
                 resolved = (page.parent / parsed.path).resolve()
                 self.assertTrue(resolved.is_relative_to(ROOT.resolve()), f"Path escapes repository: {source}")
                 self.assertTrue(resolved.is_file(), f"Missing image resource: {source}")
-                self.assertIn(resolved.name, registered, f"Unregistered icon referenced: {source}")
+                relative = resolved.relative_to(ROOT.resolve()).as_posix()
+                self.assertIn(relative, registered, f"Unregistered media referenced: {source}")
 
         gallery_parser = ImageSourceParser()
         gallery_parser.feed(GALLERY.read_text(encoding="utf-8"))
         gallery_parser.close()
-        self.assertEqual({Path(source).name for source in gallery_parser.sources}, registered)
+        gallery_icons = {
+            (GALLERY.parent / urlsplit(source).path).resolve().relative_to(ROOT.resolve()).as_posix()
+            for source in gallery_parser.sources
+            if "/icons/" in urlsplit(source).path
+        }
+        self.assertEqual(gallery_icons, registered_icons)
 
 
 if __name__ == "__main__":
