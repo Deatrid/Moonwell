@@ -196,13 +196,16 @@ class IllustrationTests(unittest.TestCase):
         shaft_points = path_coordinate_pairs(elements["well-shaft"].attrib["d"])
         shaft_x, shaft_y = zip(*shaft_points)
         shaft_height = max(shaft_y) - min(shaft_y)
+        well_total_height = 217 - 75
         shaft_top_width = 336 - 222
         shaft_base_width = 322 - 236
 
         self.assertGreaterEqual(crown_width, 100)
         self.assertLessEqual(crown_width, 115)
-        self.assertGreater(tree_height, shaft_height)
-        self.assertLess(tree_height, shaft_height * 1.2)
+        self.assertGreater(tree_height, well_total_height)
+        self.assertLess(tree_height, well_total_height * 1.2)
+        self.assertGreater(shaft_height, 55)
+        self.assertLess(shaft_height, 70)
         self.assertGreater(shaft_top_width, shaft_base_width)
         self.assertGreater(shaft_top_width / shaft_base_width, 1.2)
         self.assertLess(shaft_top_width / shaft_base_width, 1.4)
