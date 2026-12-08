@@ -302,11 +302,11 @@ class MarkdownTests(unittest.TestCase):
             root = Path(directory)
             (root / "docs/en-US").mkdir(parents=True)
             (root / "docs/GUIDE.md").write_text(
-                "# Руководство\\n\\n**Английская редакция:** [English](en-US/GUIDE.md)\\n",
+                "# Руководство\n\n**Английская редакция:** [English](en-US/GUIDE.md)\n",
                 encoding="utf-8",
             )
             (root / "docs/en-US/GUIDE.md").write_text(
-                "# Guide\\n\\n**Russian edition:** [Русская версия](../GUIDE.md)\\n",
+                "# Guide\n\n**Russian edition:** [Русская версия](../GUIDE.md)\n",
                 encoding="utf-8",
             )
             check_project.check_document_language_routing(
@@ -320,11 +320,11 @@ class MarkdownTests(unittest.TestCase):
             root = Path(directory)
             (root / "docs/en-US").mkdir(parents=True)
             (root / "docs/GUIDE.md").write_text(
-                "# Руководство\\n\\nСм. [English edition](en-US/GUIDE.md).\\n",
+                "# Руководство\n\nСм. [English edition](en-US/GUIDE.md).\n",
                 encoding="utf-8",
             )
             (root / "docs/en-US/GUIDE.md").write_text(
-                "# Guide\\n\\nSee [Russian edition](../GUIDE.md).\\n",
+                "# Guide\n\nSee [Russian edition](../GUIDE.md).\n",
                 encoding="utf-8",
             )
             check_project.check_document_language_routing(
@@ -342,11 +342,11 @@ class MarkdownTests(unittest.TestCase):
             root = Path(directory)
             (root / "docs/en-US").mkdir(parents=True)
             (root / "docs/GUIDE.md").write_text(
-                "# Руководство\\n\\n**См. также:** [English](en-US/GUIDE.md)\\n",
+                "# Руководство\n\n**См. также:** [English](en-US/GUIDE.md)\n",
                 encoding="utf-8",
             )
             (root / "docs/en-US/GUIDE.md").write_text(
-                "# Guide\\n\\n**See also:** [Russian](../GUIDE.md)\\n",
+                "# Guide\n\n**See also:** [Russian](../GUIDE.md)\n",
                 encoding="utf-8",
             )
             check_project.check_document_language_routing(
