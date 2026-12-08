@@ -4,33 +4,31 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
 <g id="tree-layer">
-  <!-- A soft contact shadow anchors the tree to the same sloping ground plane. -->
-  <ellipse id="tree-shadow" cx="101" cy="202" rx="31" ry="5.2" fill="#60765f" opacity=".2"/>
-  <!-- Trunk and branches are one branching structure; the crown overlaps their tips. -->
-  <path id="tree-trunk" d="M91 202C96 185 99 168 97 151C96 137 88 125 79 114L84 108C97 120 103 134 105 146C111 130 122 116 136 105L141 111C127 125 117 141 113 157C111 174 116 191 122 203C111 200 100 200 91 202Z" fill="#776b53" stroke="#655c49" stroke-width="1.1" stroke-linejoin="round"/>
-  <g id="tree-branches" fill="none" stroke="#695f49" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M99 160C88 146 77 137 64 130"/>
-    <path d="M104 150C114 133 125 120 140 111"/>
-    <path d="M103 145C100 129 101 115 107 101"/>
-    <path d="M110 167C123 155 135 150 148 148"/>
+  <ellipse id="tree-shadow" cx="101" cy="207" rx="34" ry="3.6" fill="#4d5849" opacity=".18"/>
+  <!-- Tapered trunk and structural limbs remain legible between foliage masses. -->
+  <path id="tree-trunk" d="M91 209C97 192 100 174 99 158C98 144 88 130 75 119C87 125 99 137 104 151C109 133 122 116 139 102C126 119 116 139 113 156C111 175 116 194 123 208C112 204 101 204 91 209Z" fill="#665b49"/>
+  <g id="tree-branches" fill="none" stroke="#645a48" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 160C89 146 76 134 62 126C57 123 54 119 52 114"/>
+    <path d="M104 151C113 134 127 119 143 108C149 104 153 98 154 92"/>
+    <path d="M103 143C100 128 100 114 105 99"/>
+    <path d="M110 169C123 155 138 146 154 143C160 142 164 139 167 134"/>
+    <path d="M97 177C87 165 78 160 66 158"/>
   </g>
-  <path d="M102 174C101 184 101 193 103 200M94 190L84 199M112 190L121 199" fill="none" stroke="#a18e6b" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-  <!-- The outer contour is a single connected crown with an uneven, natural silhouette. -->
-  <path id="tree-crown" d="M53 130C46 123 47 112 56 105C50 96 55 85 66 81C66 69 77 62 88 66C94 55 108 54 116 63C128 58 140 65 141 77C153 82 157 94 150 104C157 114 152 126 140 131C135 142 122 146 111 139C101 148 87 145 81 136C69 143 57 139 53 130Z" fill="#81967b" stroke="#637a65" stroke-width="1.5" stroke-linejoin="round"/>
-  <!-- Broad foliage planes describe volume without turning the crown into separate bubbles. -->
+  <path d="M100 174C99 188 100 198 102 205M94 192C87 199 82 203 76 207M112 191C118 198 123 202 129 206" fill="none" stroke="#a18e6d" stroke-width="1.05" stroke-linecap="round" opacity=".52"/>
+  <!-- Irregular crown silhouette: broad and wind-shaped, not a chain of round lobes. -->
+  <path id="tree-crown" d="M49 137C44 130 47 120 55 114C51 104 57 94 68 90C67 80 76 72 87 74C94 63 106 61 116 68C127 63 139 69 142 80C153 83 158 93 153 103C161 112 157 124 147 130C146 140 134 146 123 141C114 149 101 146 94 139C82 146 67 145 60 138C55 140 51 139 49 137Z" fill="#67745e"/>
   <g id="foliage-planes">
-    <path d="M58 109C58 97 68 89 80 91C89 82 103 85 108 96C105 107 95 114 83 111C73 118 62 117 58 109Z" fill="#91a687"/>
-    <path d="M87 78C95 67 109 67 117 76C129 72 139 81 137 92C130 101 118 102 109 95C98 98 88 90 87 78Z" fill="#9daf8e"/>
-    <path d="M111 112C119 101 134 100 143 108C148 118 140 129 129 130C119 135 108 125 111 112Z" fill="#738c72"/>
-    <path d="M69 126C75 116 88 115 96 122C105 120 112 130 107 138C97 145 83 140 80 134C73 136 68 132 69 126Z" fill="#8ca181"/>
+    <path d="M53 118C59 104 70 96 83 98C90 88 102 86 111 94C108 105 98 113 85 114C74 123 62 125 53 118Z" fill="#7f896d"/>
+    <path d="M87 82C96 70 108 69 117 77C128 72 139 80 139 91C131 100 119 101 109 94C99 100 89 93 87 82Z" fill="#89927a"/>
+    <path d="M111 119C120 105 134 101 145 109C151 119 143 131 132 133C123 138 112 131 111 119Z" fill="#596b55"/>
+    <path d="M64 133C72 121 84 119 94 125C103 121 112 128 110 138C99 145 85 142 78 137C72 140 66 138 64 133Z" fill="#738066"/>
   </g>
-  <g id="foliage-highlights" fill="none" stroke="#b4c1a2" stroke-width="1.35" stroke-linecap="round" opacity=".82">
-    <path d="M65 99C72 91 80 89 88 91"/>
-    <path d="M96 73C103 68 111 70 116 75"/>
-    <path d="M122 87C129 84 135 88 137 93"/>
-    <path d="M83 129C90 125 97 127 101 132"/>
+  <g id="foliage-highlights" fill="none" stroke="#aab094" stroke-width="1" stroke-linecap="round" opacity=".72">
+    <path d="M65 103C73 96 81 94 88 95"/>
+    <path d="M98 77C105 73 112 75 117 79"/>
+    <path d="M126 88C133 85 139 89 141 94"/>
+    <path d="M81 131C88 126 96 127 101 131"/>
   </g>
-  <!-- The root flare merges into the ground rather than ending at a floating point. -->
-  <path id="tree-root-contact" d="M91 202C84 204 77 205 71 209M109 202C117 204 123 206 129 210" fill="none" stroke="#776b53" stroke-width="2.2" stroke-linecap="round"/>
+  <path id="tree-root-contact" d="M92 207C85 209 79 210 73 212M109 207C117 208 123 210 129 213" fill="none" stroke="#665b49" stroke-width="1.8" stroke-linecap="round"/>
 </g>
 </svg>
