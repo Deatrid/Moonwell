@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+"""Regression tests for the first original Moonwell vector illustration."""
+
+from __future__ import annotations
+
+import tomllib
+import unittest
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSET = ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome.svg"
+REGISTRY = ROOT / "ASSET_PROVENANCE.toml"
+OVERVIEW = ROOT / "examples" / "overview" / "index.html"
+GALLERY = ROOT / "examples" / "media" / "index.html"
+SVG_NAMESPACE = "{http://www.w3.org/2000/svg}"
+ASSET_PATH = "assets/graphics/illustrations/overview-welcome.svg"
+
+
+class ImageParser(HTMLParser):
+    """Collect image source and accessibility attributes."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.images: list[dict[str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "img":
+            self.images.append(dict(attrs))
+
+
+class IllustrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.records = tomllib.loads(REGISTRY.read_text(encoding="utf-8"))["assets"]
+
+    def test_illustration_has_one_approved_provenance_record(self) -> None:
+        matches = [record for record in self.records if record["path"] == ASSET_PATH]
+        self.assertEqual(len(matches), 1)
+        record = matches[0]
+        self.assertEqual(record["id"], "moonwell-illustration-overview-welcome")
+        self.assertEqual(record["kind"], "original")
+        self.assertEqual(record["media_type"], "vector-image")
+        self.assertEqual(record["category"], "illustration")
+        self.assertEqual(record["origin"], "created-internally")
+        self.assertEqual(record["status"], "approved")
+        self.assertEqual(record["copyright"], ["2026 Deatrid"])
+        self.assertTrue(ASSET.is_file())
+
+    def test_svg_structure_and_viewbox(self) -> None:
+        source = ASSET.read_text(encoding="utf-8")
+        root = ET.fromstring(source)
+        self.assertEqual(root.tag, f"{SVG_NAMESPACE}svg")
+        self.assertEqual(root.attrib.get("width"), "400")
+        self.assertEqual(root.attrib.get("height"), "240")
+        self.assertEqual(root.attrib.get("viewBox"), "0 0 400 240")
+        self.assertEqual(root.attrib.get("aria-hidden"), "true")
+        self.assertEqual(root.attrib.get("focusable"), "false")
+        self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
+        self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
+
+    def test_svg_has_no_external_or_active_content(self) -> None:
+        forbidden = {
+            "script", "foreignObject", "image", "use", "animate",
+            "animateMotion", "animateTransform", "set",
+        }
+        root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
+        for element in root.iter():
+            local_name = element.tag.rsplit("}", 1)[-1]
+            self.assertNotIn(local_name, forbidden)
+            for attribute, value in element.attrib.items():
+                self.assertNotIn(
+                    attribute.lower(),
+                    {"href", "filter", "mask", "clip-path", "style"},
+                )
+                self.assertNotIn("url(", value.lower())
+
+    def test_overview_and_gallery_use_the_local_decorative_illustration(self) -> None:
+        for page in (OVERVIEW, GALLERY):
+            parser = ImageParser()
+            parser.feed(page.read_text(encoding="utf-8"))
+            parser.close()
+            matches = [
+                item for item in parser.images
+                if item.get("src", "").endswith("overview-welcome.svg")
+            ]
+            self.assertEqual(len(matches), 1, f"Expected one illustration reference in {page}")
+            image = matches[0]
+            self.assertEqual(image.get("alt"), "")
+            self.assertEqual(image.get("aria-hidden"), "true")
+            source = image["src"] or ""
+            parsed = urlsplit(source)
+            self.assertFalse(parsed.scheme or parsed.netloc)
+            resolved = (page.parent / parsed.path).resolve()
+            self.assertTrue(resolved.is_relative_to(ROOT.resolve()))
+            self.assertEqual(resolved, ASSET.resolve())
+
+
+if __name__ == "__main__":
+    unittest.main()
