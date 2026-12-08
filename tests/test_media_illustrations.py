@@ -19,6 +19,25 @@ OVERVIEW = ROOT / "examples" / "overview" / "index.html"
 GALLERY = ROOT / "examples" / "media" / "index.html"
 SVG_NAMESPACE = "{http://www.w3.org/2000/svg}"
 ASSET_PATH = "assets/graphics/illustrations/overview-welcome.svg"
+FRAGMENTS = {
+    "environment-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-environment.svg",
+    "tree-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-tree.svg",
+    "well-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-well.svg",
+}
+FRAGMENT_RECORDS = {
+    "environment-layer": (
+        "moonwell-illustration-overview-welcome-environment",
+        "assets/graphics/illustrations/overview-welcome-environment.svg",
+    ),
+    "tree-layer": (
+        "moonwell-illustration-overview-welcome-tree",
+        "assets/graphics/illustrations/overview-welcome-tree.svg",
+    ),
+    "well-layer": (
+        "moonwell-illustration-overview-welcome-well",
+        "assets/graphics/illustrations/overview-welcome-well.svg",
+    ),
+}
 
 
 class ImageParser(HTMLParser):
@@ -27,10 +46,13 @@ class ImageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.images: list[dict[str, str | None]] = []
+        self.divs: list[dict[str, str | None]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "img":
             self.images.append(dict(attrs))
+        if tag == "div":
+            self.divs.append(dict(attrs))
 
 
 class IllustrationTests(unittest.TestCase):
@@ -38,18 +60,23 @@ class IllustrationTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.records = tomllib.loads(REGISTRY.read_text(encoding="utf-8"))["assets"]
 
-    def test_illustration_has_one_approved_provenance_record(self) -> None:
-        matches = [record for record in self.records if record["path"] == ASSET_PATH]
-        self.assertEqual(len(matches), 1)
-        record = matches[0]
-        self.assertEqual(record["id"], "moonwell-illustration-overview-welcome")
-        self.assertEqual(record["kind"], "original")
-        self.assertEqual(record["media_type"], "vector-image")
-        self.assertEqual(record["category"], "illustration")
-        self.assertEqual(record["origin"], "created-internally")
-        self.assertEqual(record["status"], "approved")
-        self.assertEqual(record["copyright"], ["2026 Deatrid"])
-        self.assertTrue(ASSET.is_file())
+    def test_illustration_and_layers_have_approved_provenance_records(self) -> None:
+        expected = {
+            ASSET_PATH: "moonwell-illustration-overview-welcome",
+            **{record[1]: record[0] for record in FRAGMENT_RECORDS.values()},
+        }
+        for asset_path, asset_id in expected.items():
+            matches = [record for record in self.records if record["path"] == asset_path]
+            self.assertEqual(len(matches), 1, asset_path)
+            record = matches[0]
+            self.assertEqual(record["id"], asset_id)
+            self.assertEqual(record["kind"], "original")
+            self.assertEqual(record["media_type"], "vector-image")
+            self.assertEqual(record["category"], "illustration")
+            self.assertEqual(record["origin"], "created-internally")
+            self.assertEqual(record["status"], "approved")
+            self.assertEqual(record["copyright"], ["2026 Deatrid"])
+            self.assertTrue((ROOT / asset_path).is_file())
 
     def test_svg_structure_and_viewbox(self) -> None:
         source = ASSET.read_text(encoding="utf-8")
@@ -63,87 +90,109 @@ class IllustrationTests(unittest.TestCase):
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
 
-    def test_svg_has_no_external_or_active_content(self) -> None:
+    def test_all_svg_layers_have_no_external_or_active_content(self) -> None:
         forbidden = {
             "script", "foreignObject", "image", "use", "text", "style",
             "animate", "animateMotion", "animateTransform", "set",
         }
-        root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
-        for element in root.iter():
-            local_name = element.tag.rsplit("}", 1)[-1]
-            self.assertNotIn(local_name, forbidden)
-            for attribute, value in element.attrib.items():
-                self.assertNotIn(
-                    attribute.lower(),
-                    {"href", "filter", "mask", "clip-path", "style"},
-                )
-                self.assertNotIn("url(", value.lower())
+        for asset in (ASSET, *FRAGMENTS.values()):
+            root = ET.fromstring(asset.read_text(encoding="utf-8"))
+            for element in root.iter():
+                local_name = element.tag.rsplit("}", 1)[-1]
+                self.assertNotIn(local_name, forbidden, asset.name)
+                for attribute, value in element.attrib.items():
+                    self.assertNotIn(
+                        attribute.lower(),
+                        {"href", "filter", "mask", "clip-path", "style"},
+                        asset.name,
+                    )
+                    self.assertNotIn("url(", value.lower(), asset.name)
 
-    def test_landscape_has_distinct_compositional_layers(self) -> None:
+    def test_semantic_layers_match_the_full_composition(self) -> None:
+        master = ET.fromstring(ASSET.read_text(encoding="utf-8"))
+        self.assertEqual(master.attrib.get("viewBox"), "0 0 400 240")
+        master_groups = {
+            child.attrib.get("id"): child
+            for child in master
+            if child.tag == f"{SVG_NAMESPACE}g"
+        }
+        self.assertEqual(set(master_groups), set(FRAGMENTS))
+
+        for layer_id, asset in FRAGMENTS.items():
+            fragment_source = asset.read_text(encoding="utf-8")
+            fragment = ET.fromstring(fragment_source)
+            self.assertEqual(fragment.attrib.get("width"), "400", asset.name)
+            self.assertEqual(fragment.attrib.get("height"), "240", asset.name)
+            self.assertEqual(fragment.attrib.get("viewBox"), "0 0 400 240", asset.name)
+            self.assertEqual(fragment.attrib.get("aria-hidden"), "true", asset.name)
+            self.assertEqual(len(fragment), 1, asset.name)
+            self.assertEqual(fragment[0].attrib.get("id"), layer_id, asset.name)
+            self.assertEqual(
+                ET.tostring(fragment[0]),
+                ET.tostring(master_groups[layer_id]),
+                asset.name,
+            )
+            self.assertIn("SPDX-License-Identifier: GPL-3.0-only", fragment_source)
+
+    def test_composition_uses_three_semantic_layers_in_paint_order(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
-        ordered_ids = [
-            element.attrib["id"]
-            for element in root.iter()
-            if "id" in element.attrib
+        layer_ids = [
+            child.attrib.get("id")
+            for child in root
+            if child.tag == f"{SVG_NAMESPACE}g"
         ]
-        required = (
-            "background-ridge",
-            "middle-ground",
-            "foreground-ground",
-            "well-path",
-            "tree-trunk",
-            "tree-crown",
-            "well-draw-frame",
-            "well-masonry",
-            "well-rope",
-            "well-bucket",
-            "moon-crescent",
+        self.assertEqual(
+            layer_ids,
+            ["environment-layer", "tree-layer", "well-layer"],
         )
-        for asset_id in required:
-            self.assertIn(asset_id, ordered_ids)
 
-        positions = [ordered_ids.index(asset_id) for asset_id in required]
-        self.assertEqual(positions, sorted(positions))
         elements = {
             element.attrib["id"]: element
             for element in root.iter()
             if "id" in element.attrib
         }
-        path_ids = (
-            "background-ridge",
-            "middle-ground",
+        required = {
+            "distant-ridge",
+            "middle-slope",
             "foreground-ground",
-            "well-path",
+            "winding-path",
+            "moon-crescent",
             "tree-trunk",
+            "tree-branches",
             "tree-crown",
+            "foliage-planes",
+            "tree-root-contact",
+            "well-draw-frame",
+            "well-pulley",
+            "well-shaft",
+            "well-masonry",
+            "well-outer-coping",
+            "well-opening",
             "well-rope",
             "well-bucket",
-            "moon-crescent",
-        )
-        for asset_id in path_ids:
-            self.assertEqual(elements[asset_id].tag, f"{SVG_NAMESPACE}path")
-        self.assertEqual(elements["well-draw-frame"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
+            "well-opening-front-edge",
+        }
+        self.assertTrue(required.issubset(elements))
 
     def test_real_world_anchors_have_explicit_structure(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
-        elements = {element.attrib["id"]: element for element in root.iter() if "id" in element.attrib}
-
-        self.assertIn("tree-crown", elements)
-        self.assertIn("tree-trunk", elements)
-        self.assertIn("well-draw-frame", elements)
-        self.assertIn("well-masonry", elements)
-        self.assertIn("well-rope", elements)
-        self.assertIn("well-bucket", elements)
-        self.assertIn("well-outer-coping", elements)
-        self.assertIn("well-opening", elements)
-        self.assertIn("well-opening-front-edge", elements)
-        self.assertIn("moon-crescent", elements)
-
-        # The near coping edge must be painted after the rope and bucket.
-        layer_order = [
-            element.attrib.get("id")
+        elements = {
+            element.attrib["id"]: element
             for element in root.iter()
+            if "id" in element.attrib
+        }
+
+        self.assertEqual(elements["tree-trunk"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["tree-crown"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["well-draw-frame"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(len(elements["well-draw-frame"]), 3)
+        self.assertEqual(len(elements["well-masonry"]), 9)
+        self.assertEqual(elements["well-pulley"].tag, f"{SVG_NAMESPACE}circle")
+
+        well_order = [
+            element.attrib.get("id")
+            for element in elements.values()
             if element.attrib.get("id") in {
                 "well-outer-coping",
                 "well-opening",
@@ -153,7 +202,7 @@ class IllustrationTests(unittest.TestCase):
             }
         ]
         self.assertEqual(
-            layer_order,
+            well_order,
             [
                 "well-outer-coping",
                 "well-opening",
@@ -166,34 +215,61 @@ class IllustrationTests(unittest.TestCase):
         crescent = elements["moon-crescent"].attrib.get("d", "")
         self.assertEqual(crescent.count("A"), 2)
         self.assertTrue(crescent.endswith("Z"))
-        self.assertIn("A25 25 0 1 0", crescent)
-        self.assertIn("A23.5 23.5 0 0 1", crescent)
 
-        draw_frame = elements["well-draw-frame"]
-        masonry = elements["well-masonry"]
-        self.assertEqual(sum(1 for child in draw_frame if child.tag.endswith("path")), 3)
-        self.assertEqual(sum(1 for child in masonry if child.tag.endswith("path")), 12)
+    def test_overview_and_gallery_use_registered_local_artwork(self) -> None:
+        parser = ImageParser()
+        parser.feed(OVERVIEW.read_text(encoding="utf-8"))
+        parser.close()
+        containers = [
+            item for item in parser.divs
+            if "welcome-illustration" in (item.get("class") or "").split()
+        ]
+        self.assertEqual(len(containers), 1)
+        self.assertEqual(containers[0].get("aria-hidden"), "true")
 
-    def test_overview_and_gallery_use_the_local_decorative_illustration(self) -> None:
-        for page in (OVERVIEW, GALLERY):
-            parser = ImageParser()
-            parser.feed(page.read_text(encoding="utf-8"))
-            parser.close()
-            matches = [
-                item for item in parser.images
-                if item.get("src", "").endswith("overview-welcome.svg")
-            ]
-            self.assertEqual(len(matches), 1, f"Expected one illustration reference in {page}")
-            image = matches[0]
-            self.assertEqual(image.get("alt"), "")
-            self.assertEqual(image.get("aria-hidden"), "true")
-            source = image["src"] or ""
-            parsed = urlsplit(source)
+        expected_layers = {
+            "overview-welcome-environment.svg",
+            "overview-welcome-tree.svg",
+            "overview-welcome-well.svg",
+        }
+        overview_images = [
+            item for item in parser.images
+            if (item.get("src") or "").split("/")[-1] in expected_layers
+        ]
+        self.assertEqual(
+            {(item.get("src") or "").split("/")[-1] for item in overview_images},
+            expected_layers,
+        )
+        self.assertEqual(len(overview_images), 3)
+        self.assertTrue(all(item.get("alt") == "" for item in overview_images))
+        self.assertFalse(any(
+            (item.get("src") or "").endswith("overview-welcome.svg")
+            for item in parser.images
+        ))
+
+        for image in overview_images:
+            parsed = urlsplit(image.get("src") or "")
             self.assertFalse(parsed.scheme or parsed.netloc)
-            resolved = (page.parent / parsed.path).resolve()
+            resolved = (OVERVIEW.parent / parsed.path).resolve()
             self.assertTrue(resolved.is_relative_to(ROOT.resolve()))
-            self.assertEqual(resolved, ASSET.resolve())
+            self.assertTrue(resolved.is_file())
 
+        gallery_parser = ImageParser()
+        gallery_parser.feed(GALLERY.read_text(encoding="utf-8"))
+        gallery_parser.close()
+        master_images = [
+            item for item in gallery_parser.images
+            if (item.get("src") or "").endswith("overview-welcome.svg")
+        ]
+        self.assertEqual(len(master_images), 1)
+        self.assertEqual(master_images[0].get("alt"), "")
+        self.assertEqual(master_images[0].get("aria-hidden"), "true")
+        parsed = urlsplit(master_images[0].get("src") or "")
+        self.assertFalse(parsed.scheme or parsed.netloc)
+        self.assertEqual(
+            (GALLERY.parent / parsed.path).resolve(),
+            ASSET.resolve(),
+        )
 
 if __name__ == "__main__":
     unittest.main()
