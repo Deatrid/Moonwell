@@ -13,7 +13,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 This document defines Moonwell media categories and the rules for organizing, admitting, documenting, and evaluating media materials. It covers graphics, textures, illustrations, animation, and user-interface sound effects.
 
-The first edition includes 16 original SVG icons and the first original vector illustration for the Overview welcome area. The local gallery presents these materials by category. This does not introduce a component library, public API, empty directories, graphics pipeline, audio player, or technology dependencies.
+The first edition includes 16 original SVG icons and an original composition for the Overview welcome area. The composition is provided as one complete master image and three standalone SVG layers — environment, tree, and well — for independent responsive placement. The local gallery presents the complete composition, while the Overview prototype uses the coordinated layers. This does not introduce a component library, public API, graphics pipeline, or technology dependencies.
 
 The final palette, typography, component geometry, texture styles, illustrations for other scenarios, animation parameters, and sound characteristics are not established here. The first iconography and Overview illustration contracts are defined in a separate [Media Style Guide](MEDIA_STYLE.md); other categories will be specified when concrete use cases exist.
 
@@ -71,9 +71,11 @@ A texture is justified only when it does not interfere with reading, recognition
 
 Illustrations may be used in empty states, welcome and information areas, catalog sections, visual explanations, and demonstrations.
 
-Each illustration must have a defined purpose, placement, and expected contribution to understanding. Illustrations must not be added merely to fill empty space. The first illustration, `overview-welcome.svg`, is used in the Overview welcome area as a decorative visual anchor; it conveys no essential data and does not replace text.
+Each illustration must have a defined purpose, placement, and expected contribution to understanding. Illustrations must not be added merely to fill empty space. The master image, `overview-welcome.svg`, represents the complete Overview welcome composition; it is decorative, conveys no essential data, and does not replace text. The Overview prototype places the composition through three registered local layers: `overview-welcome-environment.svg`, `overview-welcome-tree.svg`, and `overview-welcome-well.svg`.
 
 Composition must follow the image's intent and genre. Spatial organization, viewpoint, primary focal point, visual balance, viewing direction, and the use of negative space must be deliberate. Foreground, middle, and background layers are used where they help establish an environment; still-life, object, and botanical illustrations use the supports, grouping, and structures appropriate to their subjects. Objects must relate to one another and to the scene rather than appearing as independent symbols. Details are included only when they serve an object, spatial, or compositional purpose.
+
+When one composition must adapt to different interface areas and sizes, it may be divided into semantically complete layers. Layers retain a shared `viewBox`, coordinate placement, and proportions; each file has an independent purpose, a transparent background where needed, and its own provenance record. Decomposition follows semantic and spatial object boundaries rather than arbitrary cropping. The complete composition remains available for holistic review. Layers may be independently scaled, hidden, or moved only within the scenario for which they were prepared. This is a technique for a specific composition, not a requirement to create universal fragment sets or a component library.
 
 When an illustration depicts real-world referents—such as celestial bodies, plants, architectural objects, tools, or natural materials—their silhouettes, structures, proportions, perspective, and connections must remain plausible. Simplify the graphic treatment, not the object's defining construction. Remove uncertain details or objects that cannot be represented accurately enough; prefer fewer convincing elements and a clear composition.
 
