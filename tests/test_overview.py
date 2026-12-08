@@ -174,6 +174,23 @@ class OverviewLocalizationTests(unittest.TestCase):
             self.js,
         )
 
+    def test_custom_validation_message_tracks_locale_switch(self) -> None:
+        self.assertIn('localeToggle.addEventListener("click", () => {', self.js)
+        handler = self.js.split(
+            'localeToggle.addEventListener("click", () => {',
+            1,
+        )[1].split("\n});", 1)[0]
+        self.assertRegex(
+            handler,
+            r"taskInput\.validity\.customError",
+            "The locale switch must detect an already active custom validation error",
+        )
+        self.assertRegex(
+            handler,
+            r"taskInput\.setCustomValidity\(currentStrings\(\)\.emptyTask\)",
+            "An active validation error must be refreshed in the selected locale",
+        )
+
     def test_task_form_allows_localized_custom_validation(self) -> None:
         match = re.search(r'<form\b[^>]*\bid="task-form"[^>]*>', self.html)
         self.assertIsNotNone(match, "Overview task form must exist")

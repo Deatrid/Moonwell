@@ -364,6 +364,9 @@ taskForm.addEventListener("submit", (event) => {
 localeToggle.addEventListener("click", () => {
   locale = locale === "ru" ? "en" : "ru";
   updateStaticTranslations();
+  if (taskInput.validity.customError) {
+    taskInput.setCustomValidity(currentStrings().emptyTask);
+  }
   updateCounters();
   updateDateAndTimes();
 });
