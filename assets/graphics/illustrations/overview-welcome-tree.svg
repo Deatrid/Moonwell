@@ -14,18 +14,18 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M99 176C90 166 82 161 71 158"/>
   </g>
   <path d="M101 175C100 189 101 199 103 206M96 194C89 201 84 205 79 208M114 193C119 199 124 203 129 207" fill="none" stroke="#a18e6d" stroke-width=".95" stroke-linecap="round" opacity=".5"/>
-  <!-- The canopy is asymmetrical and broken into natural masses around visible branches. -->
-  <path id="tree-crown" d="M51 135C46 130 48 123 54 118C49 112 53 105 60 101C56 95 61 88 69 86C66 79 72 73 80 75C83 67 91 64 98 69C104 61 113 62 118 69C126 65 135 69 136 77C145 77 151 83 148 91C157 95 157 104 150 110C157 117 153 126 145 129C148 137 140 143 132 139C125 147 116 144 110 139C101 146 91 141 87 136C78 142 68 139 65 133C58 138 53 137 51 135Z" fill="#65725b"/>
-  <g id="foliage-planes">
-    <path d="M54 116C61 103 72 96 84 99C91 89 102 87 110 95C107 106 97 114 85 115C74 124 62 124 54 116Z" fill="#7c876b"/>
-    <path d="M89 82C98 70 110 69 119 77C129 73 138 80 137 90C130 99 118 100 110 94C100 99 91 92 89 82Z" fill="#89917a"/>
-    <path d="M113 117C122 104 136 102 145 110C150 119 142 129 132 131C124 136 114 128 113 117Z" fill="#596a54"/>
-    <path d="M66 132C74 121 85 119 95 125C103 122 110 128 108 137C98 143 86 141 79 136C73 139 68 137 66 132Z" fill="#758167"/>
+  <g id="tree-crown">
+    <path id="crown-upper" d="M82 80C89 68 99 64 107 69C113 62 123 65 126 75C133 76 136 83 131 90C123 96 115 92 108 88C99 94 88 89 82 80Z" fill="#89917a"/>
+    <path id="crown-left" d="M49 118C44 110 50 100 59 97C60 88 68 83 77 87C84 80 94 84 97 93C94 103 86 109 77 110C70 120 57 124 49 118Z" fill="#65725b"/>
+    <path id="crown-centre" d="M82 113C87 100 98 94 108 99C116 91 127 95 130 104C127 114 119 121 108 118C100 126 88 123 82 113Z" fill="#7c876b"/>
+    <path id="crown-right" d="M120 114C127 101 140 98 149 107C158 109 160 118 153 126C145 132 136 125 130 128C122 125 117 120 120 114Z" fill="#596a54"/>
+    <path id="crown-lower" d="M66 135C74 122 87 119 97 126C105 120 116 125 119 135C113 145 101 147 92 141C82 147 71 143 66 135Z" fill="#758167"/>
   </g>
-  <g id="foliage-highlights" fill="none" stroke="#a8ae91" stroke-width=".8" stroke-linecap="round" opacity=".64">
-    <path d="M67 104C74 98 81 96 87 97"/>
-    <path d="M99 78C106 74 113 76 117 80"/>
-    <path d="M126 88C132 86 137 89 139 93"/>
+  <g id="foliage-planes" fill="none" stroke="#a8ae91" stroke-width=".8" stroke-linecap="round" opacity=".62">
+    <path d="M62 103C68 97 75 94 82 95"/>
+    <path d="M95 78C102 73 111 74 116 79"/>
+    <path d="M133 109C139 105 145 108 148 113"/>
+    <path d="M79 133C86 127 93 127 99 131"/>
   </g>
   <path id="tree-root-contact" d="M96 210C89 211 83 212 77 213M111 209C118 210 123 212 129 214" fill="none" stroke="#665b49" stroke-width="1.6" stroke-linecap="round"/>
 </g>
