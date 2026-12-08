@@ -11,7 +11,7 @@ SPDX-License-Identifier: GPL-3.0-only
   <path id="winding-path" d="M137 216C151 205 166 196 181 188C199 178 216 174 233 174Q240 175 243 180C226 185 209 192 194 201C178 211 168 218 163 224Q149 222 137 216Z" fill="#a9977d" opacity=".94"/>
   <path id="path-light-edge" d="M142 215C157 204 172 195 188 186C205 178 221 175 237 176" fill="none" stroke="#d8cbb4" stroke-width="1.15" stroke-linecap="round" opacity=".8"/>
   <path id="path-shadow-edge" d="M163 222C174 212 187 203 201 195C216 187 229 182 241 180" fill="none" stroke="#827966" stroke-width="1.05" stroke-linecap="round" opacity=".68"/>
-  <path id="moon-crescent" d="M339 29A21 21 0 1 0 339 71A17 17 0 0 1 339 29Z" fill="#d8c69b" opacity=".95"/>
+  <path id="moon-crescent" d="M346 32A20 20 0 1 0 346 68A20 20 0 0 1 346 32Z" fill="#d8c69b" opacity=".95"/>
   <g id="foreground-grasses" fill="none" stroke="#71806d" stroke-width="1.05" stroke-linecap="round" opacity=".82">
     <path d="M44 211C42 206 42 202 44 198M44 211C48 206 52 204 56 204M44 211C39 208 36 205 34 202"/>
     <path d="M354 209C353 204 354 200 357 197M354 209C359 205 363 203 367 203"/>
