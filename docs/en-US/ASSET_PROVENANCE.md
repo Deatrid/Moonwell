@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ## 1. Purpose
 
-This register records the provenance, purpose, type, category, and admission status of all distributed Moonwell media: icons, textures, illustrations, animation, and user-interface sound effects. It supplements the [SPDX Policy](../SPDX_POLICY.md): SPDX describes a file's license notices, while this register records its origin and admission. General requirements are defined in the [Media System](MEDIA_SYSTEM.md).
+This register records the provenance, purpose, type, category, and admission status of all distributed Moonwell media: icons, textures, illustrations, animation, and user-interface sound effects. It supplements the [SPDX Policy](SPDX_POLICY.md): SPDX describes a file's license notices, while this register records its origin and admission. General requirements are defined in the [Media System](MEDIA_SYSTEM.md).
 
 ## 2. Current state
 

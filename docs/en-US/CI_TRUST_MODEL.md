@@ -11,7 +11,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ## 1. Purpose
 
-This document defines the trust boundaries of GitHub Actions and local validation scripts in Moonwell. It supplements the [Validation Policy](../VALIDATION_POLICY.md) and does not replace manual review.
+This document defines the trust boundaries of GitHub Actions and local validation scripts in Moonwell. It supplements the [Validation Policy](VALIDATION_POLICY.md) and does not replace manual review.
 
 ## 2. Events and permissions
 
