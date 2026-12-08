@@ -109,8 +109,21 @@ class IllustrationTests(unittest.TestCase):
             for element in root.iter()
             if "id" in element.attrib
         }
-        for asset_id in required:
+        path_ids = (
+            "background-ridge",
+            "middle-ground",
+            "foreground-ground",
+            "well-path",
+            "tree-trunk",
+            "tree-crown",
+            "well-rope",
+            "well-bucket",
+            "moon-crescent",
+        )
+        for asset_id in path_ids:
             self.assertEqual(elements[asset_id].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["well-draw-frame"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
 
     def test_real_world_anchors_have_explicit_structure(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
