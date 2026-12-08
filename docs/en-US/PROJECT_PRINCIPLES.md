@@ -10,9 +10,9 @@ SPDX-License-Identifier: GPL-3.0-only
 - **Primary localization:** Russian.
 - **Russian edition:** [Русская версия](../PROJECT_PRINCIPLES.md).
 - **License for original materials:** GNU GPL version 3 only (`GPL-3.0-only`).
-- **Status:** Foundational normative document proposal; effective after adoption into `main`.
-- **Version:** 0.4.
-- **Date:** 2026-12-07.
+- **Status:** Adopted foundational normative document; in force on `main`.
+- **Version:** 0.5.
+- **Date:** 2026-12-08.
 
 > The Russian edition is the primary and authoritative text. The English edition is published as a separate file and must preserve the same meaning, requirements, and limitations.
 

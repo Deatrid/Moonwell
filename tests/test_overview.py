@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 HTML_PATH = ROOT / "examples" / "overview" / "index.html"
 JS_PATH = ROOT / "examples" / "overview" / "app.js"
+CSS_PATH = ROOT / "examples" / "overview" / "styles.css"
 
 
 def translation_keys(source: str, locale: str) -> set[str]:
@@ -51,12 +52,28 @@ class OverviewMarkupParser(HTMLParser):
             self.fragments.append((values.get("href") or "")[1:])
         if tag == "label" and values.get("for"):
             self.label_targets.append(values["for"])
-        if tag == "link" and "stylesheet" in (values.get("rel") or "").split():
-            self.local_resources.append(values.get("href") or "")
+        if tag == "link" and values.get("href"):
+            self.local_resources.append(values["href"] or "")
+        resource_attributes = {
+            "audio": ("src",),
+            "embed": ("src",),
+            "iframe": ("src",),
+            "img": ("src",),
+            "object": ("data",),
+            "source": ("src",),
+            "track": ("src",),
+            "video": ("src", "poster"),
+        }
+        for attribute in resource_attributes.get(tag, ()):
+            if values.get(attribute):
+                self.local_resources.append(values[attribute] or "")
         if tag == "script" and values.get("src"):
             self.local_resources.append(values["src"] or "")
             if "defer" not in values:
                 self.scripts_without_defer.append(values["src"] or "")
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
 
 
 class OverviewLocalizationTests(unittest.TestCase):
@@ -64,12 +81,14 @@ class OverviewLocalizationTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.html = HTML_PATH.read_text(encoding="utf-8")
         cls.js = JS_PATH.read_text(encoding="utf-8")
+        cls.css = CSS_PATH.read_text(encoding="utf-8")
         cls.html_keys = set(
             re.findall(
-                r'data-i18n(?:-[a-z]+)?="([A-Za-z0-9_-]+)"',
+                r'(?:data-i18n(?:-[a-z]+)?|data-event)="([A-Za-z0-9_-]+)"',
                 cls.html,
             )
         )
+        cls.html_keys.update(re.findall(r'addActivity\("([A-Za-z0-9_-]+)"', cls.js))
 
     def test_html_ids_labels_and_fragment_links_are_consistent(self) -> None:
         parser = OverviewMarkupParser()
@@ -90,7 +109,7 @@ class OverviewLocalizationTests(unittest.TestCase):
         parser.feed(self.html)
         parser.close()
 
-        self.assertTrue(parser.local_resources, "The prototype must declare its local CSS and JavaScript")
+        self.assertTrue(parser.local_resources, "The prototype must declare its local resources")
         self.assertEqual(parser.scripts_without_defer, [], "Prototype scripts must not block HTML parsing")
         for resource in parser.local_resources:
             parsed = urlsplit(resource)
@@ -99,6 +118,39 @@ class OverviewLocalizationTests(unittest.TestCase):
                 (HTML_PATH.parent / parsed.path).is_file(),
                 f"Missing local prototype resource: {resource}",
             )
+
+        css_resources = [
+            match.group(1).strip().strip("'\\\"")
+            for match in re.finditer(r"url\((.*?)\)", self.css, flags=re.IGNORECASE)
+        ]
+        css_resources.extend(
+            match.group(1)
+            for match in re.finditer(
+                r"@import\s+(?:url\()?\s*['\"]([^'\"]+)",
+                self.css,
+                flags=re.IGNORECASE,
+            )
+        )
+        for resource in css_resources:
+            parsed = urlsplit(resource)
+            self.assertFalse(parsed.scheme or parsed.netloc, f"External CSS resource: {resource}")
+            self.assertTrue(
+                (CSS_PATH.parent / parsed.path).is_file(),
+                f"Missing local CSS resource: {resource}",
+            )
+
+    def test_prototype_does_not_use_obvious_network_apis(self) -> None:
+        forbidden_patterns = (
+            r"\bfetch\s*\(",
+            r"\bXMLHttpRequest\b",
+            r"\bWebSocket\b",
+            r"\bEventSource\b",
+            r"\bnavigator\.sendBeacon\b",
+            r"\bimport\s*\(",
+        )
+        for pattern in forbidden_patterns:
+            with self.subTest(pattern=pattern):
+                self.assertNotRegex(self.js, pattern)
 
     def test_document_has_language_and_mobile_viewport_metadata(self) -> None:
         parser = OverviewMarkupParser()

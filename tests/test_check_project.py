@@ -481,6 +481,44 @@ class MarkdownTests(unittest.TestCase):
             )
             self.assertTrue(any("Russian landing page must link to Russian documentation" in item for item in check_project.ERRORS))
 
+    def test_readme_routing_normalizes_relative_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs/en-US").mkdir(parents=True)
+            (root / "docs/GUIDE.md").write_text("# Руководство\n", encoding="utf-8")
+            (root / "docs/en-US/GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                "[![English](https://example.org/badge.svg)](./README.en-US.md)\n\n"
+                "[Wrong edition](./docs/../docs/en-US/GUIDE.md)\n",
+                encoding="utf-8",
+            )
+            (root / "README.en-US.md").write_text(
+                "[![Русский](https://example.org/badge.svg)](./README.md)\n\n"
+                "[Guide](./docs/en-US/GUIDE.md)\n",
+                encoding="utf-8",
+            )
+            check_project.check_markdown(
+                ["README.md", "README.en-US.md", "docs/GUIDE.md", "docs/en-US/GUIDE.md"],
+                root,
+                (),
+            )
+            routing_errors = [
+                item for item in check_project.ERRORS
+                if "landing page must link to" in item
+            ]
+            self.assertEqual(len(routing_errors), 1, check_project.ERRORS)
+            self.assertIn("Russian landing page must link to Russian documentation", routing_errors[0])
+
+    def test_missing_local_image_target_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "notes.md").write_text("![missing diagram](missing.png)\n", encoding="utf-8")
+            check_project.check_markdown(["notes.md"], root, ())
+            self.assertTrue(
+                any("local link target does not exist" in item for item in check_project.ERRORS),
+                check_project.ERRORS,
+            )
+
     def test_missing_local_link_fails(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

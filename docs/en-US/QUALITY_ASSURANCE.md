@@ -68,7 +68,7 @@ The following manual checks apply to `examples/overview/` before the prototype i
 - operate every interactive element with the keyboard and verify visible focus and the skip-navigation link;
 - add a task, check and uncheck it, and verify that active, completed, and total counters are all derived from the same list, alongside activity-feed entries and live-region announcements;
 - switch between Russian and English and verify that labels, the date, input errors, events, and announcements change without reloading;
-- check long English strings, text scaling, and the system reduced-motion preference;
+- check long strings in both localizations, text scaling, and the system reduced-motion preference;
 - confirm that the demonstration requests no external resources and stores no data outside the page.
 
 The repository CI currently validates source metadata and structure but does not run browser tests. Until these checks are actually performed, their status is NOT RUN, not PASS.
