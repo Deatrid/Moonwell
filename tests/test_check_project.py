@@ -306,7 +306,7 @@ class MarkdownTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (root / "docs/en-US/GUIDE.md").write_text(
-                "# Guide\n\n**Russian edition:** [Русская версия](../GUIDE.md)\n",
+                "# Guide\n\n**English edition:** [Русская версия](../GUIDE.md)\n",
                 encoding="utf-8",
             )
             check_project.check_document_language_routing(
