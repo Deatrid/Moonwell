@@ -27,6 +27,45 @@ def translation_keys(source: str, locale: str) -> set[str]:
     return set(re.findall(r"(?m)^    ([A-Za-z_$][\w$]*):", match.group(1)))
 
 
+def relative_luminance(hex_color: str) -> float:
+    """Return WCAG relative luminance for a six-digit sRGB hex color."""
+    value = hex_color.lstrip("#")
+    if len(value) != 6:
+        raise ValueError(f"Expected six-digit RGB color, received {hex_color!r}")
+    channels = [int(value[index:index + 2], 16) / 255 for index in (0, 2, 4)]
+    linear = [
+        channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4
+        for channel in channels
+    ]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast_ratio(first: str, second: str) -> float:
+    """Return the WCAG contrast ratio between two sRGB hex colors."""
+    lighter, darker = sorted(
+        (relative_luminance(first), relative_luminance(second)),
+        reverse=True,
+    )
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def css_rule_property(css: str, selector: str, property_name: str) -> str:
+    """Extract a simple declaration from one exact CSS selector rule."""
+    match = re.search(rf"{re.escape(selector)}\\s*\\{{([^{{}}]*)\\}}", css)
+    if match is None:
+        raise AssertionError(f"Missing CSS rule for {selector!r}")
+    declaration = re.search(
+        rf"(?:^|;)\\s*{re.escape(property_name)}\\s*:\\s*([^;]+)",
+        match.group(1),
+    )
+    if declaration is None:
+        raise AssertionError(f"Missing {property_name!r} in CSS rule {selector!r}")
+    color = re.search(r"#[0-9a-fA-F]{6}", declaration.group(1))
+    if color is None:
+        raise AssertionError(f"No six-digit color in {property_name!r} for {selector!r}")
+    return color.group(0)
+
+
 class OverviewMarkupParser(HTMLParser):
     """Collect structural references needed for basic static HTML checks."""
 
@@ -151,6 +190,36 @@ class OverviewLocalizationTests(unittest.TestCase):
         for pattern in forbidden_patterns:
             with self.subTest(pattern=pattern):
                 self.assertNotRegex(self.js, pattern)
+
+    def test_essential_control_boundaries_and_focus_have_nontext_contrast(self) -> None:
+        white_surface = "#fffefa"
+        page_background = "#f5f6f1"
+        active_navigation = "#eaf0e7"
+
+        input_border = css_rule_property(self.css, ".add-task input", "border")
+        checkbox_border = css_rule_property(self.css, ".task-check", "border")
+        language_border = css_rule_property(self.css, ".language-button", "border")
+        focus_outline = css_rule_property(
+            self.css,
+            "button:focus-visible, a:focus-visible, input:focus-visible",
+            "outline",
+        )
+
+        checks = {
+            "task input boundary": (input_border, "#ffffff"),
+            "empty checkbox boundary": (checkbox_border, white_surface),
+            "language button boundary": (language_border, white_surface),
+            "focus indicator on white": (focus_outline, "#ffffff"),
+            "focus indicator on active navigation": (focus_outline, active_navigation),
+            "focus indicator on page background": (focus_outline, page_background),
+        }
+        for label, (foreground, background) in checks.items():
+            with self.subTest(control=label):
+                self.assertGreaterEqual(
+                    contrast_ratio(foreground, background),
+                    3.0,
+                    f"{label} contrast is {contrast_ratio(foreground, background):.2f}:1",
+                )
 
     def test_document_has_language_and_mobile_viewport_metadata(self) -> None:
         parser = OverviewMarkupParser()
