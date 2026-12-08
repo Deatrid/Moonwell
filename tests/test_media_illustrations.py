@@ -218,9 +218,9 @@ class IllustrationTests(unittest.TestCase):
         shaft_points = path_coordinate_pairs(elements["well-shaft"].attrib["d"])
         shaft_x, shaft_y = zip(*shaft_points)
         shaft_height = max(shaft_y) - min(shaft_y)
-        well_total_height = 217 - 75
-        shaft_top_width = 336 - 222
-        shaft_base_width = 322 - 236
+        well_total_height = 205 - 97
+        shaft_top_width = 310 - 254
+        shaft_base_width = 302 - 263
 
         self.assertGreaterEqual(crown_width, 100)
         self.assertLessEqual(crown_width, 115)
