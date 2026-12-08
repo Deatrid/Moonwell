@@ -79,6 +79,26 @@ class IllustrationTests(unittest.TestCase):
                 )
                 self.assertNotIn("url(", value.lower())
 
+    def test_real_world_anchors_have_explicit_structure(self) -> None:
+        root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
+        elements = {element.attrib["id"]: element for element in root.iter() if "id" in element.attrib}
+
+        self.assertIn("tree-crown", elements)
+        self.assertIn("well-draw-frame", elements)
+        self.assertIn("well-masonry", elements)
+        self.assertIn("moon-crescent", elements)
+
+        crescent = elements["moon-crescent"].attrib.get("d", "")
+        self.assertEqual(crescent.count("A"), 2)
+        self.assertTrue(crescent.endswith("Z"))
+        self.assertIn("A25 25 0 1 0", crescent)
+        self.assertIn("A23.5 23.5 0 0 1", crescent)
+
+        draw_frame = elements["well-draw-frame"]
+        masonry = elements["well-masonry"]
+        self.assertEqual(sum(1 for child in draw_frame if child.tag.endswith("path")), 3)
+        self.assertEqual(sum(1 for child in masonry if child.tag.endswith("path")), 12)
+
     def test_overview_and_gallery_use_the_local_decorative_illustration(self) -> None:
         for page in (OVERVIEW, GALLERY):
             parser = ImageParser()
