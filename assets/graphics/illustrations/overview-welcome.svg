@@ -4,25 +4,28 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
 <g id="environment-layer">
-  <!-- Distant terrain holds the horizon low and leaves a quiet field of sky. -->
-  <path id="distant-ridge" d="M0 148C31 145 54 131 83 130C114 129 137 147 169 148C201 149 223 130 252 126C283 122 305 139 333 138C359 137 380 141 400 151L400 202C369 196 343 199 314 194C283 189 252 196 222 192C191 188 164 199 132 195C98 190 57 198 0 187Z" fill="#dce5d8"/>
-  <path id="middle-slope" d="M0 171C39 164 71 157 106 163C143 169 164 178 200 173C235 168 257 151 290 151C331 151 361 165 400 172L400 216C367 208 340 213 309 208C278 203 249 212 217 207C187 202 159 212 127 206C91 199 51 210 0 200Z" fill="#c7d4c0"/>
-  <path id="foreground-ground" d="M0 196C37 188 65 196 98 195C131 194 158 207 190 201C223 194 247 200 275 199C309 198 333 191 365 198C379 201 391 204 400 207L400 240L0 240Z" fill="#aebeaa"/>
-  <path id="foreground-light-plane" d="M0 207C35 199 65 206 98 204C128 202 154 214 189 208C214 204 241 205 267 207" fill="none" stroke="#d5dfcf" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-  <!-- A narrow path widens toward the viewer and turns naturally toward the well. -->
-  <path id="winding-path" d="M126 240C137 221 151 208 170 196C191 183 211 170 224 156C232 156 240 159 247 163C235 179 220 193 199 207C181 219 170 230 163 240Z" fill="#d9c9aa"/>
-  <path id="path-light-edge" d="M132 239C144 220 158 209 178 197C197 186 214 171 228 159" fill="none" stroke="#eee2c7" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
-  <path id="path-shadow-edge" d="M163 239C174 224 186 215 205 202C222 190 236 176 246 163" fill="none" stroke="#9d9d7e" stroke-width="1.2" stroke-linecap="round" opacity=".62"/>
-  <!-- The crescent is a quiet counterweight, not a competing focal point. -->
+  <!-- Distant terrain is inset and tapers into transparent space at both ends. -->
+  <path id="distant-ridge" d="M18 171C34 164 55 153 81 151C105 150 125 162 147 164C170 166 187 155 207 145C229 135 249 139 269 147C287 154 306 154 326 149C348 144 368 151 382 165C386 169 386 174 383 178C363 181 345 177 325 179C301 182 280 177 257 181C233 185 214 179 194 182C170 186 149 178 126 181C102 184 82 177 59 182C43 185 29 181 19 177C17 175 17 173 18 171Z" fill="#dce5d8" opacity=".78"/>
+  <!-- The middle slope follows the same ground direction without touching the canvas edges. -->
+  <path id="middle-slope" d="M25 184C43 176 67 171 91 174C119 177 139 190 166 190C195 190 216 178 239 174C266 169 289 176 312 181C336 186 357 182 375 187C380 190 381 195 377 200C358 204 339 201 319 204C293 208 270 202 246 207C220 212 197 205 173 210C148 215 126 207 102 210C75 213 51 208 31 207C24 202 21 191 25 184Z" fill="#c7d4c0" opacity=".86"/>
+  <!-- The foreground is a bounded, softly contoured clearing that supports both objects. -->
+  <path id="foreground-ground" d="M22 202C41 195 64 195 87 198C112 201 136 205 161 202C188 198 214 196 240 199C267 202 292 200 316 197C340 194 362 198 378 204C384 207 384 213 379 217C361 221 344 218 326 219C301 222 280 219 256 221C230 223 210 219 186 221C160 224 138 219 114 221C88 222 64 219 43 221C31 221 24 215 22 208C21 206 21 204 22 202Z" fill="#aebeaa" opacity=".94"/>
+  <path id="foreground-light-plane" d="M34 207C58 201 81 204 103 207C126 210 147 213 169 209C192 205 214 204 236 207" fill="none" stroke="#d5dfcf" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
+  <!-- The path begins within the clearing, narrows in perspective, and ends before the well. -->
+  <path id="winding-path" d="M148 215C156 205 169 197 183 189C193 183 203 177 207 173Q213 173 218 177C210 186 197 192 188 198C175 208 170 216 168 222Q156 221 148 215Z" fill="#d9c9aa"/>
+  <path id="path-light-edge" d="M153 213C163 204 175 196 189 188C199 182 208 176 212 175" fill="none" stroke="#eee2c7" stroke-width="1.35" stroke-linecap="round" opacity=".88"/>
+  <path id="path-shadow-edge" d="M168 220C176 210 187 202 200 194C209 188 215 183 218 179" fill="none" stroke="#9d9d7e" stroke-width="1.2" stroke-linecap="round" opacity=".62"/>
+  <!-- The moon stays comfortably inside the open upper-right area. -->
   <path id="moon-crescent" d="M339.2 25.8A19.5 19.5 0 1 0 339.2 60.2A17.8 17.8 0 0 1 339.2 25.8Z" fill="#e5d5a6" stroke="#a99b77" stroke-width="1.1" stroke-linejoin="round"/>
-  <!-- Distant shrubs are treated as connected masses rather than decorative marks. -->
-  <path id="distant-hedgerow" d="M0 170C9 166 17 163 26 165C32 158 43 158 50 164C58 161 67 165 70 172L70 178L0 181Z" fill="#9eaf9c" opacity=".72"/>
-  <path d="M351 166C358 160 368 161 373 166C382 164 390 168 393 175L400 177L400 185L347 179Z" fill="#9eaf9c" opacity=".68"/>
-  <!-- Small grasses sit on the foreground contour and reinforce its scale. -->
-  <g id="foreground-grasses" fill="none" stroke="#81977e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 207C25 201 25 197 27 194M28 207C32 201 36 199 40 198M28 207C22 204 19 201 17 198"/>
-    <path d="M370 208C367 202 367 198 369 195M370 208C374 202 378 200 382 199"/>
+  <!-- Distant vegetation remains subordinate and inset from the image perimeter. -->
+  <path id="distant-hedgerow-left" d="M33 176C39 169 48 168 55 173C62 169 72 173 75 180C80 180 84 182 87 186L34 189C30 185 30 180 33 176Z" fill="#9eaf9c" opacity=".58"/>
+  <path id="distant-hedgerow-right" d="M334 184C341 176 350 176 357 181C365 177 375 181 378 189L374 194L332 191Z" fill="#9eaf9c" opacity=".56"/>
+  <!-- Small grasses sit on the clearing rather than being clipped by the frame. -->
+  <g id="foreground-grasses" fill="none" stroke="#81977e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
+    <path d="M43 211C40 205 40 201 42 198M43 211C47 205 51 203 55 202M43 211C37 208 34 205 32 202"/>
+    <path d="M357 211C354 205 354 201 356 198M357 211C361 205 365 203 369 202"/>
   </g>
+</g>
 </g>
 <g id="tree-layer">
   <!-- A soft contact shadow anchors the tree to the same sloping ground plane. -->
