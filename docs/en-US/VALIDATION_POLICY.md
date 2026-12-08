@@ -39,7 +39,7 @@ The automated validator checks:
 5. **Exceptions.** Only explicitly described, exact-path entries are permitted; the root `LICENSE` is the only file classified as `license-text`.
 6. **Sidecars.** No orphaned, nested, or symbolic-link `.license` files, and no conflicts between sidecars and inline notices.
 7. **Markdown.** Blank lines before headings, existence of relative link targets, and prevention of links escaping the repository.
-8. **Localization.** Automatic discovery of all Markdown documents under docs/ and validation of their counterparts under docs/en-US/; matching heading hierarchy; validation of the language switch and documentation-link routing on both README landing pages; and allowance only for exact-path exceptions registered in LOCALIZATION_EXCEPTIONS.
+8. **Localization.** Automatic discovery of all Markdown documents under docs/ and validation of their counterparts under docs/en-US/; matching heading hierarchy; validation of the language switch and documentation-link routing on both README landing pages and within each docs/ language edition; the only permitted cross-language exception is an explicitly labelled link to the paired document; and allowance only for exact-path exceptions registered in LOCALIZATION_EXCEPTIONS.
 9. **LICENSE.** Standard GNU GPL v3 markers and a SHA-256 digest matching the pinned value, so accidental text changes are detected.
 10. **Media register.** Every file under assets/ must have an ASSET_PROVENANCE.toml record with valid media type and category, directory alignment, creator, rights holder, `copyright` notice list, YYYY-MM-DD date, purpose, status, and consistent SPDX notices between the file and registries.
 
@@ -49,7 +49,7 @@ Media-register checks and future UI validation levels are also described in the 
 
 ## 4. Validator unit tests
 
-The `tests/test_check_project.py` suite tests the validation mechanism itself, not just the current project files. Tests must cover valid cases and fail-closed behavior for malformed or duplicate SPDX tags, unsupported formats, missing sidecars, invalid registry entries, invalid media categories and types, invalid dates, missing or mismatched `SPDX-FileCopyrightText` notices, category/path mismatches, unsafe paths, symbolic links, broken Markdown links, missing document pairs, incorrect README language routing, invalid localization exceptions, mismatched translation structures, and modifications to the license text.
+The `tests/test_check_project.py` suite tests the validation mechanism itself, not just the current project files. Tests must cover valid cases and fail-closed behavior for malformed or duplicate SPDX tags, unsupported formats, missing sidecars, invalid registry entries, invalid media categories and types, invalid dates, missing or mismatched `SPDX-FileCopyrightText` notices, category/path mismatches, unsafe paths, symbolic links, broken Markdown links, missing document pairs, incorrect README language routing and cross-language links within documents, invalid localization exceptions, mismatched translation structures, and modifications to the license text.
 
 Test fixtures use temporary directories. They must not modify the project working tree or depend on the maintainer's personal files.
 
