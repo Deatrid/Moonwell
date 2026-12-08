@@ -25,13 +25,13 @@ SPDX-License-Identifier: GPL-3.0-only
       <p class="nav-caption" data-i18n="navCaption">РАБОЧЕЕ ПРОСТРАНСТВО</p>
       <nav aria-label="Основная навигация" data-i18n-aria="navLabel">
         <a class="nav-link" href="#overview" aria-current="location">
-          <span class="nav-icon" aria-hidden="true">◫</span><span data-i18n="navOverview">Обзор</span>
+          <span class="nav-icon" aria-hidden="true"><img src="../../assets/graphics/icons/overview.svg" width="19" height="19" alt=""></span><span data-i18n="navOverview">Обзор</span>
         </a>
         <a class="nav-link" href="#activity">
-          <span class="nav-icon" aria-hidden="true">◷</span><span data-i18n="navActivity">Активность</span>
+          <span class="nav-icon" aria-hidden="true"><img src="../../assets/graphics/icons/activity.svg" width="19" height="19" alt=""></span><span data-i18n="navActivity">Активность</span>
         </a>
         <a class="nav-link" href="#tasks">
-          <span class="nav-icon" aria-hidden="true">✓</span><span data-i18n="navTasks">Задачи</span>
+          <span class="nav-icon" aria-hidden="true"><img src="../../assets/graphics/icons/tasks.svg" width="19" height="19" alt=""></span><span data-i18n="navTasks">Задачи</span>
         </a>
       </nav>
 
@@ -68,17 +68,17 @@ SPDX-License-Identifier: GPL-3.0-only
 
       <section class="summary-grid" aria-label="Сводка" data-i18n-aria="summaryLabel">
         <article class="summary-card">
-          <div class="card-top"><span data-i18n="activeTasksLabel">Активные задачи</span><span class="metric-icon sage" aria-hidden="true">✓</span></div>
+          <div class="card-top"><span data-i18n="activeTasksLabel">Активные задачи</span><span class="metric-icon sage" aria-hidden="true"><img src="../../assets/graphics/icons/tasks.svg" width="18" height="18" alt=""></span></div>
           <strong class="metric" id="active-count">3</strong>
           <p data-i18n="activeTasksDescription">В текущем списке</p>
         </article>
         <article class="summary-card">
-          <div class="card-top"><span data-i18n="completedLabel">Завершённые задачи</span><span class="metric-icon sand" aria-hidden="true">✓</span></div>
+          <div class="card-top"><span data-i18n="completedLabel">Завершённые задачи</span><span class="metric-icon sand" aria-hidden="true"><img src="../../assets/graphics/icons/check.svg" width="18" height="18" alt=""></span></div>
           <strong class="metric" id="completed-count">0</strong>
           <p data-i18n="completedDescription">В текущем списке</p>
         </article>
         <article class="summary-card">
-          <div class="card-top"><span data-i18n="totalTasksLabel">Всего задач</span><span class="metric-icon blue" aria-hidden="true">◷</span></div>
+          <div class="card-top"><span data-i18n="totalTasksLabel">Всего задач</span><span class="metric-icon blue" aria-hidden="true"><img src="../../assets/graphics/icons/calendar.svg" width="18" height="18" alt=""></span></div>
           <strong class="metric" id="total-count">3</strong>
           <p data-i18n="totalTasksDescription">В текущем списке</p>
         </article>
@@ -114,19 +114,19 @@ SPDX-License-Identifier: GPL-3.0-only
         <section id="activity" class="panel activity-panel" aria-labelledby="activity-title">
           <div class="section-heading">
             <div><p class="eyebrow" data-i18n="activityEyebrow">ПОСЛЕДНИЕ СОБЫТИЯ</p><h2 id="activity-title" data-i18n="activityTitle">Активность</h2></div>
-            <span class="activity-mark" aria-hidden="true">✳</span>
+            <span class="activity-mark" aria-hidden="true"><img src="../../assets/graphics/icons/activity.svg" width="22" height="22" alt=""></span>
           </div>
           <ol class="activity-list" id="activity-list" aria-label="Последние события" data-i18n-aria="activityListLabel">
             <li>
-              <span class="activity-symbol sage" aria-hidden="true">✓</span>
+              <span class="activity-symbol sage" aria-hidden="true"><img src="../../assets/graphics/icons/check.svg" width="16" height="16" alt=""></span>
               <div><strong data-i18n="eventCompleted">Задача завершена</strong><p data-i18n="eventPrepareNotes">Подготовить заметки</p><time data-minutes-ago="22">Сегодня, 10:20</time></div>
             </li>
             <li>
-              <span class="activity-symbol sand" aria-hidden="true">＋</span>
+              <span class="activity-symbol sand" aria-hidden="true"><img src="../../assets/graphics/icons/add.svg" width="16" height="16" alt=""></span>
               <div><strong data-i18n="eventCreated">Создана задача</strong><p data-i18n="eventProjectIdeas">Идеи для нового проекта</p><time data-minutes-ago="57">Сегодня, 09:45</time></div>
             </li>
             <li>
-              <span class="activity-symbol blue" aria-hidden="true">↗</span>
+              <span class="activity-symbol blue" aria-hidden="true"><img src="../../assets/graphics/icons/workspace.svg" width="16" height="16" alt=""></span>
               <div><strong data-i18n="eventUpdated">Рабочее пространство обновлено</strong><p data-i18n="eventPersonalSpace">Личная область</p><time data-minutes-ago="1440">Вчера, 16:10</time></div>
             </li>
           </ol>

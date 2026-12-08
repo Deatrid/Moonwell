@@ -21,6 +21,7 @@ Moonwell is a catalog of original concepts for functional, concise, and understa
 - Function and readability take priority over decoration. The 70/30 reference is not a literal formula for mixing colors or elements.
 - Avoid noisy textures, visual clutter, heavy animation, decorative elements without a purpose, and required background music.
 - Sound is optional; every state must remain understandable without sound or animation.
+- The first original iconography edition includes symbols for the five concept areas, Activity and Tasks, and common interface actions; its contract is defined in the [Media Style Guide](MEDIA_STYLE.md).
 
 ## Technology
 

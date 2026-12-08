@@ -16,9 +16,9 @@ This register records the provenance, purpose, type, category, and admission sta
 
 ## 2. Current state
 
-The current tree contains no separately distributed media files, so ASSET_PROVENANCE.toml contains an empty assets = [] array. The register does not require empty directories.
+The current tree contains 16 registered original SVG icons in the `icon` category under `assets/graphics/icons/`. Every file has embedded SPDX notices and an individual schema version 3 record. Textures, illustrations, animation, and sound effects have not been added; their empty directories are not created.
 
-The absence of an entry does not establish original authorship. Every new asset must be reviewed and recorded before it is included in a distributed project revision.
+Every new asset must be reviewed and registered before it is included in a distributed project version. A registry entry does not replace manual review of authorship and rights.
 
 ## 3. Machine-readable record
 

@@ -62,7 +62,8 @@ nav { display: grid; gap: 5px; }
   color: #526157;
   font-size: 14px;
 }
-.nav-icon { width: 19px; flex: 0 0 19px; text-align: center; font-size: 18px; }
+.nav-icon { display: grid; width: 19px; flex: 0 0 19px; place-items: center; }
+.nav-icon img { display: block; width: 19px; height: 19px; }
 .nav-link:hover { background: #f0f3ec; }
 .nav-link[aria-current="location"] { background: #eaf0e7; color: var(--green-dark); font-weight: 650; }
 .sidebar-note { display: flex; align-items: flex-start; gap: 10px; margin-top: auto; padding: 14px 11px; border: 1px solid var(--line); border-radius: 9px; }
@@ -129,7 +130,8 @@ h1 { margin-bottom: 7px; font-family: Georgia, "Times New Roman", serif; font-si
 .summary-card { min-height: 132px; padding: 17px 19px; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
 .metric-icon, .activity-symbol { display: grid; flex: 0 0 auto; place-items: center; border-radius: 8px; }
-.metric-icon { width: 31px; height: 31px; font-size: 15px; }
+.metric-icon { width: 31px; height: 31px; }
+.metric-icon img { display: block; width: 18px; height: 18px; }
 .sage { background: var(--sage); color: #4c684f; }
 .sand { background: var(--sand); color: #705d3e; }
 .blue { background: var(--blue); color: #536e78; }
@@ -170,9 +172,11 @@ h2 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 400; 
   cursor: pointer;
 }
 .add-task button:hover { background: #314b39; }
-.activity-mark { color: #657d65; font-size: 22px; }
+.activity-mark { display: grid; width: 26px; height: 26px; place-items: center; color: #657d65; }
+.activity-mark img { display: block; width: 22px; height: 22px; }
 .activity-list li { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid #e9ede6; }
-.activity-symbol { width: 31px; height: 31px; font-size: 13px; }
+.activity-symbol { width: 31px; height: 31px; }
+.activity-symbol img { display: block; width: 16px; height: 16px; }
 .activity-list li > div { min-width: 0; }
 .activity-list strong { display: block; color: #3c4d42; font-size: 12px; font-weight: 650; }
 .activity-list p { margin: 3px 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }

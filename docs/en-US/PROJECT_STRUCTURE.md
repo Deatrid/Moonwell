@@ -23,10 +23,16 @@ Moonwell/
 ├── .gitattributes
 ├── .github/workflows/
 ├── .gitignore
+├── assets/
+│   └── graphics/
+│       └── icons/
+│           └── *.svg
 ├── docs/
 │   ├── *.md
 │   └── en-US/
 ├── examples/
+│   ├── media/
+│   │   └── index.html
 │   └── overview/
 │       ├── app.js
 │       ├── index.html
@@ -57,17 +63,18 @@ This layout describes the current foundation. It does not imply that a component
 
 ## 4. Target media layout
 
-The following layout describes permitted locations for future materials. It is not the current tree and does not require empty directories or placeholder files.
+The layout shows the current icon directory and permitted future areas. Texture, illustration, motion, and audio directories are created only with the first reviewed file.
 
 ~~~text
 assets/
-├── graphics/
-│   ├── icons/
-│   ├── textures/
-│   └── illustrations/
-├── motion/
-└── audio/
-    └── ui/
+└── graphics/
+    ├── icons/          # current: original SVG icon set
+    ├── textures/       # future, when justified
+    └── illustrations/  # future, when justified
+
+# Future categories, not created:
+# assets/motion/
+# assets/audio/ui/
 ~~~
 
 Locations are determined by the category in ASSET_PROVENANCE.toml: `icon`, `texture`, `illustration`, `motion`, or `ui-sound`. The validator checks that category and path agree. Background music is not part of the baseline media set.

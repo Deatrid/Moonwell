@@ -5,4 +5,243 @@
 # Only assets reviewed and approved for repository distribution belong here.
 
 version = 3
-assets = []
+
+[[assets]]
+id = "moonwell-icon-overview"
+path = "assets/graphics/icons/overview.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Main summary and overview presentation."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-settings"
+path = "assets/graphics/icons/settings.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Grouping and changing preferences."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-library"
+path = "assets/graphics/icons/library.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Catalog of records and resources."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-workspace"
+path = "assets/graphics/icons/workspace.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Work with a selected object."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-dialogs"
+path = "assets/graphics/icons/dialogs.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Short contextual dialog interactions."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-activity"
+path = "assets/graphics/icons/activity.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Recent activity sequence."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-tasks"
+path = "assets/graphics/icons/tasks.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Task list and task states."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-add"
+path = "assets/graphics/icons/add.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Creation of a new item."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-check"
+path = "assets/graphics/icons/check.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Positive or completed state."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-search"
+path = "assets/graphics/icons/search.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Search within content."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-filter"
+path = "assets/graphics/icons/filter.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Limit a set of results."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-info"
+path = "assets/graphics/icons/info.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Additional explanatory information."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-warning"
+path = "assets/graphics/icons/warning.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "A state that requires attention."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-clock"
+path = "assets/graphics/icons/clock.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Time mark or duration."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-calendar"
+path = "assets/graphics/icons/calendar.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Date or calendar context."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-icon-chevron-right"
+path = "assets/graphics/icons/chevron-right.svg"
+kind = "original"
+media_type = "vector-image"
+category = "icon"
+creator = "Deatrid"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "Move or expand to the right."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell 24 by 24 vector drawing; see docs/MEDIA_STYLE.md."
