@@ -175,18 +175,18 @@ class OverviewLocalizationTests(unittest.TestCase):
         )
 
     def test_custom_validation_message_tracks_locale_switch(self) -> None:
-        match = re.search(
-            r'localeToggle\.addEventListener\("click", \(\) => \{([\\s\\S]*?)\\n\}\);',
-            self.js,
-        )
-        self.assertIsNotNone(match, "Locale switch handler must exist")
+        self.assertIn('localeToggle.addEventListener("click", () => {', self.js)
+        handler = self.js.split(
+            'localeToggle.addEventListener("click", () => {',
+            1,
+        )[1].split("\n});", 1)[0]
         self.assertRegex(
-            match.group(1),
+            handler,
             r"taskInput\.validity\.customError",
             "The locale switch must detect an already active custom validation error",
         )
         self.assertRegex(
-            match.group(1),
+            handler,
             r"taskInput\.setCustomValidity\(currentStrings\(\)\.emptyTask\)",
             "An active validation error must be refreshed in the selected locale",
         )
