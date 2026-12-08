@@ -226,9 +226,10 @@ class IllustrationTests(unittest.TestCase):
 
         left_page = path_coordinate_pairs(elements["folio-left-page"].attrib["d"])
         right_page = path_coordinate_pairs(elements["folio-right-page"].attrib["d"])
-        left_x, right_x = zip(*[point for point in left_page]), zip(*[point for point in right_page])
-        left_width = max(left_x[0]) - min(left_x[0])
-        right_width = max(right_x[0]) - min(right_x[0])
+        left_x, _ = zip(*left_page)
+        right_x, _ = zip(*right_page)
+        left_width = max(left_x) - min(left_x)
+        right_width = max(right_x) - min(right_x)
         self.assertGreater(left_width, right_width)
         self.assertGreater(right_width, 35)
         self.assertLess(right_width, left_width * .8)
