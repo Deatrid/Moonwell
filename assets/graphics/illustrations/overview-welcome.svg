@@ -26,7 +26,6 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M357 211C354 205 354 201 356 198M357 211C361 205 365 203 369 202"/>
   </g>
 </g>
-</g>
 <g id="tree-layer">
   <!-- A soft contact shadow anchors the tree to the same sloping ground plane. -->
   <ellipse id="tree-shadow" cx="101" cy="202" rx="31" ry="5.2" fill="#60765f" opacity=".2"/>
