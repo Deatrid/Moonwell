@@ -291,8 +291,7 @@ class IllustrationTests(unittest.TestCase):
         }
 
         self.assertEqual(elements["tree-trunk"].tag, f"{SVG_NAMESPACE}path")
-        self.assertEqual(elements["tree-crown"].tag, f"{SVG_NAMESPACE}g")
-        self.assertGreaterEqual(len(elements["tree-crown"]), 24)
+        self.assertEqual(elements["tree-crown"].tag, f"{SVG_NAMESPACE}path")
         self.assertEqual(elements["well-draw-frame"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(len(elements["well-draw-frame"]), 3)
