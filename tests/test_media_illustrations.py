@@ -21,22 +21,22 @@ GALLERY = ROOT / "examples" / "media" / "index.html"
 SVG_NAMESPACE = "{http://www.w3.org/2000/svg}"
 ASSET_PATH = "assets/graphics/illustrations/overview-welcome.svg"
 FRAGMENTS = {
-    "environment-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-environment.svg",
-    "tree-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-tree.svg",
-    "well-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-well.svg",
+    "surface-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-surface.svg",
+    "folio-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-folio.svg",
+    "vessel-layer": ROOT / "assets" / "graphics" / "illustrations" / "overview-welcome-vessel.svg",
 }
 FRAGMENT_RECORDS = {
-    "environment-layer": (
-        "moonwell-illustration-overview-welcome-environment",
-        "assets/graphics/illustrations/overview-welcome-environment.svg",
+    "surface-layer": (
+        "moonwell-illustration-overview-welcome-surface",
+        "assets/graphics/illustrations/overview-welcome-surface.svg",
     ),
-    "tree-layer": (
-        "moonwell-illustration-overview-welcome-tree",
-        "assets/graphics/illustrations/overview-welcome-tree.svg",
+    "folio-layer": (
+        "moonwell-illustration-overview-welcome-folio",
+        "assets/graphics/illustrations/overview-welcome-folio.svg",
     ),
-    "well-layer": (
-        "moonwell-illustration-overview-welcome-well",
-        "assets/graphics/illustrations/overview-welcome-well.svg",
+    "vessel-layer": (
+        "moonwell-illustration-overview-welcome-vessel",
+        "assets/graphics/illustrations/overview-welcome-vessel.svg",
     ),
 }
 
@@ -58,7 +58,7 @@ class ImageParser(HTMLParser):
 
 def path_coordinate_pairs(data: str) -> list[tuple[float, float]]:
     """Read coordinate pairs from a path using only M, C, Q, and Z commands."""
-    if re.search(r"[AaHhLlSsTtVv]", data):
+    if re.search(r"[^0-9.+\-\sMLCQZ]", data):
         raise AssertionError(f"Unexpected path command in bounded geometry: {data}")
     numbers = [float(value) for value in re.findall(r"[-+]?(?:\d*\.\d+|\d+\.?\d*)", data)]
     if len(numbers) % 2:
@@ -119,7 +119,7 @@ class IllustrationTests(unittest.TestCase):
                     )
                     self.assertNotIn("url(", value.lower(), asset.name)
 
-    def test_linework_remains_fine_and_material_specific(self) -> None:
+    def test_linework_and_still_life_objects_remain_refined(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
         stroke_widths = [
             float(element.attrib["stroke-width"])
@@ -127,7 +127,7 @@ class IllustrationTests(unittest.TestCase):
             if element.attrib.get("stroke-width") is not None
         ]
         self.assertTrue(stroke_widths)
-        self.assertLessEqual(max(stroke_widths), 2.6)
+        self.assertLessEqual(max(stroke_widths), 1.3)
         self.assertGreaterEqual(min(stroke_widths), 0.5)
 
         elements = {
@@ -135,11 +135,13 @@ class IllustrationTests(unittest.TestCase):
             for element in root.iter()
             if "id" in element.attrib
         }
-        self.assertEqual(elements["well-windlass"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(elements["well-shaft"].tag, f"{SVG_NAMESPACE}path")
-        self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(elements["tree-branches"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(elements["foliage-planes"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["folio-cover"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["folio-left-page"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["folio-right-page"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["folio-spine"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["pencil"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["ceramic-vessel"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["botanical-leaves"].tag, f"{SVG_NAMESPACE}g")
 
     def test_semantic_layers_match_the_full_composition(self) -> None:
         master = ET.fromstring(ASSET.read_text(encoding="utf-8"))
@@ -167,7 +169,7 @@ class IllustrationTests(unittest.TestCase):
             )
             self.assertIn("SPDX-License-Identifier: GPL-3.0-only", fragment_source)
 
-    def test_landscape_background_and_path_keep_breathing_room(self) -> None:
+    def test_tabletop_and_objects_keep_breathing_room(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
         elements = {
             element.attrib["id"]: element
@@ -175,12 +177,14 @@ class IllustrationTests(unittest.TestCase):
             if "id" in element.attrib
         }
         bounded_shapes = (
-            "distant-ridge",
-            "middle-slope",
-            "foreground-ground",
-            "winding-path",
-            "path-light-edge",
-            "path-shadow-edge",
+            "tabletop",
+            "table-front-face",
+            "folio-cover",
+            "folio-left-page",
+            "folio-right-page",
+            "ceramic-vessel",
+            "botanical-stem",
+            "pencil-body",
         )
         for shape_id in bounded_shapes:
             path_data = elements[shape_id].attrib.get("d", "")
@@ -192,55 +196,42 @@ class IllustrationTests(unittest.TestCase):
             self.assertGreaterEqual(min(ys), 10, shape_id)
             self.assertLessEqual(max(ys), 230, shape_id)
 
-        # The filled road has two deliberate ends and is closed inside the scene.
-        road = elements["winding-path"].attrib.get("d", "")
-        self.assertTrue(road.startswith("M137 216"))
-        self.assertIn("233 174", road)
-        self.assertIn("243 180", road)
-        self.assertTrue(road.endswith("Z"))
-        self.assertIn("path-light-edge", elements)
-        self.assertIn("path-shadow-edge", elements)
+        tabletop = elements["tabletop"].attrib.get("d", "")
+        self.assertTrue(tabletop.startswith("M30 147"))
+        self.assertTrue(tabletop.endswith("Z"))
+        self.assertIn("343 126", tabletop)
+        self.assertIn("76 220", tabletop)
+        self.assertTrue(elements["table-front-face"].attrib.get("d", "").endswith("Z"))
 
-    def test_tree_and_well_dimensions_share_a_plausible_scale(self) -> None:
+    def test_folio_and_vessel_have_distinct_proportions(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
         elements = {
             element.attrib["id"]: element
             for element in root.iter()
             if "id" in element.attrib
         }
-        crown_points = [
-            point
-            for element in elements["tree-crown"].iter()
-            if element.tag == f"{SVG_NAMESPACE}path"
-            for point in path_coordinate_pairs(element.attrib.get("d", ""))
-        ]
-        crown_x, crown_y = zip(*crown_points)
-        crown_width = max(crown_x) - min(crown_x)
-        tree_height = max(
-            point[1] for point in path_coordinate_pairs(elements["tree-root-contact"].attrib["d"])
-        ) - min(crown_y)
+        folio_points = path_coordinate_pairs(elements["folio-cover"].attrib["d"])
+        vessel_points = path_coordinate_pairs(elements["ceramic-vessel"].attrib["d"])
+        folio_x, folio_y = zip(*folio_points)
+        vessel_x, vessel_y = zip(*vessel_points)
+        folio_width = max(folio_x) - min(folio_x)
+        folio_height = max(folio_y) - min(folio_y)
+        vessel_width = max(vessel_x) - min(vessel_x)
+        vessel_height = max(vessel_y) - min(vessel_y)
 
-        shaft_points = path_coordinate_pairs(elements["well-shaft"].attrib["d"])
-        shaft_x, shaft_y = zip(*shaft_points)
-        shaft_height = max(shaft_y) - min(shaft_y)
-        well_total_height = 205 - 97
-        shaft_top_width = 310 - 254
-        shaft_base_width = 302 - 263
+        self.assertGreater(folio_width, 3.5 * vessel_width)
+        self.assertGreater(folio_height, 1.7 * vessel_height)
+        self.assertGreater(vessel_height, vessel_width)
+        self.assertLess(vessel_height, vessel_width * 1.5)
 
-        self.assertGreaterEqual(crown_width, 100)
-        self.assertLessEqual(crown_width, 120)
-        self.assertGreater(tree_height, well_total_height * 1.3)
-        self.assertLess(tree_height, well_total_height * 1.6)
-        self.assertGreater(shaft_height, 45)
-        self.assertLess(shaft_height, 55)
-        self.assertGreater(shaft_top_width, shaft_base_width)
-        self.assertGreater(shaft_top_width / shaft_base_width, 1.25)
-        self.assertLess(shaft_top_width / shaft_base_width, 1.5)
-
-        opening = elements["well-opening"].attrib
-        self.assertEqual(opening.get("rx"), "23")
-        self.assertEqual(opening.get("ry"), "4.1")
-        self.assertGreater(float(opening["rx"]), float(opening["ry"]) * 5)
+        left_page = path_coordinate_pairs(elements["folio-left-page"].attrib["d"])
+        right_page = path_coordinate_pairs(elements["folio-right-page"].attrib["d"])
+        left_x, right_x = zip(*[point for point in left_page]), zip(*[point for point in right_page])
+        left_width = max(left_x[0]) - min(left_x[0])
+        right_width = max(right_x[0]) - min(right_x[0])
+        self.assertGreater(left_width, right_width)
+        self.assertGreater(right_width, 35)
+        self.assertLess(right_width, left_width * .8)
 
     def test_composition_uses_three_semantic_layers_in_paint_order(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
@@ -251,7 +242,7 @@ class IllustrationTests(unittest.TestCase):
         ]
         self.assertEqual(
             layer_ids,
-            ["environment-layer", "tree-layer", "well-layer"],
+            ["surface-layer", "folio-layer", "vessel-layer"],
         )
 
         elements = {
@@ -260,29 +251,23 @@ class IllustrationTests(unittest.TestCase):
             if "id" in element.attrib
         }
         required = {
-            "distant-ridge",
-            "middle-slope",
-            "foreground-ground",
-            "winding-path",
-            "moon-crescent",
-            "tree-trunk",
-            "tree-branches",
-            "tree-crown",
-            "foliage-planes",
-            "tree-root-contact",
-            "well-draw-frame",
-            "well-windlass",
-            "well-shaft",
-            "well-masonry",
-            "well-outer-coping",
-            "well-opening",
-            "well-rope",
-            "well-bucket",
-            "well-opening-front-edge",
+            "tabletop",
+            "table-front-face",
+            "folio-cover",
+            "folio-page-block",
+            "folio-left-page",
+            "folio-right-page",
+            "folio-spine",
+            "pencil",
+            "ceramic-vessel",
+            "vessel-rim",
+            "vessel-mouth",
+            "botanical-stem",
+            "botanical-leaves",
         }
         self.assertTrue(required.issubset(elements))
 
-    def test_real_world_anchors_have_explicit_structure(self) -> None:
+    def test_still_life_objects_have_explicit_structure(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
         elements = {
             element.attrib["id"]: element
@@ -290,50 +275,15 @@ class IllustrationTests(unittest.TestCase):
             if "id" in element.attrib
         }
 
-        self.assertEqual(elements["tree-trunk"].tag, f"{SVG_NAMESPACE}path")
-        self.assertEqual(elements["tree-crown"].tag, f"{SVG_NAMESPACE}path")
-        self.assertEqual(elements["well-draw-frame"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(len(elements["well-draw-frame"]), 3)
-        self.assertEqual(len(elements["well-masonry"]), 9)
-        self.assertEqual(elements["well-windlass"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(len(elements["well-windlass"]), 5)
-        self.assertEqual(
-            elements["well-layer"].attrib.get("transform"),
-            "translate(22.56 16.4) scale(0.92)",
-        )
-        self.assertNotIn("well-pulley", elements)
-
-        well_order = [
-            element.attrib.get("id")
-            for element in elements.values()
-            if element.attrib.get("id") in {
-                "well-outer-coping",
-                "well-opening",
-                "well-rope",
-                "well-bucket",
-                "well-opening-front-edge",
-            }
-        ]
-        self.assertEqual(
-            well_order,
-            [
-                "well-outer-coping",
-                "well-opening",
-                "well-rope",
-                "well-bucket",
-                "well-opening-front-edge",
-            ],
-        )
-
-        bucket_shape = elements["well-bucket"].attrib.get("d", "")
-        near_rim = elements["well-opening-front-edge"].attrib.get("d", "")
-        self.assertIn("158", bucket_shape)
-        self.assertIn("298 161", near_rim)
-
-        crescent = elements["moon-crescent"].attrib.get("d", "")
-        self.assertEqual(crescent.count("A"), 2)
-        self.assertTrue(crescent.endswith("Z"))
+        for shape_id in ("folio-cover", "folio-left-page", "folio-right-page", "folio-spine", "ceramic-vessel", "vessel-mouth"):
+            self.assertEqual(elements[shape_id].tag, f"{SVG_NAMESPACE}path" if shape_id != "vessel-mouth" else f"{SVG_NAMESPACE}ellipse")
+        self.assertEqual(elements["pencil"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["botanical-leaves"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["folio-botanical-study"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(len(elements["pencil"]), 7)
+        self.assertEqual(len(elements["botanical-leaves"]), 6)
+        self.assertIn("folio-page-detail", elements)
+        self.assertIn("table-front-face", elements)
 
     def test_overview_and_gallery_use_registered_local_artwork(self) -> None:
         parser = ImageParser()
@@ -347,9 +297,9 @@ class IllustrationTests(unittest.TestCase):
         self.assertEqual(containers[0].get("aria-hidden"), "true")
 
         expected_layers = {
-            "overview-welcome-environment.svg",
-            "overview-welcome-tree.svg",
-            "overview-welcome-well.svg",
+            "overview-welcome-surface.svg",
+            "overview-welcome-folio.svg",
+            "overview-welcome-vessel.svg",
         }
         overview_images = [
             item for item in parser.images
