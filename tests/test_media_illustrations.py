@@ -119,6 +119,28 @@ class IllustrationTests(unittest.TestCase):
                     )
                     self.assertNotIn("url(", value.lower(), asset.name)
 
+    def test_linework_remains_fine_and_material_specific(self) -> None:
+        root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
+        stroke_widths = [
+            float(element.attrib["stroke-width"])
+            for element in root.iter()
+            if element.attrib.get("stroke-width") is not None
+        ]
+        self.assertTrue(stroke_widths)
+        self.assertLessEqual(max(stroke_widths), 2.6)
+        self.assertGreaterEqual(min(stroke_widths), 0.5)
+
+        elements = {
+            element.attrib["id"]: element
+            for element in root.iter()
+            if "id" in element.attrib
+        }
+        self.assertEqual(elements["well-windlass"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["well-shaft"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["tree-branches"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(elements["foliage-planes"].tag, f"{SVG_NAMESPACE}g")
+
     def test_semantic_layers_match_the_full_composition(self) -> None:
         master = ET.fromstring(ASSET.read_text(encoding="utf-8"))
         self.assertEqual(master.attrib.get("viewBox"), "0 0 400 240")
@@ -172,9 +194,9 @@ class IllustrationTests(unittest.TestCase):
 
         # The filled road has two deliberate ends and is closed inside the scene.
         road = elements["winding-path"].attrib.get("d", "")
-        self.assertTrue(road.startswith("M138 216"))
-        self.assertIn("211 175", road)
-        self.assertIn("224 179", road)
+        self.assertTrue(road.startswith("M137 216"))
+        self.assertIn("233 174", road)
+        self.assertIn("243 180", road)
         self.assertTrue(road.endswith("Z"))
         self.assertIn("path-light-edge", elements)
         self.assertIn("path-shadow-edge", elements)
@@ -202,18 +224,18 @@ class IllustrationTests(unittest.TestCase):
 
         self.assertGreaterEqual(crown_width, 100)
         self.assertLessEqual(crown_width, 115)
-        self.assertGreater(tree_height, well_total_height)
-        self.assertLess(tree_height, well_total_height * 1.2)
-        self.assertGreater(shaft_height, 55)
-        self.assertLess(shaft_height, 70)
+        self.assertGreater(tree_height, well_total_height * 1.3)
+        self.assertLess(tree_height, well_total_height * 1.6)
+        self.assertGreater(shaft_height, 45)
+        self.assertLess(shaft_height, 55)
         self.assertGreater(shaft_top_width, shaft_base_width)
-        self.assertGreater(shaft_top_width / shaft_base_width, 1.2)
-        self.assertLess(shaft_top_width / shaft_base_width, 1.4)
+        self.assertGreater(shaft_top_width / shaft_base_width, 1.25)
+        self.assertLess(shaft_top_width / shaft_base_width, 1.5)
 
         opening = elements["well-opening"].attrib
-        self.assertEqual(opening.get("rx"), "48")
-        self.assertEqual(opening.get("ry"), "10.5")
-        self.assertGreater(float(opening["rx"]), float(opening["ry"]) * 4)
+        self.assertEqual(opening.get("rx"), "23")
+        self.assertEqual(opening.get("ry"), "4.1")
+        self.assertGreater(float(opening["rx"]), float(opening["ry"]) * 5)
 
     def test_composition_uses_three_semantic_layers_in_paint_order(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
@@ -269,7 +291,9 @@ class IllustrationTests(unittest.TestCase):
         self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(len(elements["well-draw-frame"]), 3)
         self.assertEqual(len(elements["well-masonry"]), 9)
-        self.assertEqual(elements["well-pulley"].tag, f"{SVG_NAMESPACE}circle")
+        self.assertEqual(elements["well-windlass"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(len(elements["well-windlass"]), 5)
+        self.assertNotIn("well-pulley", elements)
 
         well_order = [
             element.attrib.get("id")
@@ -295,8 +319,8 @@ class IllustrationTests(unittest.TestCase):
 
         bucket_shape = elements["well-bucket"].attrib.get("d", "")
         near_rim = elements["well-opening-front-edge"].attrib.get("d", "")
-        self.assertIn("166.5", bucket_shape)
-        self.assertIn("279 166", near_rim)
+        self.assertIn("158", bucket_shape)
+        self.assertIn("298 161", near_rim)
 
         crescent = elements["moon-crescent"].attrib.get("d", "")
         self.assertEqual(crescent.count("A"), 2)
