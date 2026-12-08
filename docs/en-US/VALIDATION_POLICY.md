@@ -38,7 +38,7 @@ The automated validator checks:
 4. **Third-party materials.** Actual notices must match the exact entry in `SPDX_POLICY.toml`; an HTTPS source and a syntactically valid SPDX License Expression are required.
 5. **Exceptions.** Only explicitly described, exact-path entries are permitted; the root `LICENSE` is the only file classified as `license-text`.
 6. **Sidecars.** No orphaned, nested, or symbolic-link `.license` files, and no conflicts between sidecars and inline notices.
-7. **Markdown.** Blank lines before headings, existence of relative link targets, and prevention of links escaping the repository.
+7. **Markdown.** Blank lines before headings, existence of relative link and local image targets, and prevention of their paths escaping the repository.
 8. **Localization.** Automatic discovery of all Markdown documents under docs/ and validation of their counterparts under docs/en-US/; matching heading hierarchy; validation of the language switch and documentation-link routing on both README landing pages and within each docs/ language edition; the only permitted cross-language exception is an explicitly labelled link to the paired document; and allowance only for exact-path exceptions registered in LOCALIZATION_EXCEPTIONS.
 9. **LICENSE.** Standard GNU GPL v3 markers and a SHA-256 digest matching the pinned value, so accidental text changes are detected.
 10. **Media register.** Every file under assets/ must have an ASSET_PROVENANCE.toml record with valid media type and category, directory alignment, creator, rights holder, `copyright` notice list, YYYY-MM-DD date, purpose, status, and consistent SPDX notices between the file and registries.
