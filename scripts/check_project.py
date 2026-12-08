@@ -808,7 +808,8 @@ def check_document_language_routing(paths: list[str], root: Path) -> None:
                 if not crosses_language:
                     continue
 
-                line_prefix = line[:match.start()].casefold()
+                label_start = line.rfind("[", 0, match.start())
+                line_prefix = line[:label_start if label_start >= 0 else match.start()].casefold()
                 is_explicit_switch = (
                     target_path == paired_document
                     and any(label in line_prefix for label in switch_labels)
