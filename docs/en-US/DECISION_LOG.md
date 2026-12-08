@@ -191,3 +191,35 @@ Each entry must contain:
 - **Related changes:** PR #15 — [strengthen repository readiness checks](https://github.com/Deatrid/Moonwell/pull/15); merge commit `c3175d405949d72c0a58ebfe6dda26b35e3c463d`.
 - **Validation:** Post-merge GitHub Actions run #59 on revision `c3175d405949d72c0a58ebfe6dda26b35e3c463d` succeeded: 63 tests passed, and the validator checked 38 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47953819196). Browser, keyboard, screen-reader, and visual checks remain NOT RUN.
 - **Limitations:** Static structural checks do not establish correct interactive behavior, visual accessibility, or usability. Those properties require manual and browser testing.
+
+
+### MW-DEC-020 — Internal contrast target for Overview interactive controls
+
+- **Type:** Current decision
+- **Decision date:** 2026-12-08
+- **Context:** The audit found that some control boundaries and the focus outline had weak distinction from adjacent backgrounds. Text labels and static structure alone were insufficient to establish confident visual distinguishability.
+- **Neutral requirement:** Primary interactive controls and the focus state must remain distinguishable against their target backgrounds.
+- **Alternatives considered:** Keep the original subtle lines and rely only on text labels; strengthen only the focus indicator; define one additional target for primary control boundaries and focus.
+- **Decision:** Apply an internal project baseline of at least 3:1 to the task input, checkbox, and language-button borders and to the focus outline against adjacent backgrounds. The selected color for Overview is `#718575`. This is an additional project requirement, not a claim that WCAG 1.4.11 requires a separate boundary for every control with a visible text label; see the [W3C Understanding document](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast).
+- **Basis:** Measurements of the original CSS colors and the goal of making interactive areas easier to recognize while retaining the calm palette.
+- **Implementation:** PR #18; `examples/overview/styles.css` and `tests/test_overview.py`.
+- **Acceptance criteria:** The test measures the input, checkbox, language-button, and focus-indicator contrast against defined adjacent backgrounds; every value is at least 3:1.
+- **Related changes:** PR #18 — [Overview control and focus contrast](https://github.com/Deatrid/Moonwell/pull/18); merge commit `32719b2ec6e901254249126530f26f6b4edae5dd`.
+- **Validation:** Post-merge GitHub Actions run #66 succeeded: 68 tests passed, and the validator checked 38 Git files on Python 3.14.10. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47957894811). Browser rendering and assistive-technology checks remain NOT RUN.
+- **Limitations:** The test checks CSS color values and calculated pairs; it does not assess actual line thickness, antialiasing, placement, browser focus rendering, or screen-reader interaction.
+
+### MW-DEC-021 — CI validation on minimum and current Python versions
+
+- **Type:** Current decision
+- **Decision date:** 2026-12-08
+- **Context:** The documentation required Python 3.11 or newer, but the previous CI ran only on the Python version preinstalled on the runner. The declared minimum version had not been confirmed by an automated run.
+- **Neutral requirement:** The full validation suite must run on the minimum supported Python version and the currently selected version.
+- **Alternatives considered:** Keep the runner default; support only one fixed version; run sequential isolated checks on Python 3.11 and 3.14 in one job.
+- **Decision:** Validate the project on Python 3.11 and 3.14 within one CI job, using a separate virtual environment and hash-pinned dependency installation for each version. Pin `actions/setup-python` to the full SHA of verified release v7.1.0. Keep the job name and the required protected-`main` status context unchanged.
+- **Basis:** Align actual CI with the declared minimum runtime while preserving branch protection.
+- **Implementation:** PR #19; `.github/workflows/project-validation.yml` and both editions of `docs/DEVELOPMENT.md`.
+- **Acceptance criteria:** Both Python runs execute validator tests and the complete repository validator; the required status context remains `Validate repository, SPDX, and documentation`.
+- **Related changes:** PR #19 — [test minimum and current Python versions](https://github.com/Deatrid/Moonwell/pull/19); merge commit `e9f55705c69c240de59c27d9fd980caed06ad885`.
+- **Validation:** Post-merge GitHub Actions run #68 succeeded. Python 3.11.18: 68 tests and 38 Git files; Python 3.14.10: 68 tests and 38 Git files. [CI result](https://github.com/Deatrid/Moonwell/actions/runs/47958296345).
+- **Limitations:** CI confirms only the two explicitly selected versions, not every minor or future Python 3.11+ release.
+
