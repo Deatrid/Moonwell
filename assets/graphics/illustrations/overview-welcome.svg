@@ -4,101 +4,97 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
 <g id="environment-layer">
-  <!-- Distant terrain is inset and tapers into transparent space at both ends. -->
-  <path id="distant-ridge" d="M18 171C34 164 55 153 81 151C105 150 125 162 147 164C170 166 187 155 207 145C229 135 249 139 269 147C287 154 306 154 326 149C348 144 368 151 382 165C386 169 386 174 383 178C363 181 345 177 325 179C301 182 280 177 257 181C233 185 214 179 194 182C170 186 149 178 126 181C102 184 82 177 59 182C43 185 29 181 19 177C17 175 17 173 18 171Z" fill="#dce5d8" opacity=".78"/>
-  <!-- The middle slope follows the same ground direction without touching the canvas edges. -->
-  <path id="middle-slope" d="M25 184C43 176 67 171 91 174C119 177 139 190 166 190C195 190 216 178 239 174C266 169 289 176 312 181C336 186 357 182 375 187C380 190 381 195 377 200C358 204 339 201 319 204C293 208 270 202 246 207C220 212 197 205 173 210C148 215 126 207 102 210C75 213 51 208 31 207C24 202 21 191 25 184Z" fill="#c7d4c0" opacity=".86"/>
-  <!-- The foreground is a bounded, softly contoured clearing that supports both objects. -->
-  <path id="foreground-ground" d="M22 202C41 195 64 195 87 198C112 201 136 205 161 202C188 198 214 196 240 199C267 202 292 200 316 197C340 194 362 198 378 204C384 207 384 213 379 217C361 221 344 218 326 219C301 222 280 219 256 221C230 223 210 219 186 221C160 224 138 219 114 221C88 222 64 219 43 221C31 221 24 215 22 208C21 206 21 204 22 202Z" fill="#aebeaa" opacity=".94"/>
-  <path id="foreground-light-plane" d="M34 207C58 201 81 204 103 207C126 210 147 213 169 209C192 205 214 204 236 207" fill="none" stroke="#d5dfcf" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
-  <!-- The path begins within the clearing, narrows in perspective, and ends before the well. -->
-  <path id="winding-path" d="M138 216C150 205 165 195 182 187C194 181 205 177 211 175Q218 174 224 179C214 187 203 192 191 199C177 208 169 216 166 224Q150 222 138 216Z" fill="#d9c9aa"/>
-  <path id="path-light-edge" d="M144 215C157 204 170 195 186 188C197 182 207 178 213 176" fill="none" stroke="#eee2c7" stroke-width="1.35" stroke-linecap="round" opacity=".88"/>
-  <path id="path-shadow-edge" d="M165 222C174 211 186 202 198 195C211 188 218 183 223 180" fill="none" stroke="#9d9d7e" stroke-width="1.2" stroke-linecap="round" opacity=".62"/>
-  <!-- The moon stays comfortably inside the open upper-right area. -->
-  <path id="moon-crescent" d="M339.2 25.8A19.5 19.5 0 1 0 339.2 60.2A17.8 17.8 0 0 1 339.2 25.8Z" fill="#e5d5a6" stroke="#a99b77" stroke-width="1.1" stroke-linejoin="round"/>
-  <!-- Distant vegetation remains subordinate and inset from the image perimeter. -->
-  <path id="distant-hedgerow-left" d="M33 176C39 169 48 168 55 173C62 169 72 173 75 180C80 180 84 182 87 186L34 189C30 185 30 180 33 176Z" fill="#9eaf9c" opacity=".58"/>
-  <path id="distant-hedgerow-right" d="M334 184C341 176 350 176 357 181C365 177 375 181 378 189L374 194L332 191Z" fill="#9eaf9c" opacity=".56"/>
-  <!-- Small grasses sit on the clearing rather than being clipped by the frame. -->
-  <g id="foreground-grasses" fill="none" stroke="#81977e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
-    <path d="M43 211C40 205 40 201 42 198M43 211C47 205 51 203 55 202M43 211C37 208 34 205 32 202"/>
-    <path d="M357 211C354 205 354 201 356 198M357 211C361 205 365 203 369 202"/>
+  <!-- Distant terrain recedes through restrained, overlapping landforms. -->
+  <path id="distant-ridge" d="M16 145C35 133 58 126 82 130C106 133 124 147 148 146C174 145 191 130 213 125C238 119 256 131 278 137C300 143 320 139 341 133C358 129 373 135 384 146C386 150 384 155 380 158C360 157 341 153 321 158C297 163 278 155 255 160C230 164 211 156 188 160C163 164 145 155 122 160C98 165 77 157 56 162C39 165 25 160 17 153C15 150 14 147 16 145Z" fill="#9ba893" opacity=".46"/>
+  <path id="middle-slope" d="M20 169C41 160 64 155 89 159C113 163 133 179 158 179C182 179 201 166 224 161C249 155 271 162 294 169C316 176 340 170 361 175C373 178 380 184 379 190C361 196 341 192 321 197C296 203 274 196 250 201C225 206 204 200 180 205C155 210 133 202 108 206C82 210 58 204 37 205C25 201 18 187 20 169Z" fill="#a8ad98" opacity=".66"/>
+  <!-- The foreground is a quiet, bounded clearing with open margins. -->
+  <path id="foreground-ground" d="M22 199C43 192 66 190 89 194C112 198 136 202 160 199C185 195 207 192 231 195C255 198 278 196 301 192C325 188 350 192 370 199C379 202 383 207 378 213C360 218 342 215 323 218C299 221 277 217 253 220C229 223 206 218 183 221C158 224 135 219 112 222C86 225 62 220 43 219C30 218 23 212 22 205C21 203 21 201 22 199Z" fill="#b8b09b" opacity=".88"/>
+  <path id="foreground-contour" d="M35 204C66 198 88 202 111 206C136 210 156 211 178 207C198 203 216 202 237 205" fill="none" stroke="#d8cebb" stroke-width="1.1" stroke-linecap="round" opacity=".68"/>
+  <!-- A bounded footpath widens toward the viewer and ends at a small landing before the well. -->
+  <path id="winding-path" d="M137 216C151 205 166 196 181 188C199 178 216 174 233 174Q240 175 243 180C226 185 209 192 194 201C178 211 168 218 163 224Q149 222 137 216Z" fill="#a9977d" opacity=".94"/>
+  <path id="path-light-edge" d="M142 215C157 204 172 195 188 186C205 178 221 175 237 176" fill="none" stroke="#d8cbb4" stroke-width="1.15" stroke-linecap="round" opacity=".8"/>
+  <path id="path-shadow-edge" d="M163 222C174 212 187 203 201 195C216 187 229 182 241 180" fill="none" stroke="#827966" stroke-width="1.05" stroke-linecap="round" opacity=".68"/>
+  <!-- A small crescent balances the open upper field without dominating the scene. -->
+  <path id="moon-crescent" d="M339 29C327 31 319 41 320 52C321 65 332 73 344 70C354 67 361 57 359 46C357 34 348 27 339 29C346 35 349 43 347 51C345 60 337 65 329 64C335 72 349 69 355 58C361 46 352 31 339 29Z" fill="#d8c69b" opacity=".95"/>
+  <!-- Sparse grasses echo the direction of the clearing rather than forming decorative borders. -->
+  <g id="foreground-grasses" fill="none" stroke="#71806d" stroke-width="1.05" stroke-linecap="round" opacity=".82">
+    <path d="M44 211C42 206 42 202 44 198M44 211C48 206 52 204 56 204M44 211C39 208 36 205 34 202"/>
+    <path d="M354 209C353 204 354 200 357 197M354 209C359 205 363 203 367 203"/>
   </g>
 </g>
 <g id="tree-layer">
-  <!-- A soft contact shadow anchors the tree to the same sloping ground plane. -->
-  <ellipse id="tree-shadow" cx="101" cy="202" rx="31" ry="5.2" fill="#60765f" opacity=".2"/>
-  <!-- Trunk and branches are one branching structure; the crown overlaps their tips. -->
-  <path id="tree-trunk" d="M91 202C96 185 99 168 97 151C96 137 88 125 79 114L84 108C97 120 103 134 105 146C111 130 122 116 136 105L141 111C127 125 117 141 113 157C111 174 116 191 122 203C111 200 100 200 91 202Z" fill="#776b53" stroke="#655c49" stroke-width="1.1" stroke-linejoin="round"/>
-  <g id="tree-branches" fill="none" stroke="#695f49" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M99 160C88 146 77 137 64 130"/>
-    <path d="M104 150C114 133 125 120 140 111"/>
-    <path d="M103 145C100 129 101 115 107 101"/>
-    <path d="M110 167C123 155 135 150 148 148"/>
+  <ellipse id="tree-shadow" cx="101" cy="207" rx="34" ry="3.6" fill="#4d5849" opacity=".18"/>
+  <!-- Tapered trunk and structural limbs remain legible between foliage masses. -->
+  <path id="tree-trunk" d="M91 209C97 192 100 174 99 158C98 144 88 130 75 119C87 125 99 137 104 151C109 133 122 116 139 102C126 119 116 139 113 156C111 175 116 194 123 208C112 204 101 204 91 209Z" fill="#665b49"/>
+  <g id="tree-branches" fill="none" stroke="#645a48" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 160C89 146 76 134 62 126C57 123 54 119 52 114"/>
+    <path d="M104 151C113 134 127 119 143 108C149 104 153 98 154 92"/>
+    <path d="M103 143C100 128 100 114 105 99"/>
+    <path d="M110 169C123 155 138 146 154 143C160 142 164 139 167 134"/>
+    <path d="M97 177C87 165 78 160 66 158"/>
   </g>
-  <path d="M102 174C101 184 101 193 103 200M94 190L84 199M112 190L121 199" fill="none" stroke="#a18e6b" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-  <!-- The outer contour is a single connected crown with an uneven, natural silhouette. -->
-  <path id="tree-crown" d="M53 130C46 123 47 112 56 105C50 96 55 85 66 81C66 69 77 62 88 66C94 55 108 54 116 63C128 58 140 65 141 77C153 82 157 94 150 104C157 114 152 126 140 131C135 142 122 146 111 139C101 148 87 145 81 136C69 143 57 139 53 130Z" fill="#81967b" stroke="#637a65" stroke-width="1.5" stroke-linejoin="round"/>
-  <!-- Broad foliage planes describe volume without turning the crown into separate bubbles. -->
+  <path d="M100 174C99 188 100 198 102 205M94 192C87 199 82 203 76 207M112 191C118 198 123 202 129 206" fill="none" stroke="#a18e6d" stroke-width="1.05" stroke-linecap="round" opacity=".52"/>
+  <!-- Irregular crown silhouette: broad and wind-shaped, not a chain of round lobes. -->
+  <path id="tree-crown" d="M49 137C44 130 47 120 55 114C51 104 57 94 68 90C67 80 76 72 87 74C94 63 106 61 116 68C127 63 139 69 142 80C153 83 158 93 153 103C161 112 157 124 147 130C146 140 134 146 123 141C114 149 101 146 94 139C82 146 67 145 60 138C55 140 51 139 49 137Z" fill="#67745e"/>
   <g id="foliage-planes">
-    <path d="M58 109C58 97 68 89 80 91C89 82 103 85 108 96C105 107 95 114 83 111C73 118 62 117 58 109Z" fill="#91a687"/>
-    <path d="M87 78C95 67 109 67 117 76C129 72 139 81 137 92C130 101 118 102 109 95C98 98 88 90 87 78Z" fill="#9daf8e"/>
-    <path d="M111 112C119 101 134 100 143 108C148 118 140 129 129 130C119 135 108 125 111 112Z" fill="#738c72"/>
-    <path d="M69 126C75 116 88 115 96 122C105 120 112 130 107 138C97 145 83 140 80 134C73 136 68 132 69 126Z" fill="#8ca181"/>
+    <path d="M53 118C59 104 70 96 83 98C90 88 102 86 111 94C108 105 98 113 85 114C74 123 62 125 53 118Z" fill="#7f896d"/>
+    <path d="M87 82C96 70 108 69 117 77C128 72 139 80 139 91C131 100 119 101 109 94C99 100 89 93 87 82Z" fill="#89927a"/>
+    <path d="M111 119C120 105 134 101 145 109C151 119 143 131 132 133C123 138 112 131 111 119Z" fill="#596b55"/>
+    <path d="M64 133C72 121 84 119 94 125C103 121 112 128 110 138C99 145 85 142 78 137C72 140 66 138 64 133Z" fill="#738066"/>
   </g>
-  <g id="foliage-highlights" fill="none" stroke="#b4c1a2" stroke-width="1.35" stroke-linecap="round" opacity=".82">
-    <path d="M65 99C72 91 80 89 88 91"/>
-    <path d="M96 73C103 68 111 70 116 75"/>
-    <path d="M122 87C129 84 135 88 137 93"/>
-    <path d="M83 129C90 125 97 127 101 132"/>
+  <g id="foliage-highlights" fill="none" stroke="#aab094" stroke-width="1" stroke-linecap="round" opacity=".72">
+    <path d="M65 103C73 96 81 94 88 95"/>
+    <path d="M98 77C105 73 112 75 117 79"/>
+    <path d="M126 88C133 85 139 89 141 94"/>
+    <path d="M81 131C88 126 96 127 101 131"/>
   </g>
-  <!-- The root flare merges into the ground rather than ending at a floating point. -->
-  <path id="tree-root-contact" d="M91 202C84 204 77 205 71 209M109 202C117 204 123 206 129 210" fill="none" stroke="#776b53" stroke-width="2.2" stroke-linecap="round"/>
+  <path id="tree-root-contact" d="M92 207C85 209 79 210 73 212M109 207C117 208 123 210 129 213" fill="none" stroke="#665b49" stroke-width="1.8" stroke-linecap="round"/>
 </g>
 <g id="well-layer">
-  <ellipse id="well-shadow" cx="279" cy="208" rx="62" ry="7" fill="#5f755d" opacity=".22"/>
-  <!-- Rear supports and crossbeam remain behind the stone shaft. -->
-  <g id="well-draw-frame" stroke="#625844" stroke-width="1.7" stroke-linejoin="round">
-    <path d="M237 154L239 77L250 77L252 157Z" fill="#8a7656"/>
-    <path d="M305 157L307 77L318 77L320 154Z" fill="#806d50"/>
-    <path d="M231 75L326 75L323 85L234 85Z" fill="#9a805d"/>
+  <ellipse id="well-shadow" cx="282" cy="204" rx="34" ry="4" fill="#4d5849" opacity=".18"/>
+  <!-- Two timber standards carry a compact windlass above the shaft. -->
+  <g id="well-draw-frame">
+    <path d="M255 105C255 120 255 139 257 158C259 159 261 159 263 158C261 139 261 120 262 105Z" fill="#695a45"/>
+    <path d="M301 105C301 121 302 140 302 158C304 159 306 159 308 157C306 138 306 120 307 105Z" fill="#5e503f"/>
+    <path d="M251 99C269 97 293 97 312 100L310 105C291 103 270 103 253 105Z" fill="#74634a"/>
   </g>
-  <g id="frame-grain" fill="none" stroke="#c0a77d" stroke-width="1.2" stroke-linecap="round" opacity=".88">
-    <path d="M243 91L243 143M313 91L313 143M237 79L319 79"/>
-    <path d="M240 105L248 105M308 105L316 105"/>
+  <g id="frame-grain" fill="none" stroke="#b29a72" stroke-width=".8" stroke-linecap="round" opacity=".66">
+    <path d="M258 112C258 124 258 137 259 147M304 111C304 125 304 139 305 148M255 101C273 100 292 100 308 102"/>
   </g>
-  <circle id="well-pulley" cx="278.5" cy="85" r="8.2" fill="#6f6048" stroke="#514a3d" stroke-width="1.5"/>
-  <circle cx="278.5" cy="85" r="4.5" fill="#9b8660" stroke="#c4ad83" stroke-width="1"/>
-  <circle cx="278.5" cy="85" r="1.8" fill="#dfcfaa"/>
-  <!-- The shaft narrows toward its foot; the masonry courses follow the same curved wall. -->
-  <ellipse cx="279" cy="207" rx="48" ry="5" fill="#7d8b78" opacity=".3"/>
-  <path id="well-shaft" d="M222 154C223 174 227 193 236 205C257 217 301 217 322 205C331 192 335 173 336 154Z" fill="#9da796" stroke="#637064" stroke-width="1.8" stroke-linejoin="round"/>
-  <g id="well-masonry" stroke="#687565" stroke-width="1.15" stroke-linejoin="round">
-    <path d="M226 160C236 163 247 164 258 163L259 177C248 179 238 177 229 174Z" fill="#bdbeac"/>
-    <path d="M259 163C271 164 285 164 297 163L297 178C285 180 271 180 259 177Z" fill="#cac5b1"/>
-    <path d="M298 163C311 162 322 160 332 157L330 173C321 177 309 179 297 178Z" fill="#b2b7a7"/>
-    <path d="M229 175C240 179 251 179 263 178L265 192C253 194 242 192 232 189Z" fill="#aeb6a5"/>
-    <path d="M264 178C276 180 289 180 301 178L300 193C288 195 276 195 265 192Z" fill="#c1bfad"/>
-    <path d="M302 178C313 177 324 175 330 173L327 189C319 192 309 193 300 193Z" fill="#a6af9f"/>
-    <path d="M233 190C244 194 256 194 268 193L270 207C258 209 246 208 237 204Z" fill="#bcbbaa"/>
-    <path d="M269 193C281 195 293 195 305 193L303 207C292 210 280 210 270 207Z" fill="#c9c2af"/>
-    <path d="M306 193C315 192 323 190 327 189L322 204C316 207 309 207 303 207Z" fill="#a4ad9d"/>
+  <!-- A horizontal wooden windlass, with a short crank, replaces the oversized pulley-like fitting. -->
+  <g id="well-windlass">
+    <path d="M259 107C271 105 292 105 304 107L304 112C291 110 272 110 259 112Z" fill="#544735"/>
+    <ellipse cx="260" cy="109.5" rx="2.2" ry="3" fill="#8e7958"/>
+    <ellipse cx="303" cy="109.5" rx="2.2" ry="3" fill="#8e7958"/>
+    <path d="M304 109C309 110 312 114 313 118" fill="none" stroke="#68583f" stroke-width="2" stroke-linecap="round"/>
+    <path d="M310 118C313 119 316 119 318 118" fill="none" stroke="#544735" stroke-width="2.6" stroke-linecap="round"/>
   </g>
-  <g id="masonry-highlights" fill="none" stroke="#d5d0bd" stroke-width="1.05" stroke-linecap="round" opacity=".74">
-    <path d="M235 166L248 168M268 168L286 168M306 166L319 164"/>
-    <path d="M239 182L252 184M273 184L289 184M307 182L319 180"/>
-    <path d="M244 198L258 200M277 200L292 200"/>
+  <!-- The shaft is a modest tapered masonry structure, not a broad decorative basin. -->
+  <path id="well-shaft" d="M254 155C255 173 258 190 263 201C274 205 291 205 302 201C307 190 309 173 310 155Z" fill="#99958a" stroke="#6f7168" stroke-width=".85" stroke-linejoin="round"/>
+  <g id="well-masonry" stroke="#74756c" stroke-width=".65" stroke-linejoin="round">
+    <path d="M255 158C261 160 267 161 274 160L273 174C267 174 261 173 256 171Z" fill="#b5ae9e"/>
+    <path d="M275 160C282 161 289 160 295 159L296 173C289 174 281 174 273 174Z" fill="#c0b7a5"/>
+    <path d="M296 159C301 158 306 157 309 156L308 171C304 172 300 173 296 173Z" fill="#aaa796"/>
+    <path d="M257 173C263 175 269 175 276 174L277 188C270 189 264 188 259 186Z" fill="#a39e91"/>
+    <path d="M277 174C284 174 290 174 297 173L297 187C290 189 284 189 277 188Z" fill="#b7b09e"/>
+    <path d="M298 173C302 172 306 171 308 171L306 185C303 186 300 187 297 187Z" fill="#9b988c"/>
+    <path d="M260 187C266 189 272 189 279 188L280 201C273 202 268 202 263 200Z" fill="#b6ad9b"/>
+    <path d="M280 188C287 189 293 188 298 187L302 201C295 203 287 203 280 201Z" fill="#c0b6a4"/>
+    <path d="M299 187C302 186 305 185 306 185L302 201C301 201 300 201 298 201Z" fill="#a29d90"/>
   </g>
-  <!-- A thick stone coping forms one continuous rim around a real opening. -->
-  <path id="well-outer-coping" d="M218 154C232 141 254 136 279 136C304 136 326 141 340 154C326 167 304 172 279 172C254 172 232 167 218 154Z" fill="#d3c8ae" stroke="#697666" stroke-width="1.9" stroke-linejoin="round"/>
-  <ellipse id="well-opening" cx="279" cy="154" rx="48" ry="10.5" fill="#3e5047" stroke="#687565" stroke-width="1.5"/>
-  <path d="M240 154C250 159 264 161 279 161C294 161 308 159 318 154" fill="none" stroke="#607269" stroke-width="1.1" stroke-linecap="round" opacity=".82"/>
-  <!-- Rope passes over the pulley and descends into the well; the bucket hangs inside the aperture. -->
-  <path id="well-rope" d="M278.5 93C273 103 282 114 279 125C276 135 280 143 279 151" fill="none" stroke="#b49a6c" stroke-width="2" stroke-linecap="round"/>
-  <path id="well-bucket" d="M273 149L285 149L283.5 164C281 166.5 277 166.5 274.5 164Z" fill="#8d7958" stroke="#594f40" stroke-width="1.05" stroke-linejoin="round"/>
-  <path d="M273 148C276 144.5 282 144.5 285 148" fill="none" stroke="#d0b88a" stroke-width="1.1" stroke-linecap="round"/>
-  <!-- The near inner rim is drawn last, establishing the correct depth order. -->
-  <path id="well-opening-front-edge" d="M231 154C244 162 261 166 279 166C297 166 314 162 327 154" fill="none" stroke="#687565" stroke-width="1.8" stroke-linecap="round"/>
+  <g id="masonry-joints" fill="none" stroke="#e0d6c4" stroke-width=".7" stroke-linecap="round" opacity=".56">
+    <path d="M260 163C264 164 268 165 271 164M279 164C284 165 289 164 292 163"/>
+    <path d="M262 179C267 180 271 180 274 179M282 180C287 180 291 179 294 178"/>
+    <path d="M266 194C270 195 274 195 277 194M284 195C289 195 293 194 297 193"/>
+  </g>
+  <!-- A thin stone coping defines the opening without visually overpowering the masonry. -->
+  <ellipse id="well-outer-coping" cx="282" cy="155" rx="30" ry="7" fill="#bdb4a2" stroke="#77776d" stroke-width=".8"/>
+  <ellipse id="well-opening" cx="282" cy="155" rx="22.5" ry="4.25" fill="#42483f"/>
+  <!-- The rope falls almost vertically from the windlass into the opening. -->
+  <path id="well-rope" d="M282 112C280 122 283 132 282 146" fill="none" stroke="#a48b62" stroke-width="1.15" stroke-linecap="round"/>
+  <path id="well-bucket" d="M279 147C281 146 284 146 286 147L285 156C283 158 280 157 279 156Z" fill="#756247" stroke="#514a3c" stroke-width=".7" stroke-linejoin="round"/>
+  <path d="M279 147C280 144 285 144 286 147" fill="none" stroke="#c1aa80" stroke-width=".85" stroke-linecap="round"/>
+  <!-- The near rim overlaps the bucket, making its position inside the shaft clear. -->
+  <path id="well-opening-front-edge" d="M253 155C266 161 298 161 311 155" fill="none" stroke="#74756b" stroke-width="1.25" stroke-linecap="round"/>
 </g>
 </svg>
