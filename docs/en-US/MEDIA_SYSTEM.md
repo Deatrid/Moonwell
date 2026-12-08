@@ -73,6 +73,8 @@ Illustrations may be used in empty states, welcome and information areas, catalo
 
 Each illustration must have a defined purpose, placement, and expected contribution to understanding. Illustrations must not be added merely to fill empty space. The first illustration, `overview-welcome.svg`, is used in the Overview welcome area as a decorative visual anchor; it conveys no essential data and does not replace text.
 
+When an illustration depicts real-world referents—such as celestial bodies, plants, architectural objects, tools, or natural materials—their silhouettes, structures, proportions, perspective, and connections must remain plausible. Simplify the graphic treatment, not the object's defining construction. Remove uncertain details or objects that cannot be represented accurately enough; prefer fewer convincing elements and a clear composition.
+
 ### 4.4. Animation and motion
 
 Animation primarily supports state changes, navigation, and feedback: revealing or closing areas, expanding content, selection, confirmation, and indicator updates.
