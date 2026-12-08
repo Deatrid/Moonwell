@@ -778,7 +778,7 @@ def check_document_language_routing(paths: list[str], root: Path) -> None:
         )
 
         for line_number, line in enumerate(visible.splitlines(), start=1):
-            for match in re.finditer(r"(?<!!)\\[[^\\]]*\\]\\(([^)]+)\\)", line):
+            for match in re.finditer(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", line):
                 raw_target = match.group(1).strip().strip("<>")
                 parsed = urlsplit(raw_target)
                 if parsed.scheme or parsed.netloc or not parsed.path:
