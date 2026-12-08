@@ -16,6 +16,10 @@ SPDX-License-Identifier: GPL-3.0-only
     body { max-width: 1120px; margin: 0 auto; padding: 36px 24px 56px; line-height: 1.5; }
     h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(30px, 5vw, 42px); font-weight: 400; }
     .intro { max-width: 700px; margin: 12px 0 28px; color: #5d6c61; }
+    .illustration-section { margin-top: 34px; }
+    .illustration-section h2 { margin: 0 0 12px; font-family: Georgia, serif; font-size: 23px; font-weight: 400; }
+    .illustration-figure { align-items: center; flex-wrap: wrap; }
+    .illustration-figure img { flex: 0 1 400px; width: min(100%, 400px); height: auto; border-radius: 8px; background: #edf2e9; }
     .icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     figure { display: flex; align-items: center; gap: 13px; min-width: 0; margin: 0; padding: 14px; border: 1px solid #e1e6dc; border-radius: 10px; background: #fffefa; }
     figure > span { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border-radius: 8px; background: #eef2e9; color: #405d49; }
@@ -33,7 +37,7 @@ SPDX-License-Identifier: GPL-3.0-only
   <header>
     <p>Moonwell · Original media</p>
     <h1>Оригинальные пиктограммы</h1>
-    <p class="intro">Первая редакция самостоятельных векторных знаков. Пиктограммы наследуют текущий цвет интерфейса, не задают отдельную палитру и не являются стабильным публичным API.</p>
+    <p class="intro">Оригинальные медиа Moonwell: 16 функциональных SVG-пиктограмм и первая векторная иллюстрация для приветственной области Overview. Пиктограммы наследуют цвет интерфейса; иллюстрация использует собственную сдержанную палитру. Материалы не образуют стабильный публичный API.</p>
   </header>
   <main>
     <section class="icon-grid" aria-label="Набор пиктограмм">
@@ -101,6 +105,14 @@ SPDX-License-Identifier: GPL-3.0-only
       <span><img src="../../assets/graphics/icons/chevron-right.svg" width="24" height="24" alt=""></span>
       <figcaption><strong>Далее</strong><small>Chevron right</small><code>chevron-right.svg</code></figcaption>
     </figure>
+    </section>
+    <section class="illustration-section" aria-labelledby="illustration-title">
+      <h2 id="illustration-title">Первая иллюстрация</h2>
+      <figure class="illustration-figure">
+        <img src="../../assets/graphics/illustrations/overview-welcome.svg" width="400" height="240" alt="" aria-hidden="true">
+        <figcaption><strong>Приветственная сцена</strong><small>Overview welcome</small><code>overview-welcome.svg</code></figcaption>
+      </figure>
+      <p class="intro">Самостоятельная сцена для визуального оформления приветственной области. Она не несёт обязательных данных и не заменяет текст интерфейса.</p>
     </section>
   </main>
   <footer>
