@@ -121,12 +121,12 @@ class OverviewLocalizationTests(unittest.TestCase):
 
         css_resources = [
             match.group(1).strip().strip("'\\\"")
-            for match in re.finditer(r"url\\((.*?)\\)", self.css, flags=re.IGNORECASE)
+            for match in re.finditer(r"url\((.*?)\)", self.css, flags=re.IGNORECASE)
         ]
         css_resources.extend(
             match.group(1)
             for match in re.finditer(
-                r"@import\\s+(?:url\\()?\\s*['\\\"]([^'\\\"]+)",
+                r"@import\s+(?:url\()?\s*['\"]([^'\"]+)",
                 self.css,
                 flags=re.IGNORECASE,
             )
@@ -141,12 +141,12 @@ class OverviewLocalizationTests(unittest.TestCase):
 
     def test_prototype_does_not_use_obvious_network_apis(self) -> None:
         forbidden_patterns = (
-            r"\\bfetch\\s*\\(",
-            r"\\bXMLHttpRequest\\b",
-            r"\\bWebSocket\\b",
-            r"\\bEventSource\\b",
-            r"\\bnavigator\\.sendBeacon\\b",
-            r"\\bimport\\s*\\(",
+            r"\bfetch\s*\(",
+            r"\bXMLHttpRequest\b",
+            r"\bWebSocket\b",
+            r"\bEventSource\b",
+            r"\bnavigator\.sendBeacon\b",
+            r"\bimport\s*\(",
         )
         for pattern in forbidden_patterns:
             with self.subTest(pattern=pattern):
