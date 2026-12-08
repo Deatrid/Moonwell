@@ -720,7 +720,9 @@ def discover_document_localization_pairs(
 
 
 def check_readme_language_routing(paths: list[str], root: Path) -> None:
+    """Require landing pages to link only to their own documentation edition."""
     known = set(paths)
+    root_resolved = root.resolve()
     landing_pages = (
         ("README.md", "README.en-US.md", "Russian"),
         ("README.en-US.md", "README.md", "English"),
@@ -731,19 +733,26 @@ def check_readme_language_routing(paths: list[str], root: Path) -> None:
         content = read(page, root)
         if content is None:
             continue
-        targets = re.findall(r"\]\(([^)]+)\)", markdown_without_fences(content))
-        local_targets: list[str] = []
-        for raw_target in targets:
+
+        targets: list[str] = []
+        for raw_target in re.findall(r"!?[[^\]]*\]\(([^)]+)\)", markdown_without_fences(content)):
             target = raw_target.strip().strip("<>")
             parsed = urlsplit(target)
-            if parsed.scheme or parsed.netloc:
+            if parsed.scheme or parsed.netloc or not parsed.path:
                 continue
-            local_targets.append(unquote(parsed.path))
 
-        if switch_target not in local_targets:
+            candidate = (root / page).parent / unquote(parsed.path)
+            try:
+                normalized = candidate.resolve(strict=False).relative_to(root_resolved).as_posix()
+            except (OSError, ValueError):
+                # The general Markdown link checker reports paths outside the repository.
+                continue
+            targets.append(normalized)
+
+        if switch_target not in targets:
             fail(f"{page}: missing language switch link to {switch_target}")
 
-        for target in local_targets:
+        for target in targets:
             if locale == "Russian" and target.startswith("docs/en-US/"):
                 fail(f"{page}: Russian landing page must link to Russian documentation, not {target}")
             elif (
@@ -778,7 +787,7 @@ def check_document_language_routing(paths: list[str], root: Path) -> None:
         )
 
         for line_number, line in enumerate(visible.splitlines(), start=1):
-            for match in re.finditer(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", line):
+            for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", line):
                 raw_target = match.group(1).strip().strip("<>")
                 parsed = urlsplit(raw_target)
                 if parsed.scheme or parsed.netloc or not parsed.path:
@@ -835,7 +844,7 @@ def check_markdown(
             if index and lines[index - 1].strip():
                 fail(f"{path}:{index + 1}: blank line required before Markdown heading")
 
-        for raw_target in re.findall(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", visible):
+        for raw_target in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", visible):
             target = raw_target.strip().strip("<>")
             if not target or target.startswith("#"):
                 continue
