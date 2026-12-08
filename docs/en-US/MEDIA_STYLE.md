@@ -88,7 +88,7 @@ Automated icon tests check set membership, XML structure, dimensions, viewBox, c
 | Format and canvas | SVG, 400 × 240; `viewBox="0 0 400 240"` |
 | Background | Transparent; the scene contains its own flat color areas |
 | Purpose | A visual anchor for the Overview welcome area and support for Moonwell's calm natural identity |
-| Use | To the right of welcome text; responsive sizing without clipping or text overlap |
+| Use | To the right of text on wide screens; below it on narrow screens; without arbitrary cropping or text overlap |
 | Accessibility | Decorative images beside complete text; `alt=""` and `aria-hidden="true"` |
 | Layers | Environment, tree, and well are separate SVG files with the same canvas and `viewBox` |
 | Placement | Layers are stacked in one coordinate system; on narrow screens they occupy a dedicated lower area of the panel |
