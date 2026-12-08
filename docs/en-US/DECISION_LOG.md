@@ -308,6 +308,7 @@ Each entry must contain:
 - **Acceptance criteria:** Background forms do not meet the canvas edge without compositional reason; main objects have coherent dimensions, ground contact, and perspective; the road has visible side boundaries, an in-canvas beginning, and a logical endpoint near its destination; the composition remains legible when reduced.
 - **Validation:** Coordinate bounds of selected SVG contours, key object proportions, and road geometry are tested automatically; visual judgment of smoothness and artistic credibility remains a manual review.
 - **Limitations:** This decision does not prescribe one universal percentage for internal margins, object scale, or perspective scheme across all genres.
+
 ### MW-DEC-028 — Restrained object-led stylization for the Overview illustration
 
 - **Type:** Current decision
