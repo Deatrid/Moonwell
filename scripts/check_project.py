@@ -735,7 +735,7 @@ def check_readme_language_routing(paths: list[str], root: Path) -> None:
             continue
 
         targets: list[str] = []
-        for raw_target in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", markdown_without_fences(content)):
+        for raw_target in re.findall(r"\]\(([^)]+)\)", markdown_without_fences(content)):
             target = raw_target.strip().strip("<>")
             parsed = urlsplit(target)
             if parsed.scheme or parsed.netloc or not parsed.path:
@@ -787,7 +787,7 @@ def check_document_language_routing(paths: list[str], root: Path) -> None:
         )
 
         for line_number, line in enumerate(visible.splitlines(), start=1):
-            for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", line):
+            for match in re.finditer(r"\]\(([^)]+)\)", line):
                 raw_target = match.group(1).strip().strip("<>")
                 parsed = urlsplit(raw_target)
                 if parsed.scheme or parsed.netloc or not parsed.path:
@@ -844,7 +844,7 @@ def check_markdown(
             if index and lines[index - 1].strip():
                 fail(f"{path}:{index + 1}: blank line required before Markdown heading")
 
-        for raw_target in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", visible):
+        for raw_target in re.findall(r"\]\(([^)]+)\)", visible):
             target = raw_target.strip().strip("<>")
             if not target or target.startswith("#"):
                 continue
