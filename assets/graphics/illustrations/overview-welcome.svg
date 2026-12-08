@@ -20,101 +20,25 @@ SPDX-License-Identifier: GPL-3.0-only
 <g id="tree-layer">
   <ellipse id="tree-shadow" cx="102" cy="208" rx="31" ry="3.1" fill="#4d5849" opacity=".18"/>
   <path id="tree-trunk" d="M96 211C100 193 102 174 101 158C99 144 91 132 80 120C92 127 101 138 106 151C111 134 124 116 140 103C128 118 117 137 114 155C112 174 116 195 122 210C113 206 104 206 96 211Z" fill="#665b49"/>
-  <g id="tree-branches" fill="none" stroke="#645a48" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path id="tree-crown" d="M51 135C45 130 48 121 55 116C50 108 54 99 63 96C59 88 66 80 77 82C81 72 92 68 102 73C110 64 124 66 130 76C141 73 149 81 146 91C157 97 157 107 149 113C155 121 148 131 138 132C136 141 125 145 115 138C107 146 95 142 89 136C80 142 69 139 64 133C58 138 53 137 51 135Z" fill="#65725b"/>
+  <g id="foliage-planes">
+    <path d="M58 113C65 101 77 94 89 97L97 92L102 101C93 111 82 116 70 118Z" fill="#7e896d"/>
+    <path d="M88 82C96 72 108 71 115 78L125 74L129 84C120 92 108 92 99 89Z" fill="#89917a"/>
+    <path d="M116 116C125 104 137 101 145 108L151 116L142 124L130 127Z" fill="#596a54"/>
+  </g>
+  <g id="tree-branches" fill="none" stroke="#514b3e" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" opacity=".58">
     <path d="M103 158C94 145 82 134 69 126C64 123 61 119 59 114"/>
     <path d="M106 150C115 134 127 119 140 108C145 103 149 98 150 92"/>
     <path d="M104 143C102 128 102 114 107 99"/>
     <path d="M111 169C122 156 136 147 150 143C155 141 158 138 160 134"/>
     <path d="M99 176C90 166 82 161 71 158"/>
   </g>
-  <path d="M101 175C100 189 101 199 103 206M96 194C89 201 84 205 79 208M114 193C119 199 124 203 129 207" fill="none" stroke="#a18e6d" stroke-width=".9" stroke-linecap="round" opacity=".48"/>
-  <g id="tree-crown">
-    <path d="M92 66C88 60 84 60 81 64C85 69 89 70 92 66Z" fill="#7d896c"/>
-    <path d="M97 63C95 57 97 53 101 50C105 56 103 61 97 63Z" fill="#8c967b"/>
-    <path d="M112 61C115 55 120 54 124 57C122 63 117 65 112 61Z" fill="#6d7b60"/>
-    <path d="M123 70C129 65 134 66 137 70C133 76 128 76 123 70Z" fill="#859075"/>
-    <path d="M84 77C79 71 74 72 71 76C76 81 81 82 84 77Z" fill="#6b795e"/>
-    <path d="M96 78C92 72 87 73 84 77C89 82 93 83 96 78Z" fill="#879175"/>
-    <path d="M119 80C124 74 130 75 133 80C128 85 123 85 119 80Z" fill="#738166"/>
-    <path d="M106 84C102 79 98 80 95 84C99 88 103 89 106 84Z" fill="#64725a"/>
-    <path d="M77 91C72 86 67 87 64 91C69 95 74 96 77 91Z" fill="#899278"/>
-    <path d="M88 95C82 90 77 92 75 96C80 101 85 100 88 95Z" fill="#6f7e62"/>
-    <path d="M99 96C94 90 89 92 87 97C92 101 97 101 99 96Z" fill="#899378"/>
-    <path d="M110 95C115 90 120 91 123 95C119 100 114 100 110 95Z" fill="#758267"/>
-    <path d="M124 97C130 91 135 93 137 98C132 103 127 102 124 97Z" fill="#64725a"/>
-    <path d="M138 88C143 82 148 84 150 88C146 93 141 93 138 88Z" fill="#879075"/>
-    <path d="M151 96C156 91 161 94 162 99C157 103 153 101 151 96Z" fill="#6f7b60"/>
-    <path d="M47 106C42 100 39 101 37 105C41 110 45 111 47 106Z" fill="#7d896d"/>
-    <path d="M55 91C51 85 46 86 44 90C48 95 52 95 55 91Z" fill="#8b957b"/>
-    <path d="M59 81C56 76 52 76 49 79C52 84 56 85 59 81Z" fill="#6a795d"/>
-    <path d="M66 118C60 113 55 115 53 119C58 123 63 122 66 118Z" fill="#879176"/>
-    <path d="M79 119C73 114 68 116 66 121C71 125 76 124 79 119Z" fill="#68765c"/>
-    <path d="M93 119C88 114 83 116 81 121C86 125 91 124 93 119Z" fill="#899278"/>
-    <path d="M104 110C109 104 115 105 117 110C112 115 107 115 104 110Z" fill="#748265"/>
-    <path d="M118 110C123 104 128 106 130 111C125 116 120 115 118 110Z" fill="#8c957b"/>
-    <path d="M137 119C143 113 148 116 149 121C144 125 139 124 137 119Z" fill="#7b876a"/>
-    <path d="M150 127C156 122 160 124 161 129C156 133 152 132 150 127Z" fill="#69775c"/>
-    <path d="M129 132C134 127 139 129 141 133C137 138 132 137 129 132Z" fill="#899278"/>
-    <path d="M58 129C53 124 49 126 48 130C52 134 56 134 58 129Z" fill="#778469"/>
-    <path d="M72 142C67 137 62 139 61 143C66 147 70 147 72 142Z" fill="#899277"/>
-    <path d="M86 143C81 137 76 139 74 144C79 148 84 148 86 143Z" fill="#6b795d"/>
-    <path d="M102 145C97 139 92 141 90 146C95 150 100 150 102 145Z" fill="#849075"/>
-    <path d="M117 145C113 139 108 141 106 146C111 150 115 150 117 145Z" fill="#65735a"/>
-    <path d="M132 144C128 138 123 140 121 145C126 149 130 149 132 144Z" fill="#889176"/>
-    <path d="M145 137C150 132 155 134 156 139C151 143 147 142 145 137Z" fill="#6d7b60"/>
-    <path d="M65 106C61 101 57 102 55 106C59 110 63 110 65 106Z" fill="#92a083"/>
-    <path d="M89 106C85 101 81 103 79 107C83 111 87 110 89 106Z" fill="#748166"/>
-    <path d="M116 127C121 122 126 124 127 128C123 133 118 132 116 127Z" fill="#9aa287"/>
-    <path d="M151 110C156 105 161 108 162 112C158 117 153 115 151 110Z" fill="#8e987d"/>
-  </g>
-  <g id="foliage-planes" fill="none" stroke="#a8ae91" stroke-width=".75" stroke-linecap="round" opacity=".58">
-    <path d="M62 103C68 98 73 96 78 96"/>
-    <path d="M95 78C100 75 105 75 109 77"/>
-    <path d="M133 109C138 106 143 107 146 111"/>
-    <path d="M79 133C85 129 90 129 94 132"/>
+  <g id="foliage-highlights" fill="none" stroke="#a8ae91" stroke-width=".8" stroke-linecap="round" opacity=".58">
+    <path d="M64 105C72 99 79 97 86 99"/>
+    <path d="M96 79C102 75 109 76 114 80"/>
+    <path d="M132 108C138 105 144 106 148 110"/>
+    <path d="M77 132C84 127 91 127 97 131"/>
   </g>
   <path id="tree-root-contact" d="M96 210C89 211 83 212 77 213M111 209C118 210 123 212 129 214" fill="none" stroke="#665b49" stroke-width="1.6" stroke-linecap="round"/>
-</g>
-<g id="well-layer" transform="translate(22.56 16.4) scale(0.92)">
-  <ellipse id="well-shadow" cx="282" cy="204" rx="33" ry="3.6" fill="#4d5849" opacity=".18"/>
-  <!-- The timber standards carry a compact horizontal windlass. -->
-  <g id="well-draw-frame">
-    <path d="M255 105C255 120 255 139 257 158C259 159 261 159 263 158C261 139 261 120 262 105Z" fill="#695a45"/>
-    <path d="M301 105C301 121 302 140 302 158C304 159 306 159 308 157C306 138 306 120 307 105Z" fill="#5e503f"/>
-    <path d="M251 101L311 100L310 105L253 106Z" fill="#74634a"/>
-  </g>
-  <g id="frame-grain" fill="none" stroke="#b29a72" stroke-width=".75" stroke-linecap="round" opacity=".62">
-    <path d="M258 112C258 124 258 137 259 147M304 111C304 125 304 139 305 148M255 102C273 101 292 101 308 102"/>
-  </g>
-  <g id="well-windlass">
-    <path d="M259 107C271 105 292 105 304 107L304 112C291 110 272 110 259 112Z" fill="#544735"/>
-    <ellipse cx="260" cy="109.5" rx="2.2" ry="3" fill="#8e7958"/>
-    <ellipse cx="303" cy="109.5" rx="2.2" ry="3" fill="#8e7958"/>
-    <path d="M304 109C309 110 312 114 313 118" fill="none" stroke="#68583f" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M310 118C313 119 316 119 318 118" fill="none" stroke="#544735" stroke-width="2.2" stroke-linecap="round"/>
-  </g>
-  <path id="well-shaft" d="M254 155C255 173 258 190 263 201C274 205 291 205 302 201C307 190 309 173 310 155Z" fill="#99958a" stroke="#6f7168" stroke-width=".8" stroke-linejoin="round"/>
-  <g id="well-masonry" stroke="#74756c" stroke-width=".55" stroke-linejoin="round">
-    <path d="M255 158C261 160 267 161 274 160L273 174C267 174 261 173 256 171Z" fill="#b5ae9e"/>
-    <path d="M275 160C282 161 289 160 295 159L296 173C289 174 281 174 273 174Z" fill="#c0b7a5"/>
-    <path d="M296 159C301 158 306 157 309 156L308 171C304 172 300 173 296 173Z" fill="#aaa796"/>
-    <path d="M257 173C263 175 269 175 276 174L277 188C270 189 264 188 259 186Z" fill="#a39e91"/>
-    <path d="M277 174C284 174 290 174 297 173L297 187C290 189 284 189 277 188Z" fill="#b7b09e"/>
-    <path d="M298 173C302 172 306 171 308 171L306 185C303 186 300 187 297 187Z" fill="#9b988c"/>
-    <path d="M260 187C266 189 272 189 279 188L280 201C273 202 268 202 263 200Z" fill="#b6ad9b"/>
-    <path d="M280 188C287 189 293 188 298 187L302 201C295 203 287 203 280 201Z" fill="#c0b6a4"/>
-    <path d="M299 187C302 186 305 185 306 185L302 201C301 201 300 201 298 201Z" fill="#a29d90"/>
-  </g>
-  <g id="masonry-joints" fill="none" stroke="#e0d6c4" stroke-width=".65" stroke-linecap="round" opacity=".5">
-    <path d="M260 163C264 164 268 165 271 164M279 164C284 165 289 164 292 163"/>
-    <path d="M262 179C267 180 271 180 274 179M282 180C287 180 291 179 294 178"/>
-    <path d="M266 194C270 195 274 195 277 194M284 195C289 195 293 194 297 193"/>
-  </g>
-  <ellipse id="well-outer-coping" cx="282" cy="155" rx="29" ry="6.5" fill="#bdb4a2" stroke="#77776d" stroke-width=".75"/>
-  <ellipse id="well-opening" cx="282" cy="155" rx="23" ry="4.1" fill="#42483f"/>
-  <path id="well-rope" d="M282 112C280 122 283 132 282 146" fill="none" stroke="#a48b62" stroke-width="1.05" stroke-linecap="round"/>
-  <path id="well-bucket" d="M279 147C281 146 284 146 286 147L285 156C283 158 280 157 279 156Z" fill="#756247" stroke="#514a3c" stroke-width=".65" stroke-linejoin="round"/>
-  <path d="M279 147C280 144 285 144 286 147" fill="none" stroke="#c1aa80" stroke-width=".8" stroke-linecap="round"/>
-  <path id="well-opening-front-edge" d="M253 155C266 161 298 161 311 155" fill="none" stroke="#74756b" stroke-width="1.2" stroke-linecap="round"/>
 </g>
 </svg>
