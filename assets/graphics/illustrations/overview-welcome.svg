@@ -12,9 +12,9 @@ SPDX-License-Identifier: GPL-3.0-only
   <path id="foreground-ground" d="M22 202C41 195 64 195 87 198C112 201 136 205 161 202C188 198 214 196 240 199C267 202 292 200 316 197C340 194 362 198 378 204C384 207 384 213 379 217C361 221 344 218 326 219C301 222 280 219 256 221C230 223 210 219 186 221C160 224 138 219 114 221C88 222 64 219 43 221C31 221 24 215 22 208C21 206 21 204 22 202Z" fill="#aebeaa" opacity=".94"/>
   <path id="foreground-light-plane" d="M34 207C58 201 81 204 103 207C126 210 147 213 169 209C192 205 214 204 236 207" fill="none" stroke="#d5dfcf" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
   <!-- The path begins within the clearing, narrows in perspective, and ends before the well. -->
-  <path id="winding-path" d="M148 215C156 205 169 197 183 189C193 183 203 177 207 173Q213 173 218 177C210 186 197 192 188 198C175 208 170 216 168 222Q156 221 148 215Z" fill="#d9c9aa"/>
-  <path id="path-light-edge" d="M153 213C163 204 175 196 189 188C199 182 208 176 212 175" fill="none" stroke="#eee2c7" stroke-width="1.35" stroke-linecap="round" opacity=".88"/>
-  <path id="path-shadow-edge" d="M168 220C176 210 187 202 200 194C209 188 215 183 218 179" fill="none" stroke="#9d9d7e" stroke-width="1.2" stroke-linecap="round" opacity=".62"/>
+  <path id="winding-path" d="M138 216C150 205 165 195 182 187C194 181 205 177 211 175Q218 174 224 179C214 187 203 192 191 199C177 208 169 216 166 224Q150 222 138 216Z" fill="#d9c9aa"/>
+  <path id="path-light-edge" d="M144 215C157 204 170 195 186 188C197 182 207 178 213 176" fill="none" stroke="#eee2c7" stroke-width="1.35" stroke-linecap="round" opacity=".88"/>
+  <path id="path-shadow-edge" d="M165 222C174 211 186 202 198 195C211 188 218 183 223 180" fill="none" stroke="#9d9d7e" stroke-width="1.2" stroke-linecap="round" opacity=".62"/>
   <!-- The moon stays comfortably inside the open upper-right area. -->
   <path id="moon-crescent" d="M339.2 25.8A19.5 19.5 0 1 0 339.2 60.2A17.8 17.8 0 0 1 339.2 25.8Z" fill="#e5d5a6" stroke="#a99b77" stroke-width="1.1" stroke-linejoin="round"/>
   <!-- Distant vegetation remains subordinate and inset from the image perimeter. -->
