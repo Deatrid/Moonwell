@@ -294,6 +294,7 @@ Each entry must contain:
 - **Acceptance criteria:** The master image reads as one complete scene; each layer uses the shared `viewBox` and exactly matches its corresponding master group; layers have individual provenance records and contain no external or active resources; Overview uses all three layers while preserving the text; the illustration reflows on narrow screens without overlapping text; the gallery displays the complete composition.
 - **Validation:** Fragment identity, XML, SPDX, registry, and local references are checked automatically. Visual review of the rendered composition and actual browser responsiveness is recorded separately; passing CI does not replace these checks.
 - **Limitations:** The three layers are made for the specific Overview composition and are not declared a universal asset set, public API, graphics pipeline, or component library.
+
 ### MW-DEC-027 — Object scale, compositional framing, and complete elongated forms
 
 - **Type:** Current decision
