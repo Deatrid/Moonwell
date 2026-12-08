@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Deatrid
 SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
-<g id="well-layer">
+<g id="well-layer" transform="translate(22.56 16.4) scale(0.92)">
   <ellipse id="well-shadow" cx="282" cy="204" rx="33" ry="3.6" fill="#4d5849" opacity=".18"/>
   <!-- The timber standards carry a compact horizontal windlass. -->
   <g id="well-draw-frame">
