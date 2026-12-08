@@ -31,6 +31,8 @@ The specification for each component or pattern defines the applicable variants 
 
 A component does not have to implement every listed state. Inapplicable states must be identified in the specification with a brief explanation.
 
+For the current Overview, Moonwell applies an additional internal distinguishability target: the boundaries of the task input, checkbox, and language button, as well as the focus outline, must provide at least 3:1 contrast against the tested adjacent backgrounds. This is a conservative, consistent project baseline. It does not claim that [WCAG 2.2 Success Criterion 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) requires a separate contrasting border for every control with a visible text label; the W3C Understanding document describes that exception.
+
 ## 3. Visual regression
 
 Visual baselines are created only for approved components or demonstrations in a fixed environment. Each baseline set records the browser and version, operating system, viewport size, scale, color scheme, locale, fonts, and reduced-motion settings.
