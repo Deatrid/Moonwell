@@ -74,8 +74,12 @@ REQUIRED = {
     "docs/en-US/DEVELOPMENT.md",
     "docs/DECISION_LOG.md",
     "docs/en-US/DECISION_LOG.md",
+    "examples/overview/index.html",
+    "examples/overview/styles.css",
+    "examples/overview/app.js",
     "scripts/check_project.py",
     "tests/test_check_project.py",
+    "tests/test_overview.py",
     ".github/workflows/project-validation.yml",
 }
 
@@ -750,6 +754,64 @@ def check_readme_language_routing(paths: list[str], root: Path) -> None:
                 fail(f"{page}: English landing page must link to English documentation, not {target}")
 
 
+def check_document_language_routing(paths: list[str], root: Path) -> None:
+    """Keep document links in their own language edition, except the edition switch."""
+    known = set(paths)
+    root_resolved = root.resolve()
+
+    for path in sorted(known):
+        if not path.startswith("docs/") or PurePosixPath(path).suffix.lower() != ".md":
+            continue
+
+        is_english = path.startswith("docs/en-US/")
+        relative = path[len("docs/en-US/"):] if is_english else path[len("docs/"):]
+        paired_document = f"docs/{relative}" if is_english else f"docs/en-US/{relative}"
+        content = read(path, root)
+        if content is None:
+            continue
+
+        visible = markdown_without_fences(content)
+        switch_labels = (
+            ("russian edition", "русская версия", "русская редакция")
+            if is_english
+            else ("english edition", "английская версия", "английская редакция")
+        )
+
+        for line_number, line in enumerate(visible.splitlines(), start=1):
+            for match in re.finditer(r"(?<!!)\\[[^\\]]*\\]\\(([^)]+)\\)", line):
+                raw_target = match.group(1).strip().strip("<>")
+                parsed = urlsplit(raw_target)
+                if parsed.scheme or parsed.netloc or not parsed.path:
+                    continue
+
+                candidate = (root / path).parent / unquote(parsed.path)
+                try:
+                    target_path = candidate.resolve(strict=False).relative_to(root_resolved).as_posix()
+                except (OSError, ValueError):
+                    # The general Markdown link checker reports escaping paths.
+                    continue
+
+                crosses_language = (
+                    target_path.startswith("docs/en-US/")
+                    if not is_english
+                    else target_path.startswith("docs/") and not target_path.startswith("docs/en-US/")
+                )
+                if not crosses_language:
+                    continue
+
+                line_prefix = line[:match.start()].casefold()
+                is_explicit_switch = (
+                    target_path == paired_document
+                    and any(label in line_prefix for label in switch_labels)
+                )
+                if not is_explicit_switch:
+                    edition = "Russian" if is_english else "English"
+                    fail(
+                        f"{path}:{line_number}: document link crosses into the {edition} "
+                        "documentation edition; use the labelled edition switch only"
+                    )
+
+
 def check_markdown(
     paths: list[str],
     root: Path | None = None,
@@ -801,6 +863,7 @@ def check_markdown(
 
     all_pairs = list(pairs) + discover_document_localization_pairs(paths)
     check_readme_language_routing(paths, root)
+    check_document_language_routing(paths, root)
 
     for russian, english in sorted(set(all_pairs)):
         if russian not in known or english not in known:
