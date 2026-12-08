@@ -208,7 +208,12 @@ class IllustrationTests(unittest.TestCase):
             for element in root.iter()
             if "id" in element.attrib
         }
-        crown_points = path_coordinate_pairs(elements["tree-crown"].attrib["d"])
+        crown_points = [
+            point
+            for element in elements["tree-crown"].iter()
+            if element.tag == f"{SVG_NAMESPACE}path"
+            for point in path_coordinate_pairs(element.attrib.get("d", ""))
+        ]
         crown_x, crown_y = zip(*crown_points)
         crown_width = max(crown_x) - min(crown_x)
         tree_height = max(
@@ -286,7 +291,8 @@ class IllustrationTests(unittest.TestCase):
         }
 
         self.assertEqual(elements["tree-trunk"].tag, f"{SVG_NAMESPACE}path")
-        self.assertEqual(elements["tree-crown"].tag, f"{SVG_NAMESPACE}path")
+        self.assertEqual(elements["tree-crown"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(len(elements["tree-crown"]), 5)
         self.assertEqual(elements["well-draw-frame"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(len(elements["well-draw-frame"]), 3)
