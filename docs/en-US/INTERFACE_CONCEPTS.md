@@ -33,7 +33,7 @@ Initial demonstrations use plain HTML, CSS, and JavaScript without UI frameworks
 
 **Task:** Understand the state of a workspace quickly and identify the next step.
 
-Contents: compact navigation; welcome and context; active, completed, and total task counts derived from the same current list; current task list; recent activity. All metrics must reflect the interface's current state rather than unrelated sample numbers. Actions: add a task, mark it complete, and return it to the active state. Russian and English text can be switched without reloading; the date, counters, activity feed, and announcements follow the selected language. The welcome area includes an original decorative SVG illustration that does not replace text or convey essential data.
+Contents: compact navigation; welcome and context; active, completed, and total task counts derived from the same current list; current task list; recent activity. All metrics must reflect the interface's current state rather than unrelated sample numbers. Actions: add a task, mark it complete, and return it to the active state. Russian and English text can be switched without reloading; the date, counters, activity feed, and announcements follow the selected language. The welcome area includes an original decorative SVG composition that does not replace text or convey essential data. For responsive placement, the composition is divided into coordinated SVG layers for the environment, tree, and well, all sharing one coordinate system; they form one scene on wide screens and move into a dedicated lower area of the welcome panel on narrow screens.
 
 Do not add charts or metrics merely to fill space. Every metric should support a decision.
 
