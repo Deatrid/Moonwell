@@ -39,6 +39,16 @@ Choose the page language:
 
 This English page links only to English editions of project documents. Russian editions are available from the Russian-language page.
 
+## Run Overview locally
+
+From the root of a cloned repository, start Python's built-in HTTP server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://127.0.0.1:8000/examples/overview/` in a browser. Stop the server with `Ctrl+C`. No additional dependencies are required. Added tasks and state changes exist only in the open page and reset when it is reloaded.
+
 ## Project validation
 
 Local dependency installation and validation commands are documented in the [development workflow](docs/en-US/DEVELOPMENT.md). Automated checks cover file inventory, SPDX notices, registered exceptions, Markdown, local links, and synchronization of language editions.
