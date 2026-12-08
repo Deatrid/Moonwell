@@ -4,27 +4,25 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
 <g id="well-layer">
-  <ellipse id="well-shadow" cx="282" cy="204" rx="34" ry="4" fill="#4d5849" opacity=".18"/>
-  <!-- Two timber standards carry a compact windlass above the shaft. -->
+  <ellipse id="well-shadow" cx="282" cy="204" rx="33" ry="3.6" fill="#4d5849" opacity=".18"/>
+  <!-- The timber standards carry a compact horizontal windlass. -->
   <g id="well-draw-frame">
     <path d="M255 105C255 120 255 139 257 158C259 159 261 159 263 158C261 139 261 120 262 105Z" fill="#695a45"/>
     <path d="M301 105C301 121 302 140 302 158C304 159 306 159 308 157C306 138 306 120 307 105Z" fill="#5e503f"/>
-    <path d="M251 99C269 97 293 97 312 100L310 105C291 103 270 103 253 105Z" fill="#74634a"/>
+    <path d="M251 101L311 100L310 105L253 106Z" fill="#74634a"/>
   </g>
-  <g id="frame-grain" fill="none" stroke="#b29a72" stroke-width=".8" stroke-linecap="round" opacity=".66">
-    <path d="M258 112C258 124 258 137 259 147M304 111C304 125 304 139 305 148M255 101C273 100 292 100 308 102"/>
+  <g id="frame-grain" fill="none" stroke="#b29a72" stroke-width=".75" stroke-linecap="round" opacity=".62">
+    <path d="M258 112C258 124 258 137 259 147M304 111C304 125 304 139 305 148M255 102C273 101 292 101 308 102"/>
   </g>
-  <!-- A horizontal wooden windlass, with a short crank, replaces the oversized pulley-like fitting. -->
   <g id="well-windlass">
     <path d="M259 107C271 105 292 105 304 107L304 112C291 110 272 110 259 112Z" fill="#544735"/>
     <ellipse cx="260" cy="109.5" rx="2.2" ry="3" fill="#8e7958"/>
     <ellipse cx="303" cy="109.5" rx="2.2" ry="3" fill="#8e7958"/>
-    <path d="M304 109C309 110 312 114 313 118" fill="none" stroke="#68583f" stroke-width="2" stroke-linecap="round"/>
-    <path d="M310 118C313 119 316 119 318 118" fill="none" stroke="#544735" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M304 109C309 110 312 114 313 118" fill="none" stroke="#68583f" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M310 118C313 119 316 119 318 118" fill="none" stroke="#544735" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-  <!-- The shaft is a modest tapered masonry structure, not a broad decorative basin. -->
-  <path id="well-shaft" d="M254 155C255 173 258 190 263 201C274 205 291 205 302 201C307 190 309 173 310 155Z" fill="#99958a" stroke="#6f7168" stroke-width=".85" stroke-linejoin="round"/>
-  <g id="well-masonry" stroke="#74756c" stroke-width=".65" stroke-linejoin="round">
+  <path id="well-shaft" d="M254 155C255 173 258 190 263 201C274 205 291 205 302 201C307 190 309 173 310 155Z" fill="#99958a" stroke="#6f7168" stroke-width=".8" stroke-linejoin="round"/>
+  <g id="well-masonry" stroke="#74756c" stroke-width=".55" stroke-linejoin="round">
     <path d="M255 158C261 160 267 161 274 160L273 174C267 174 261 173 256 171Z" fill="#b5ae9e"/>
     <path d="M275 160C282 161 289 160 295 159L296 173C289 174 281 174 273 174Z" fill="#c0b7a5"/>
     <path d="M296 159C301 158 306 157 309 156L308 171C304 172 300 173 296 173Z" fill="#aaa796"/>
@@ -35,19 +33,16 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M280 188C287 189 293 188 298 187L302 201C295 203 287 203 280 201Z" fill="#c0b6a4"/>
     <path d="M299 187C302 186 305 185 306 185L302 201C301 201 300 201 298 201Z" fill="#a29d90"/>
   </g>
-  <g id="masonry-joints" fill="none" stroke="#e0d6c4" stroke-width=".7" stroke-linecap="round" opacity=".56">
+  <g id="masonry-joints" fill="none" stroke="#e0d6c4" stroke-width=".65" stroke-linecap="round" opacity=".5">
     <path d="M260 163C264 164 268 165 271 164M279 164C284 165 289 164 292 163"/>
     <path d="M262 179C267 180 271 180 274 179M282 180C287 180 291 179 294 178"/>
     <path d="M266 194C270 195 274 195 277 194M284 195C289 195 293 194 297 193"/>
   </g>
-  <!-- A thin stone coping defines the opening without visually overpowering the masonry. -->
-  <ellipse id="well-outer-coping" cx="282" cy="155" rx="30" ry="7" fill="#bdb4a2" stroke="#77776d" stroke-width=".8"/>
-  <ellipse id="well-opening" cx="282" cy="155" rx="22.5" ry="4.25" fill="#42483f"/>
-  <!-- The rope falls almost vertically from the windlass into the opening. -->
-  <path id="well-rope" d="M282 112C280 122 283 132 282 146" fill="none" stroke="#a48b62" stroke-width="1.15" stroke-linecap="round"/>
-  <path id="well-bucket" d="M279 147C281 146 284 146 286 147L285 156C283 158 280 157 279 156Z" fill="#756247" stroke="#514a3c" stroke-width=".7" stroke-linejoin="round"/>
-  <path d="M279 147C280 144 285 144 286 147" fill="none" stroke="#c1aa80" stroke-width=".85" stroke-linecap="round"/>
-  <!-- The near rim overlaps the bucket, making its position inside the shaft clear. -->
-  <path id="well-opening-front-edge" d="M253 155C266 161 298 161 311 155" fill="none" stroke="#74756b" stroke-width="1.25" stroke-linecap="round"/>
+  <ellipse id="well-outer-coping" cx="282" cy="155" rx="29" ry="6.5" fill="#bdb4a2" stroke="#77776d" stroke-width=".75"/>
+  <ellipse id="well-opening" cx="282" cy="155" rx="23" ry="4.1" fill="#42483f"/>
+  <path id="well-rope" d="M282 112C280 122 283 132 282 146" fill="none" stroke="#a48b62" stroke-width="1.05" stroke-linecap="round"/>
+  <path id="well-bucket" d="M279 147C281 146 284 146 286 147L285 156C283 158 280 157 279 156Z" fill="#756247" stroke="#514a3c" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="M279 147C280 144 285 144 286 147" fill="none" stroke="#c1aa80" stroke-width=".8" stroke-linecap="round"/>
+  <path id="well-opening-front-edge" d="M253 155C266 161 298 161 311 155" fill="none" stroke="#74756b" stroke-width="1.2" stroke-linecap="round"/>
 </g>
 </svg>
