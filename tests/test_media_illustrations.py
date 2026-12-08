@@ -271,7 +271,7 @@ class IllustrationTests(unittest.TestCase):
             "foliage-planes",
             "tree-root-contact",
             "well-draw-frame",
-            "well-pulley",
+            "well-windlass",
             "well-shaft",
             "well-masonry",
             "well-outer-coping",
