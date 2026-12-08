@@ -13,9 +13,9 @@ SPDX-License-Identifier: GPL-3.0-only
 
 This document defines Moonwell media categories and the rules for organizing, admitting, documenting, and evaluating media materials. It covers graphics, textures, illustrations, animation, and user-interface sound effects.
 
-The first edition includes an original set of 16 SVG icons and a local gallery for visual inspection. This does not introduce a component library, public API, empty directories, graphics pipeline, audio player, or technology dependencies.
+The first edition includes 16 original SVG icons and the first original vector illustration for the Overview welcome area. The local gallery presents these materials by category. This does not introduce a component library, public API, empty directories, graphics pipeline, audio player, or technology dependencies.
 
-The final palette, typography, component geometry, texture and illustration styles, animation parameters, and sound characteristics are not established here. The first iconography edition is defined in a separate [Media Style Guide](MEDIA_STYLE.md); other categories will be specified when concrete use cases exist.
+The final palette, typography, component geometry, texture styles, illustrations for other scenarios, animation parameters, and sound characteristics are not established here. The first iconography and Overview illustration contracts are defined in a separate [Media Style Guide](MEDIA_STYLE.md); other categories will be specified when concrete use cases exist.
 
 ## 2. Artistic references and independent creation
 
@@ -71,7 +71,7 @@ A texture is justified only when it does not interfere with reading, recognition
 
 Illustrations may be used in empty states, welcome and information areas, catalog sections, visual explanations, and demonstrations.
 
-Each illustration must have a defined purpose, placement, and expected contribution to understanding. Illustrations must not be added merely to fill empty space.
+Each illustration must have a defined purpose, placement, and expected contribution to understanding. Illustrations must not be added merely to fill empty space. The first illustration, `overview-welcome.svg`, is used in the Overview welcome area as a decorative visual anchor; it conveys no essential data and does not replace text.
 
 ### 4.4. Animation and motion
 
@@ -139,7 +139,7 @@ The presence and placement of controls, as well as the initial sound state, are 
 
 ## 6. Formats and technology neutrality
 
-This document does not establish universal formats for every media category, sample rates, codecs, containers, synthesis algorithms, playback libraries, processing tools, or a build system. The first icon system uses standalone editable SVG files; other categories remain technology-neutral until a concrete need exists.
+This document does not establish universal formats for every media category, sample rates, codecs, containers, synthesis algorithms, playback libraries, processing tools, or a build system. The first icon system and the Overview illustration use standalone editable SVG files. This does not prescribe formats for future textures, illustrations for other scenarios, animation, or sound.
 
 Format selection must consider quality, size, support in target environments, editability, source availability, licensing terms, and maintenance complexity.
 
