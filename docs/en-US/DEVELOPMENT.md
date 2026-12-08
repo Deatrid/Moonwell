@@ -41,6 +41,8 @@ python3 scripts/check_project.py
 
 The first command runs tests for the validator itself. The second validates the current repository tree. Both commands must complete successfully.
 
+CI runs this sequence on the minimum declared Python version, 3.11, and on Python 3.14. Other Python 3.11+ releases are not individually listed in CI.
+
 To validate a separate Git tree, run:
 
 ```sh
