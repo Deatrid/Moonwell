@@ -280,6 +280,7 @@ Each entry must contain:
 - **Validation:** A local SVG render was inspected at 800 × 480 and 300 × 180 over a background approximating the welcome panel. Automated tests and the repository validator are to run in PR CI. Browser review of the actual responsive integration, different backgrounds, and viewport widths remains NOT RUN pending a manual prototype review.
 - **Limitations:** The preview confirms only the SVG rendering in the selected environment; it does not establish correct browser placement, final readability at every size, or completion of Moonwell's artistic system.
 
+
 ### MW-DEC-026 — Semantic decomposition of illustrations for interface placement
 
 - **Type:** Current decision
