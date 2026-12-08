@@ -212,6 +212,11 @@ class IllustrationTests(unittest.TestCase):
             ],
         )
 
+        bucket_shape = elements["well-bucket"].attrib.get("d", "")
+        near_rim = elements["well-opening-front-edge"].attrib.get("d", "")
+        self.assertIn("166.5", bucket_shape)
+        self.assertIn("279 166", near_rim)
+
         crescent = elements["moon-crescent"].attrib.get("d", "")
         self.assertEqual(crescent.count("A"), 2)
         self.assertTrue(crescent.endswith("Z"))
