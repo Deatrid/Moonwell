@@ -73,6 +73,8 @@ Illustrations may be used in empty states, welcome and information areas, catalo
 
 Each illustration must have a defined purpose, placement, and expected contribution to understanding. Illustrations must not be added merely to fill empty space. The first illustration, `overview-welcome.svg`, is used in the Overview welcome area as a decorative visual anchor; it conveys no essential data and does not replace text.
 
+Composition must follow the image's intent and genre. Spatial organization, viewpoint, primary focal point, visual balance, viewing direction, and the use of negative space must be deliberate. Foreground, middle, and background layers are used where they help establish an environment; still-life, object, and botanical illustrations use the supports, grouping, and structures appropriate to their subjects. Objects must relate to one another and to the scene rather than appearing as independent symbols. Details are included only when they serve an object, spatial, or compositional purpose.
+
 When an illustration depicts real-world referents—such as celestial bodies, plants, architectural objects, tools, or natural materials—their silhouettes, structures, proportions, perspective, and connections must remain plausible. Simplify the graphic treatment, not the object's defining construction. Remove uncertain details or objects that cannot be represented accurately enough; prefer fewer convincing elements and a clear composition.
 
 ### 4.4. Animation and motion
