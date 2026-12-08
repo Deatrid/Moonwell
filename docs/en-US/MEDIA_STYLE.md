@@ -13,7 +13,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 This document defines the visual contract for Moonwell's first original icon set and first Overview vector illustration. It refines the [Media System](MEDIA_SYSTEM.md) requirements but does not declare a component library, stable API, final palette, or completed visual system.
 
-The first iconography edition contains 16 standalone SVG files under `assets/graphics/icons/`. They support navigation across Moonwell's five concept areas and represent common interface actions and states. The first original illustration, `assets/graphics/illustrations/overview-welcome.svg`, is also included for the Overview welcome area.
+The first iconography edition contains 16 standalone SVG files under `assets/graphics/icons/`. They support navigation across Moonwell's five concept areas and represent common interface actions and states. An original composition is also included for the Overview welcome area: the complete master image `overview-welcome.svg` and three coordinated layers, `overview-welcome-environment.svg`, `overview-welcome-tree.svg`, and `overview-welcome-well.svg`.
 
 ## 2. Artistic direction
 
@@ -89,7 +89,9 @@ Automated icon tests check set membership, XML structure, dimensions, viewBox, c
 | Background | Transparent; the scene contains its own flat color areas |
 | Purpose | A visual anchor for the Overview welcome area and support for Moonwell's calm natural identity |
 | Use | To the right of welcome text; responsive sizing without clipping or text overlap |
-| Accessibility | Decorative image beside complete text; `alt=""` and `aria-hidden="true"` |
+| Accessibility | Decorative images beside complete text; `alt=""` and `aria-hidden="true"` |
+| Layers | Environment, tree, and well are separate SVG files with the same canvas and `viewBox` |
+| Placement | Layers are stacked in one coordinate system; on narrow screens they occupy a dedicated lower area of the panel |
 
 The composition depicts a small landscape with a crescent moon, a deciduous tree, and a stone shaft well with a wooden draw frame. It is arranged in spatial layers: distant terrain establishes an open setting, a middle slope connects the horizon to the shared environment, and the foreground plane gives the tree and well clear ground contact. A short earthen path leads the eye toward the well, which remains the primary object focal point. The crescent occupies open sky and balances the denser masses of the tree and well.
 
