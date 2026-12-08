@@ -13,7 +13,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 This document defines the visual contract for Moonwell's first original icon set and first Overview vector illustration. It refines the [Media System](MEDIA_SYSTEM.md) requirements but does not declare a component library, stable API, final palette, or completed visual system.
 
-The first iconography edition contains 16 standalone SVG files under `assets/graphics/icons/`. They support navigation across Moonwell's five concept areas and represent common interface actions and states. An original composition is also included for the Overview welcome area: the complete master image `overview-welcome.svg` and three coordinated layers, `overview-welcome-environment.svg`, `overview-welcome-tree.svg`, and `overview-welcome-well.svg`.
+The first iconography edition contains 16 standalone SVG files under `assets/graphics/icons/`. They support navigation across Moonwell's five concept areas and represent common interface actions and states. An original composition is also included for the Overview welcome area: the complete master image `overview-welcome.svg` and three coordinated layers — `overview-welcome-surface.svg`, `overview-welcome-folio.svg`, and `overview-welcome-vessel.svg`.
 
 ## 2. Artistic direction
 
