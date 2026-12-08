@@ -43,7 +43,7 @@ SPDX-License-Identifier: GPL-3.0-only
   <path d="M240 154C250 159 264 161 279 161C294 161 308 159 318 154" fill="none" stroke="#607269" stroke-width="1.1" stroke-linecap="round" opacity=".82"/>
   <!-- Rope passes over the pulley and descends into the well; the bucket hangs inside the aperture. -->
   <path id="well-rope" d="M278.5 93C273 103 282 114 279 125C276 135 280 143 279 151" fill="none" stroke="#b49a6c" stroke-width="2" stroke-linecap="round"/>
-  <path id="well-bucket" d="M273 147L285 147L283.5 156C281 158.5 277 158.5 274.5 156Z" fill="#8d7958" stroke="#594f40" stroke-width="1.05" stroke-linejoin="round"/>
+  <path id="well-bucket" d="M273 149L285 149L283.5 164C281 166.5 277 166.5 274.5 164Z" fill="#8d7958" stroke="#594f40" stroke-width="1.05" stroke-linejoin="round"/>
   <path d="M273 148C276 144.5 282 144.5 285 148" fill="none" stroke="#d0b88a" stroke-width="1.1" stroke-linecap="round"/>
   <!-- The near inner rim is drawn last, establishing the correct depth order. -->
   <path id="well-opening-front-edge" d="M231 154C244 162 261 166 279 166C297 166 314 162 327 154" fill="none" stroke="#687565" stroke-width="1.8" stroke-linecap="round"/>
