@@ -54,6 +54,7 @@ const translations = {
     eventCompleted: "Задача завершена",
     eventCreated: "Создана задача",
     eventRestored: "Задача возвращена в работу",
+    eventUpdated: "Рабочее пространство обновлено",
     eventPrepareNotes: "Подготовить заметки",
     eventProjectIdeas: "Идеи для нового проекта",
     eventPersonalSpace: "Личная область",
@@ -117,6 +118,7 @@ const translations = {
     eventCompleted: "Task completed",
     eventCreated: "Task created",
     eventRestored: "Task restored",
+    eventUpdated: "Workspace updated",
     eventPrepareNotes: "Prepare notes",
     eventProjectIdeas: "Ideas for a new project",
     eventPersonalSpace: "Personal space",
@@ -220,7 +222,7 @@ function updateDateAndTimes() {
 
 function updateStaticTranslations() {
   const strings = currentStrings();
-  document.documentElement.lang = locale === "ru" ? "ru" : "en";
+  document.documentElement.lang = locale === "ru" ? "ru" : "en-US";
   document.title = strings.documentTitle;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
