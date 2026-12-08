@@ -32,19 +32,29 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Create isolated Python environment
-        run: python3 -m venv .venv
+      - name: Set up minimum supported Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
 
-      - name: Show Python version
-        run: .venv/bin/python --version
+      - name: Validate with Python 3.11
+        run: |
+          python --version
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-doc-checks.txt
+          .venv/bin/python -m unittest discover --start-directory tests --verbose
+          .venv/bin/python scripts/check_project.py
+          rm -rf .venv
 
-      - name: Install hash-pinned validation dependencies
-        run: >-
-          .venv/bin/python -m pip install --require-hashes --only-binary=:all:
-          -r requirements-doc-checks.txt
+      - name: Set up current supported Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
 
-      - name: Run validator regression tests
-        run: .venv/bin/python -m unittest discover --start-directory tests --verbose
-
-      - name: Validate project repository
-        run: .venv/bin/python scripts/check_project.py
+      - name: Validate with Python 3.14
+        run: |
+          python --version
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-doc-checks.txt
+          .venv/bin/python -m unittest discover --start-directory tests --verbose
+          .venv/bin/python scripts/check_project.py
