@@ -172,9 +172,9 @@ class IllustrationTests(unittest.TestCase):
 
         # The filled road has two deliberate ends and is closed inside the scene.
         road = elements["winding-path"].attrib.get("d", "")
-        self.assertTrue(road.startswith("M148 215"))
-        self.assertIn("207 173", road)
-        self.assertIn("218 177", road)
+        self.assertTrue(road.startswith("M138 216"))
+        self.assertIn("211 175", road)
+        self.assertIn("224 179", road)
         self.assertTrue(road.endswith("Z"))
         self.assertIn("path-light-edge", elements)
         self.assertIn("path-shadow-edge", elements)
