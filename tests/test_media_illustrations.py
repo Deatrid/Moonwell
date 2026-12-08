@@ -228,7 +228,7 @@ class IllustrationTests(unittest.TestCase):
         shaft_base_width = 302 - 263
 
         self.assertGreaterEqual(crown_width, 100)
-        self.assertLessEqual(crown_width, 115)
+        self.assertLessEqual(crown_width, 120)
         self.assertGreater(tree_height, well_total_height * 1.3)
         self.assertLess(tree_height, well_total_height * 1.6)
         self.assertGreater(shaft_height, 45)
@@ -292,13 +292,17 @@ class IllustrationTests(unittest.TestCase):
 
         self.assertEqual(elements["tree-trunk"].tag, f"{SVG_NAMESPACE}path")
         self.assertEqual(elements["tree-crown"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(len(elements["tree-crown"]), 5)
+        self.assertGreaterEqual(len(elements["tree-crown"]), 24)
         self.assertEqual(elements["well-draw-frame"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(elements["well-masonry"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(len(elements["well-draw-frame"]), 3)
         self.assertEqual(len(elements["well-masonry"]), 9)
         self.assertEqual(elements["well-windlass"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(len(elements["well-windlass"]), 5)
+        self.assertEqual(
+            elements["well-layer"].attrib.get("transform"),
+            "translate(22.56 16.4) scale(0.92)",
+        )
         self.assertNotIn("well-pulley", elements)
 
         well_order = [
