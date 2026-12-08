@@ -4,19 +4,14 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
 <g id="environment-layer">
-  <!-- Distant terrain recedes through restrained, overlapping landforms. -->
   <path id="distant-ridge" d="M16 145C35 133 58 126 82 130C106 133 124 147 148 146C174 145 191 130 213 125C238 119 256 131 278 137C300 143 320 139 341 133C358 129 373 135 384 146C386 150 384 155 380 158C360 157 341 153 321 158C297 163 278 155 255 160C230 164 211 156 188 160C163 164 145 155 122 160C98 165 77 157 56 162C39 165 25 160 17 153C15 150 14 147 16 145Z" fill="#9ba893" opacity=".46"/>
   <path id="middle-slope" d="M20 169C41 160 64 155 89 159C113 163 133 179 158 179C182 179 201 166 224 161C249 155 271 162 294 169C316 176 340 170 361 175C373 178 380 184 379 190C361 196 341 192 321 197C296 203 274 196 250 201C225 206 204 200 180 205C155 210 133 202 108 206C82 210 58 204 37 205C25 201 18 187 20 169Z" fill="#a8ad98" opacity=".66"/>
-  <!-- The foreground is a quiet, bounded clearing with open margins. -->
   <path id="foreground-ground" d="M22 199C43 192 66 190 89 194C112 198 136 202 160 199C185 195 207 192 231 195C255 198 278 196 301 192C325 188 350 192 370 199C379 202 383 207 378 213C360 218 342 215 323 218C299 221 277 217 253 220C229 223 206 218 183 221C158 224 135 219 112 222C86 225 62 220 43 219C30 218 23 212 22 205C21 203 21 201 22 199Z" fill="#b8b09b" opacity=".88"/>
   <path id="foreground-contour" d="M35 204C66 198 88 202 111 206C136 210 156 211 178 207C198 203 216 202 237 205" fill="none" stroke="#d8cebb" stroke-width="1.1" stroke-linecap="round" opacity=".68"/>
-  <!-- A bounded footpath widens toward the viewer and ends at a small landing before the well. -->
   <path id="winding-path" d="M137 216C151 205 166 196 181 188C199 178 216 174 233 174Q240 175 243 180C226 185 209 192 194 201C178 211 168 218 163 224Q149 222 137 216Z" fill="#a9977d" opacity=".94"/>
   <path id="path-light-edge" d="M142 215C157 204 172 195 188 186C205 178 221 175 237 176" fill="none" stroke="#d8cbb4" stroke-width="1.15" stroke-linecap="round" opacity=".8"/>
   <path id="path-shadow-edge" d="M163 222C174 212 187 203 201 195C216 187 229 182 241 180" fill="none" stroke="#827966" stroke-width="1.05" stroke-linecap="round" opacity=".68"/>
-  <!-- A small crescent balances the open upper field without dominating the scene. -->
-  <path id="moon-crescent" d="M339 29C327 31 319 41 320 52C321 65 332 73 344 70C354 67 361 57 359 46C357 34 348 27 339 29C346 35 349 43 347 51C345 60 337 65 329 64C335 72 349 69 355 58C361 46 352 31 339 29Z" fill="#d8c69b" opacity=".95"/>
-  <!-- Sparse grasses echo the direction of the clearing rather than forming decorative borders. -->
+  <path id="moon-crescent" d="M339 29A21 21 0 1 0 339 71A17 17 0 0 1 339 29Z" fill="#d8c69b" opacity=".95"/>
   <g id="foreground-grasses" fill="none" stroke="#71806d" stroke-width="1.05" stroke-linecap="round" opacity=".82">
     <path d="M44 211C42 206 42 202 44 198M44 211C48 206 52 204 56 204M44 211C39 208 36 205 34 202"/>
     <path d="M354 209C353 204 354 200 357 197M354 209C359 205 363 203 367 203"/>
