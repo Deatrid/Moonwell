@@ -79,13 +79,49 @@ class IllustrationTests(unittest.TestCase):
                 )
                 self.assertNotIn("url(", value.lower())
 
+    def test_landscape_has_distinct_compositional_layers(self) -> None:
+        root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
+        ordered_ids = [
+            element.attrib["id"]
+            for element in root.iter()
+            if "id" in element.attrib
+        ]
+        required = (
+            "background-ridge",
+            "middle-ground",
+            "foreground-ground",
+            "well-path",
+            "tree-trunk",
+            "tree-crown",
+            "well-draw-frame",
+            "well-masonry",
+            "well-rope",
+            "well-bucket",
+            "moon-crescent",
+        )
+        for asset_id in required:
+            self.assertIn(asset_id, ordered_ids)
+
+        positions = [ordered_ids.index(asset_id) for asset_id in required]
+        self.assertEqual(positions, sorted(positions))
+        elements = {
+            element.attrib["id"]: element
+            for element in root.iter()
+            if "id" in element.attrib
+        }
+        for asset_id in required:
+            self.assertEqual(elements[asset_id].tag, f"{SVG_NAMESPACE}path")
+
     def test_real_world_anchors_have_explicit_structure(self) -> None:
         root = ET.fromstring(ASSET.read_text(encoding="utf-8"))
         elements = {element.attrib["id"]: element for element in root.iter() if "id" in element.attrib}
 
         self.assertIn("tree-crown", elements)
+        self.assertIn("tree-trunk", elements)
         self.assertIn("well-draw-frame", elements)
         self.assertIn("well-masonry", elements)
+        self.assertIn("well-rope", elements)
+        self.assertIn("well-bucket", elements)
         self.assertIn("moon-crescent", elements)
 
         crescent = elements["moon-crescent"].attrib.get("d", "")
