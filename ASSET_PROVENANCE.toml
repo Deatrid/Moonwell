@@ -260,3 +260,49 @@ purpose = "A visual anchor for the Overview welcome area that reinforces Moonwel
 origin = "created-internally"
 status = "approved"
 notes = "Original AI-assisted SVG authored specifically for Moonwell; manually refined for genre-appropriate landscape composition, layered spatial depth, and plausible object geometry; no third-party assets, external resources, or embedded raster images; see docs/MEDIA_STYLE.md."
+
+
+[[assets]]
+id = "moonwell-illustration-overview-welcome-environment"
+path = "assets/graphics/illustrations/overview-welcome-environment.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "The environment layer of the Overview welcome landscape, including terrain, path, and crescent."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell SVG layer sharing the 400 by 240 coordinate canvas with overview-welcome.svg; designed for semantic separation and responsive composition in the Overview welcome area; no third-party assets, external resources, or embedded raster images; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-illustration-overview-welcome-tree"
+path = "assets/graphics/illustrations/overview-welcome-tree.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "A transparent, independently placeable tree layer for the Overview welcome composition."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell SVG layer sharing the 400 by 240 coordinate canvas with overview-welcome.svg; designed for semantic separation and responsive composition in the Overview welcome area; no third-party assets, external resources, or embedded raster images; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-illustration-overview-welcome-well"
+path = "assets/graphics/illustrations/overview-welcome-well.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-08"
+purpose = "A transparent, independently placeable stone well and draw-frame layer for the Overview welcome composition."
+origin = "created-internally"
+status = "approved"
+notes = "Original Moonwell SVG layer sharing the 400 by 240 coordinate canvas with overview-welcome.svg; designed for semantic separation and responsive composition in the Overview welcome area; no third-party assets, external resources, or embedded raster images; see docs/MEDIA_STYLE.md."
