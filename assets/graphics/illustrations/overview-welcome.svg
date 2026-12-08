@@ -87,16 +87,15 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M165 163L176 164M195 165L207 165M228 165L240 164M166 181L178 183M200 182L212 183M232 182L244 180M169 198L181 200M202 199L215 200"/>
   </g>
 
-  <!-- Deep opening, thick coping, and the rope with a small bucket make the well's use legible. -->
-  <path d="M165 145C165 156 169 165 177 171C198 178 234 178 254 171C262 165 266 156 265 145Z" fill="#344541"/>
-  <path d="M173 151C183 158 197 161 215 161C233 161 247 158 257 151" stroke="#52665d" stroke-width="1.5" stroke-linecap="round"/>
-  <ellipse cx="215" cy="145" rx="72" ry="19" fill="#d0c5aa" stroke="#657467" stroke-width="2.2"/>
-  <ellipse cx="215" cy="145" rx="51" ry="11" fill="#344541" stroke="#657467" stroke-width="1.8"/>
-  <path d="M151 145C161 154 185 160 215 160C245 160 269 154 279 145" stroke="#a49c84" stroke-width="1.5"/>
-  <path id="well-rope" d="M215 109C211 118 219 124 215 132C212 138 216 143 215 150" stroke="#b79a68" stroke-width="2" stroke-linecap="round"/>
-  <path id="well-bucket" d="M208 149L222 149L220 158C217 161 213 161 210 158Z" fill="#8c7858" stroke="#594f40" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M208 150C211 146 219 146 222 150" stroke="#c5ad80" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M210 153L220 153" stroke="#b49a70" stroke-width="1" opacity=".8"/>
+  <!-- The opening is layered by depth: coping, dark shaft, rope and bucket, then the near rim. -->
+  <path id="well-outer-coping" d="M143 145C157 132 185 126 215 126C245 126 273 132 287 145C273 157 245 164 215 164C185 164 157 157 143 145Z" fill="#d0c5aa" stroke="#657467" stroke-width="2.2" stroke-linejoin="round"/>
+  <ellipse id="well-opening" cx="215" cy="145" rx="51" ry="11" fill="#344541" stroke="#657467" stroke-width="1.8"/>
+  <path d="M173 145C184 151 198 154 215 154C232 154 246 151 257 145" stroke="#52665d" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+  <path id="well-rope" d="M215 109C211 118 219 124 215 132C212 137 216 141 215 145" stroke="#b79a68" stroke-width="2" stroke-linecap="round"/>
+  <path id="well-bucket" d="M209 143L221 143L219.5 151.5C217 154 213 154 210.5 151.5Z" fill="#8c7858" stroke="#594f40" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M209 144C212 140.5 218 140.5 221 144" stroke="#c5ad80" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M211 148L219 148" stroke="#b49a70" stroke-width=".9" opacity=".8"/>
+  <path id="well-opening-front-edge" d="M164 145C177 153 195 156 215 156C235 156 253 153 266 145" fill="none" stroke="#657467" stroke-width="1.8" stroke-linecap="round"/>
 
   <!-- The crescent keeps the original quiet celestial accent and open sky. -->
   <path id="moon-crescent" d="M320.97 28.69A25 25 0 1 0 320.97 75.31A23.5 23.5 0 0 1 320.97 28.69Z" fill="#d7c49a" stroke="#a99268" stroke-width="1.4" stroke-linejoin="round"/>
