@@ -203,7 +203,7 @@ h2 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 400; 
   .demo-note { max-width: 128px; font-size: 9px; }
   .language-button { min-height: 38px; padding: 0 10px; }
   .welcome { min-height: 174px; margin-top: 18px; padding: 26px 22px; }
-  .welcome-illustration { right: 0; width: min(36%, 240px); opacity: .82; }
+  .welcome-illustration { right: 2%; width: min(33%, 220px); opacity: .82; }
   .summary-grid { grid-template-columns: 1fr; gap: 9px; }
   .summary-card:last-child { grid-column: auto; }
   .summary-card { min-height: 108px; padding: 13px 16px; }
