@@ -4,7 +4,7 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
   <title id="title">Moonwell — repository banner</title>
-  <desc id="desc">A quiet evening workspace: an open folio and pencil beside a ceramic vase with a single botanical branch, overlooking softly layered hills.</desc>
+  <desc id="desc">Moonwell. A quiet evening workspace: an open folio and pencil beside a ceramic vase with a single botanical branch, overlooking softly layered hills.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#dbe5dc"/>
@@ -43,6 +43,7 @@ SPDX-License-Identifier: GPL-3.0-only
   <rect width="1200" height="400" fill="url(#sky)"/>
   <circle cx="292" cy="100" r="25" fill="#f8e8c5" opacity="0.9"/>
   <circle cx="292" cy="100" r="38" fill="#f8e8c5" opacity="0.12"/>
+  <text x="600" y="148" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="400" letter-spacing="2" fill="#344b3d">Moonwell</text>
   <path d="M28 235 C103 220 158 193 222 207 C285 221 325 237 389 223 C458 208 504 181 570 190 C635 199 667 227 731 220 C801 211 845 190 910 202 C980 214 1038 239 1108 225 C1137 219 1159 220 1172 225 L1172 286 L28 286 Z" fill="url(#farHills)"/>
   <path d="M18 250 C101 227 173 225 243 244 C310 262 364 242 426 222 C477 206 526 211 572 231 C621 253 674 250 727 231 C790 209 852 215 905 239 C961 264 1016 251 1062 235 C1111 218 1150 226 1182 239 L1182 296 L18 296 Z" fill="#9eaf9d"/>
   <path d="M24 267 C102 249 178 252 247 264 C325 278 393 258 459 245 C531 230 584 249 641 261 C707 275 758 254 816 242 C876 229 936 244 989 262 C1058 286 1124 258 1176 263 L1176 301 L24 301 Z" fill="#718a72"/>
