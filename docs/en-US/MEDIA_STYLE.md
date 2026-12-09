@@ -79,7 +79,53 @@ All 16 icons and the Overview illustration are original Moonwell materials and c
 
 Automated icon tests check set membership, XML structure, dimensions, viewBox, color model, SPDX headers, absence of external references, and registry consistency. The illustration tests check XML, dimensions, viewBox, SPDX notices, absence of external or active content, and provenance consistency. These checks do not replace manual visual review at different scales, on different backgrounds, and across welcome-area widths.
 
-## 7. First Overview illustration
+## 7. General principles for constructing illustrations
+
+This section supplements the [Media System](MEDIA_SYSTEM.md) and describes a general approach to creating original Moonwell illustrations. It does not establish one mandatory artistic style, genre, subject, object set, palette, perspective method, or layer structure. Decisions are made for the specific interface task and should preserve the project's shared direction: functional clarity, restraint, understandable hierarchy, and expression without unnecessary decoration.
+
+### 7.1. Purpose before appearance
+
+Before drawing, define the illustration's role, placement, expected size, relationship to nearby text and other elements, and the background on which it will appear. Choose the subject and genre according to the scenario: it may be a landscape, still life, architectural scene, object study, abstract composition, or another suitable form. No subject or visual symbol is mandatory across Moonwell.
+
+An illustration supports context, helps orientation, or complements the perception of content. It must not replace required text, obscure an interface state, or fill empty space without a clear purpose.
+
+### 7.2. Composition before detail
+
+First establish the viewpoint, large shapes, primary focal point, balance of visual masses, viewing direction, and negative space. Depending on the genre, these may be spatial layers and terrain, a supporting surface and the arrangement of objects, architectural axes, or the rhythm of abstract forms. Symmetry is not required: asymmetrical balance is appropriate when the composition remains clear and stable.
+
+Begin with large silhouettes and color masses. The image should retain an understandable structure without small details; add detail only after checking the overall composition, and do not let it disrupt the hierarchy of meaning.
+
+### 7.3. Convincing forms and spatial logic
+
+Dimensions, proportions, perspective, and the relationships between elements should form a consistent system. Review characteristic object contours, relative scale, support and contact points, occlusion, joined parts, and the direction of surfaces. Elements in one scene should appear to occupy a shared space unless the intent calls for a deliberately flat or symbolic composition.
+
+Photorealism is not the goal. Geometric simplification and stylization are acceptable, but they should preserve the defining features and internal logic of the depicted form. For symbolic or abstract objects, consistency within the chosen visual system matters more than physical accuracy. Simplification should not reduce objects to ambiguous signs, toy-like silhouettes, or repeated decorative templates without an artistic reason.
+
+### 7.4. Color, light, materials, and line
+
+Choose colors according to the subject, materials, and placement context. Restrained natural hues support Moonwell's shared direction, but they do not form a mandatory palette for every illustration. Tonal separation, color, and contrast should support visual hierarchy and distinguish meaningful forms.
+
+When a scene implies a particular light source, keep the direction of light and the character of shadows consistent. Materials may be conveyed through silhouettes, planes, limited tonal transitions, and selective accents. A texture, highlight, outline, or decorative line is not necessary by itself: use it when it helps explain form, material, depth, or composition. Avoid outlining every edge in the same way or overloading the image with textures, contour effects, and small ornaments. The specific line style and degree of stylization remain dependent on the intent.
+
+### 7.5. Image frame and elongated forms
+
+The canvas should retain enough internal space for the image's scale and intended placement. When background masses are not intended to be full-bleed, their contours should generally end inside the canvas—with a small margin, natural taper, or soft terminal—instead of stopping abruptly at the edge. A full-bleed background is acceptable when it is a deliberate compositional choice.
+
+Roads, paths, rivers, branches, lines, and other elongated forms should have understandable direction and boundaries. Their beginnings and endings should follow the scene's logic: lead to an object or area, resolve naturally into the environment, or clearly continue beyond the frame when the crop is intentional. Width and boundary relationships should follow perspective; accidental disappearance, abrupt cutoff, or extension beyond the canvas should not substitute for a considered ending.
+
+### 7.6. Complete composition and semantic layers
+
+Design and review the complete composition first. Consider layer separation only after its subject, geometry, occlusion order, and visual balance have been established. The number, names, and boundaries of layers depend on the specific image and a real interface need; there is no universal set such as “background — object — foreground” for every case.
+
+When separation is justified, layers should retain the master composition's shared coordinate system, dimensions, proportions, positions, and paint order. Their boundaries should follow semantic and spatial relationships rather than arbitrary cropping. Test separate use in its intended scenario; when a fragment has no independent role, keep it within the complete composition.
+
+### 7.7. Reviewing the result
+
+Review an illustration at its intended display size, within its actual container, and against the backgrounds for which it is designed. Assess the large silhouettes without internal detail, legibility when reduced, balance against nearby text, clarity of object forms, absence of accidental tangencies and overlaps, and preservation of the composition during adaptation.
+
+Automated checks can confirm file structure, coordinates, SVG restrictions, local references, and asset provenance, but they cannot assess artistic credibility. Visual acceptance remains a separate manual check under [Quality Assurance](QUALITY_ASSURANCE.md).
+
+## 8. First Overview illustration
 
 | Property | Contract |
 | --- | --- |
@@ -104,6 +150,6 @@ The still life is one suitable subject for the welcome area, not a mandatory Moo
 The SVG contains no text, scripts, animation, filters, masks, embedded raster images, external links, or network dependencies. Each layer uses the same 400 × 240 canvas and exactly matches its corresponding master-file group. Local renders are assessed at the actual welcome-panel size; automated structure and registry checks do not replace visual review at wide and narrow sizes.
 
 
-## 8. Deferred categories
+## 9. Deferred categories
 
 Textures, additional illustrations, standalone animation files, and sound effects are not added yet. Their inclusion requires a concrete use case, a separate specification, quality criteria, and provenance records. Empty directories are not created.
