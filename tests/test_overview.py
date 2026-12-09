@@ -295,7 +295,7 @@ class OverviewMultiViewTests(unittest.TestCase):
     def test_each_section_has_a_distinct_content_model(self) -> None:
         for selector in ("#task-list", "#activity-list", "#schedule-list", "#note-list", "#note-form"):
             with self.subTest(selector=selector):
-                self.assertIn(`id="${selector.slice(1)}"`, self.html)
+                self.assertIn(f'id="{selector[1:]}"', self.html)
         self.assertIn('data-schedule-filter="today"', self.html)
         self.assertIn('data-task-filter="completed"', self.html)
 
