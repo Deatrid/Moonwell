@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Deatrid
 # SPDX-License-Identifier: GPL-3.0-only
-"""Regression tests for the original moonlit repository README banner."""
+"""Regression tests for the original Moonwell repository README banner."""
 
 from __future__ import annotations
 
@@ -59,10 +59,12 @@ class RepositoryBannerTests(unittest.TestCase):
             if "id" in element.attrib
         }
         self.assertEqual("".join(by_id["wordmark"].itertext()).strip(), "Moonwell")
-        self.assertEqual(len(list(by_id["moon"])), 2)
-        self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["lakeside-tree"].iter()))
-        self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["stone-well"].iter()))
-        self.assertEqual(by_id["well-frame"].tag, f"{SVG_NAMESPACE}g")
+        self.assertEqual(len(list(by_id["moon"])), 1)
+        self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["tree"].iter()))
+        self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["well"].iter()))
+        self.assertEqual(by_id["well-supports"].tag, f"{SVG_NAMESPACE}g")
+        self.assertIn("garden-path", by_id)
+        self.assertIn("clear path", "".join(root.itertext()).lower())
 
         text_nodes = [element for element in root.iter() if element.tag == f"{SVG_NAMESPACE}text"]
         self.assertEqual(len(text_nodes), 1)
@@ -111,6 +113,6 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].get("alt"), "")
         self.assertEqual(matches[0].get("aria-hidden"), "true")
-        self.assertIn("лунный пейзаж", GALLERY.read_text(encoding="utf-8").lower())
+        self.assertIn("лунный сад", GALLERY.read_text(encoding="utf-8").lower())
 
 
