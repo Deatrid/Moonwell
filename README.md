@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-only
 <div align="center">
 
 <p align="center">
-  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — спокойная рабочая сцена на каменной террасе: раскрытый фолиант, карандаш и керамический сосуд с ботанической ветвью на фоне вечернего пейзажа." width="100%">
+  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — спокойная вечерняя сцена: раскрытый фолиант, карандаш на странице и керамический сосуд с ветвью на каменной террасе." width="100%">
 </p>
 
 <p align="center">
