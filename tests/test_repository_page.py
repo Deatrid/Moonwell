@@ -123,6 +123,8 @@ class RepositoryPageTests(unittest.TestCase):
         identifiers = {item.attrib.get("id") for item in root.iter()}
         self.assertIn("mw-woodland", identifiers)
         self.assertIn("mw-stone-arch", identifiers)
+        self.assertIn("mw-arch-masonry", identifiers)
+        self.assertIn("mw-water-reflection", identifiers)
         self.assertIn("mw-tree-broad", identifiers)
         self.assertIn("mw-tree-spruce", identifiers)
         self.assertIn("mw-tree-spreading", identifiers)

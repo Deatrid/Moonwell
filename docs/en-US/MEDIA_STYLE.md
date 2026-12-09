@@ -152,18 +152,20 @@ The SVG contains no text, scripts, animation, filters, masks, embedded raster im
 
 ## 9. Repository page banner
 
-The README banner is a standalone documentation illustration, not part of the interface prototype. Its 1200 × 400 canvas depicts a moonlit landscape: the Moonwell wordmark remains in open sky, the crescent moon sits on the composition's central axis, and its reflection continues across still water. A stone archway is the principal architectural anchor. Its opening, ring thickness, voussoirs, intrados, piers, and foundations must form a convincing structure and preserve coherent perspective. The arch frames the water and distant view rather than reading as an isolated decorative symbol.
+The README banner is a standalone documentation illustration, not part of the interface prototype. Its 1200 × 400 canvas is designed as one coherent night landscape: the Moonwell wordmark occupies the open space on the left, while the water, grove, and stone arch form the scene to the right. The crescent sits in the upper-right sky, with a faint broken reflection below it on the water. Their alignment should feel physically convincing, but the moon does not need to share the arch's geometric center. The reflection must not become a bright column, waterfall, or continuous stripe.
 
-The landscape is completed by a grove of trees with distinct but consistently simplified silhouettes: a broad deciduous crown, a slender spruce, a low spreading tree, and a narrower columnar form. Variety comes from height, proportion, crown shape, and branching—not from fine rendering. No tree becomes a separately detailed hero object; leaves are not drawn individually, and crowns must not collapse into identical round clouds. Trees have readable ground contact and a scale compatible with the arch.
+The stone arch is the main architectural anchor. Its continuous ring, wedge-shaped voussoirs, readable intrados, piers, and foundations should read as one structure with believable thickness and support against the banks. The arch should relate to the water opening and the surrounding space rather than read as a standalone pictogram.
 
-The composition uses deliberate spatial planes and soft moonlit lighting. Restrained natural and stone colors, a light atmospheric haze, sparse celestial accents, and horizontal water ripples create expression without noisy textures or ornamental clutter. Terrain and shoreline contours end naturally; objects do not touch accidentally or stop at the canvas edge without a compositional reason. Moonwell is the only text element and remains clear of the trees and architecture.
+The grove includes a broadleaf tree with a branching crown, a slender spruce, a low spreading tree, and a narrower columnar silhouette. Their differences come from height, proportion, crown shape, and branching. All trees retain one coherent vector language and comparable simplification/detail density; avoid identical spherical or cloud-like crowns, overly geometric contours, single over-detailed hero trees, and accidental tangencies. Trees meet the ground naturally and remain in scale with the arch.
+
+Use clear spatial planes and consistent soft moonlight. Restrained natural and stone hues, light atmospheric haze, sparse stars, and quiet horizontal ripples establish depth without noisy textures or clutter. Shoreline and terrain contours resolve naturally; accidental tangencies and abrupt frame-edge cutoffs are not acceptable. Moonwell remains the only text and retains sufficient negative space.
 
 The source consists of eight coordinated SVG modules sharing one canvas and coordinate system:
 
 | Module | Purpose |
 | --- | --- |
 | `01-atmosphere.svg` | Night sky, soft haze, and shared gradients. |
-| `02-celestial.svg` | Crescent moon, sparse stars, and one restrained shooting-star trail. |
+| `02-celestial.svg` | Crescent moon and sparse celestial accents. |
 | `03-wordmark.svg` | The single Moonwell wordmark. |
 | `04-distant-landscape.svg` | Distant ridges and terrain layers. |
 | `05-woodland.svg` | A varied group of simplified trees. |
@@ -171,10 +173,9 @@ The source consists of eight coordinated SVG modules sharing one canvas and coor
 | `07-stone-arch.svg` | Stone arch, opening, voussoirs, and piers. |
 | `08-foreground.svg` | Shoreline, contact stones, and sparse foreground vegetation. |
 
-The paint order is defined in `repository-page/banner/manifest.toml`; shared definitions are declared only in the first module. Layers are intended for joint assembly, not independent display. The builder `repository-page/tools/build_banner.py` creates `repository-page/assets/moonwell-repository-banner.svg`, referenced by the root README files. Each of the eight source modules and the assembled SVG has its own SPDX header and provenance entry in `ASSET_PROVENANCE.toml`: `creator = "Deatrid (AI-assisted)"`, `rights_holder = "Deatrid"`, `copyright = ["2026 Deatrid"]`, `origin = "created-internally"`, and `status = "approved"`. They are distributed under the project's `GPL-3.0-only` license. No third-party images, game assets, external fonts, or network dependencies are used.
+The paint order is defined in `repository-page/banner/manifest.toml`; shared definitions are declared only in the first module. Layers are intended for joint assembly, not independent display. The builder `repository-page/tools/build_banner.py` creates `repository-page/assets/moonwell-repository-banner.svg`, referenced by the root README files. Each of the eight source modules and the assembled SVG has its own SPDX header and provenance entry in `ASSET_PROVENANCE.toml`: creator = "Deatrid (AI-assisted)", rights_holder = "Deatrid", copyright = ["2026 Deatrid"], origin = "created-internally", and status = "approved". They are distributed under the project's GPL-3.0-only license. No third-party images, game assets, external fonts, or network dependencies are used.
 
 Automated checks confirm SVG structure, unique identifiers, local references, layer order, provenance, and reproducible export. They do not assess artistic quality; visual acceptance of the complete composition remains a separate manual review.
-
 ## 10. Deferred categories
 
 Textures, new illustrations for in-app scenarios, standalone animation files, and sound effects are not added yet. Any further media requires a concrete use case, a separate specification, quality criteria, and provenance records. Empty directories are not created.

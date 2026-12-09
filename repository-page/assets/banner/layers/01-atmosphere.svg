@@ -5,60 +5,70 @@ SPDX-License-Identifier: GPL-3.0-only
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
 <defs>
   <linearGradient id="mw-night-sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#101a2b"/>
-    <stop offset=".48" stop-color="#1d3040"/>
-    <stop offset="1" stop-color="#40575b"/>
+    <stop offset="0" stop-color="#111d2b"/>
+    <stop offset=".52" stop-color="#1d3440"/>
+    <stop offset="1" stop-color="#354d4d"/>
   </linearGradient>
   <radialGradient id="mw-moon-halo">
-    <stop offset="0" stop-color="#e6e4cc" stop-opacity=".28"/>
-    <stop offset=".36" stop-color="#d4ddcf" stop-opacity=".12"/>
-    <stop offset="1" stop-color="#d4ddcf" stop-opacity="0"/>
+    <stop offset="0" stop-color="#dce3d2" stop-opacity=".22"/>
+    <stop offset=".38" stop-color="#cbd9cf" stop-opacity=".10"/>
+    <stop offset="1" stop-color="#cbd9cf" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="mw-far-earth" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#405b5c"/>
-    <stop offset="1" stop-color="#263f43"/>
+    <stop offset="0" stop-color="#40595a"/>
+    <stop offset="1" stop-color="#263e42"/>
   </linearGradient>
   <linearGradient id="mw-mid-earth" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#304b4b"/>
-    <stop offset="1" stop-color="#1b3539"/>
+    <stop offset="0" stop-color="#304b49"/>
+    <stop offset="1" stop-color="#203a3a"/>
   </linearGradient>
   <linearGradient id="mw-tree-bark" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#263a36"/>
-    <stop offset=".48" stop-color="#5b6654"/>
-    <stop offset="1" stop-color="#263b38"/>
+    <stop offset="0" stop-color="#273c37"/>
+    <stop offset=".46" stop-color="#65705b"/>
+    <stop offset="1" stop-color="#30473e"/>
   </linearGradient>
   <linearGradient id="mw-leaf-shade" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#536c5a"/>
-    <stop offset="1" stop-color="#263f3b"/>
+    <stop offset="0" stop-color="#647761"/>
+    <stop offset=".58" stop-color="#425e4c"/>
+    <stop offset="1" stop-color="#2d4940"/>
   </linearGradient>
-  <linearGradient id="mw-stone-face" x1="0" y1="0" x2="1" y2=".2">
+  <linearGradient id="mw-spruce-shade" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#71816a"/>
+    <stop offset=".48" stop-color="#435f50"/>
+    <stop offset="1" stop-color="#29453e"/>
+  </linearGradient>
+  <linearGradient id="mw-stone-face" x1="0" y1="0" x2="1" y2=".15">
     <stop offset="0" stop-color="#526663"/>
-    <stop offset=".48" stop-color="#879184"/>
-    <stop offset="1" stop-color="#485e5d"/>
+    <stop offset=".48" stop-color="#858f82"/>
+    <stop offset="1" stop-color="#596d66"/>
   </linearGradient>
-  <linearGradient id="mw-stone-front" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#879083"/>
-    <stop offset="1" stop-color="#435957"/>
+  <linearGradient id="mw-stone-side" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#394f4c"/>
+    <stop offset="1" stop-color="#263f40"/>
+  </linearGradient>
+  <linearGradient id="mw-stone-top" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a0a391"/>
+    <stop offset="1" stop-color="#64766d"/>
   </linearGradient>
   <linearGradient id="mw-water-surface" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#405f68"/>
-    <stop offset=".55" stop-color="#294852"/>
-    <stop offset="1" stop-color="#152e3b"/>
+    <stop offset="0" stop-color="#49656a"/>
+    <stop offset=".44" stop-color="#2e4c55"/>
+    <stop offset="1" stop-color="#172f3c"/>
   </linearGradient>
   <linearGradient id="mw-bank" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#3c5148"/>
-    <stop offset="1" stop-color="#1b3334"/>
+    <stop offset="0" stop-color="#4b5b4d"/>
+    <stop offset="1" stop-color="#243c38"/>
   </linearGradient>
   <linearGradient id="mw-reflected-moon" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#e9e8d6" stop-opacity=".58"/>
-    <stop offset=".38" stop-color="#cbd9d0" stop-opacity=".26"/>
-    <stop offset="1" stop-color="#a8c1bd" stop-opacity="0"/>
+    <stop offset="0" stop-color="#e6e8d6" stop-opacity=".40"/>
+    <stop offset=".5" stop-color="#c8d8d0" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#b3c9c3" stop-opacity="0"/>
   </linearGradient>
 </defs>
 <g id="mw-atmosphere">
   <rect width="1200" height="400" fill="url(#mw-night-sky)"/>
-  <circle cx="860" cy="82" r="174" fill="url(#mw-moon-halo)"/>
-  <path d="M0 206C175 185 290 197 420 190S670 178 815 191S1060 181 1200 192V265H0Z" fill="#91a49a" opacity=".035"/>
-  <path d="M0 232C180 214 320 225 480 215S790 211 950 219S1100 212 1200 219" fill="none" stroke="#b6c1ad" stroke-width="1" opacity=".10"/>
+  <circle cx="910" cy="82" r="142" fill="url(#mw-moon-halo)"/>
+  <path d="M0 218C150 201 290 207 405 198S650 190 770 198S1035 193 1200 201V264H0Z" fill="#b5c2b1" opacity=".035"/>
+  <path d="M0 226C170 215 292 222 420 211S685 202 810 211S1050 207 1200 216" fill="none" stroke="#c0c9b8" stroke-width="1" opacity=".09"/>
 </g>
 </svg>

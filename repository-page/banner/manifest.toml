@@ -5,7 +5,7 @@ width = 1200
 height = 400
 view_box = "0 0 1200 400"
 title = "Moonwell"
-description = "An original moonlit landscape with the Moonwell wordmark, a crescent moon reflected in still water, a varied grove of simplified trees and a stone archway."
+description = "An original, restrained moonlit landscape with a stone arch, a varied woodland, and a subtle reflection on still water."
 output = "repository-page/assets/moonwell-repository-banner.svg"
 layers = [
   "assets/banner/layers/01-atmosphere.svg",

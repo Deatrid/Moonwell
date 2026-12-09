@@ -38,7 +38,7 @@ repository-page/
 | Слой | Содержание |
 | --- | --- |
 | `assets/banner/layers/01-atmosphere.svg` | Атмосфера, общие градиенты, ночное небо и мягкая дымка. |
-| `assets/banner/layers/02-celestial.svg` | Немногочисленные звёзды, одна падающая звезда и серп Луны. |
+| `assets/banner/layers/02-celestial.svg` | Серп луны и редкие небесные акценты. |
 | `assets/banner/layers/03-wordmark.svg` | Единственное начертание названия Moonwell. |
 | `assets/banner/layers/04-distant-landscape.svg` | Дальние гряды и рельеф, задающие глубину пейзажа. |
 | `assets/banner/layers/05-woodland.svg` | Группа упрощённых деревьев с разными силуэтами крон и высотой. |

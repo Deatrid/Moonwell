@@ -4,8 +4,9 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
 <g id="mw-wordmark">
-  <text x="88" y="154" fill="#edf0e2" stroke="#172a35" stroke-width="2.4" paint-order="stroke fill"
-    font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="400" letter-spacing=".35">Moonwell</text>
-  <path d="M93 174H360" fill="none" stroke="#c8d4c4" stroke-width="1" opacity=".34"/>
+  <text x="84" y="148" fill="#edf0e2" stroke="#172a35" stroke-width="1.6" paint-order="stroke fill"
+    font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="400" letter-spacing=".25">Moonwell</text>
+  <path d="M88 169H344" fill="none" stroke="#c8d4c4" stroke-width=".9" opacity=".34"/>
+  <path d="M88 169h22" fill="none" stroke="#d8dece" stroke-width="1.4" opacity=".62"/>
 </g>
 </svg>
