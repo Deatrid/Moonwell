@@ -16,7 +16,7 @@ This register records the provenance, purpose, type, category, and admission sta
 
 ## 2. Current state
 
-The current tree contains 16 original SVG icons in the `icon` category, the three-layer vector composition `overview-welcome.svg`, and a separate vector illustration, `moonwell-repository-banner.svg`, used only in the repository README. All assets are under `assets/graphics/`, carry embedded SPDX notices, and have individual schema version 3 records. Textures, animation, and sound effects have not been added; their empty directories are not created.
+The current tree contains 16 original SVG icons in the `icon` category, the three-layer vector composition `overview-welcome.svg`, and the repository README banner. The banner is kept as an assembled SVG plus eight separate source SVG layers under `repository-page/assets/`; their assembly order is defined by `repository-page/banner/manifest.toml`. All assets carry embedded SPDX notices and individual schema version 3 records in the central registry. Textures, animation, and sound effects have not been added; their empty directories are not created.
 
 Every new asset must be reviewed and registered before it is included in a distributed project version. A registry entry does not replace manual review of authorship and rights.
 
@@ -45,7 +45,7 @@ notes = "Preserve synthesis parameters and editable source."
 
 This is an illustrative example; it does not describe an actual file or rights holder.
 
-The category determines the directory and permitted media type: icon — vector-image or raster-image under assets/graphics/icons/; texture — raster-image under assets/graphics/textures/; illustration — vector-image or raster-image under assets/graphics/illustrations/; motion — animation under assets/motion/; ui-sound — audio under assets/audio/ui/. For third-party material, kind is third-party and origin contains the exact HTTPS source. The path, source, license, and copyright notices must match the third-party entry in SPDX_POLICY.toml. Do not set status to approved before reviewing rights.
+The category determines the directory and permitted media type: icon — vector-image or raster-image under assets/graphics/icons/; texture — raster-image under assets/graphics/textures/; illustration — vector-image or raster-image under assets/graphics/illustrations/, with repository-page/assets/ as a scoped location for README banner resources; motion — animation under assets/motion/; ui-sound — audio under assets/audio/ui/. For third-party material, kind is third-party and origin contains the exact HTTPS source. The path, source, license, and copyright notices must match the third-party entry in SPDX_POLICY.toml. Do not set status to approved before reviewing rights.
 
 ## 4. Required information
 
