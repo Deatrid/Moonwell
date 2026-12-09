@@ -377,7 +377,7 @@ def load_policy(paths: set[str], root: Path | None = None) -> dict[str, dict]:
 
 
 def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
-    """Validate every admitted asset and reject unregistered files under assets/."""
+    """Validate every admitted asset and reject unregistered files under approved asset roots."""
     root = ROOT if root is None else root
     known = set(paths)
     for path in sorted(known):
@@ -438,7 +438,7 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
             or not any(asset_path.startswith(prefix) for prefix in MEDIA_ASSET_ROOTS)
             or asset_path.endswith(".license")
         ):
-            fail(f"{label}: path must be a normalized file path under assets/")
+            fail(f"{label}: path must be a normalized file path under an approved media asset root")
             continue
         if asset_path in seen_paths:
             fail(f"{label}: asset path is registered more than once: {asset_path}")
