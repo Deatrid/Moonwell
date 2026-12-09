@@ -51,6 +51,14 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(root.attrib.get("width"), "1200")
         self.assertEqual(root.attrib.get("height"), "400")
         self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 400")
+        wordmarks = [
+            element for element in root.iter()
+            if element.tag == f"{SVG_NAMESPACE}text" and element.text == "Moonwell"
+        ]
+        self.assertEqual(len(wordmarks), 1)
+        self.assertEqual(wordmarks[0].attrib.get("x"), "600")
+        self.assertEqual(wordmarks[0].attrib.get("text-anchor"), "middle")
+        self.assertEqual(wordmarks[0].attrib.get("fill"), "#344b3d")
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
         forbidden_attributes = {"href", "filter", "mask", "clip-path"}
@@ -74,6 +82,9 @@ class RepositoryBannerTests(unittest.TestCase):
             self.assertEqual(len(matches), 1, readme.name)
             self.assertTrue(matches[0].get("alt"), readme.name)
             self.assertTrue(ASSET.is_file())
+            source = readme.read_text(encoding="utf-8")
+            self.assertLess(source.index(ASSET_PATH), source.index("[Русский]"), readme.name)
+            self.assertNotIn("# Moonwell", source, readme.name)
 
     def test_media_gallery_displays_the_local_banner_as_decorative_artwork(self) -> None:
         parser = ImageSourceParser()
