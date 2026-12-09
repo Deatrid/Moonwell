@@ -299,6 +299,17 @@ class OverviewMultiViewTests(unittest.TestCase):
         self.assertIn('data-schedule-filter="today"', self.html)
         self.assertIn('data-task-filter="completed"', self.html)
 
+    def test_activity_titles_follow_the_selected_locale(self) -> None:
+        self.assertIn('typeof entry.title === "string" ? entry.title : entry.title[locale]', self.js)
+        for call in (
+            'recordActivity("eventCompleted", task.title,',
+            'recordActivity("eventRestored", task.title,',
+            'recordActivity("eventCreated", { ru: title, en: title },',
+            'recordActivity("eventNoteSaved", note.title,'
+        ):
+            with self.subTest(call=call):
+                self.assertIn(call, self.js)
+
     def test_demo_state_is_not_persisted(self) -> None:
         for pattern in (r"localStorage", r"sessionStorage", r"indexedDB", r"document\.cookie"):
             with self.subTest(pattern=pattern):
