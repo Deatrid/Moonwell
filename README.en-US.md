@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-only
 <div align="center">
 
 <p align="center">
-  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — a moonlit landscape of layered hills and a natural spring reflecting the crescent moon." width="100%">
+  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — a moonlit landscape with sparse stars, an ancient forest silhouette, a stone archway, and moonlit water." width="100%">
 </p>
 
 <p align="center">
