@@ -99,6 +99,21 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M1150 304V281L1164 261L1178 281V266L1190 248L1200 266V304Z"/>
   </g>
 </g>
+<g id="mw-water-reflection">
+  <path d="M0 309C145 296 265 306 390 301S645 292 770 304S1000 295 1200 304V400H0Z" fill="url(#mw-water-surface)"/>
+  <path d="M0 309C145 296 265 306 390 301S645 292 770 304S1000 295 1200 304" fill="none" stroke="#a7b5a5" stroke-width="1.1" opacity=".3"/>
+  <path d="M819 304C834 318 846 333 850 350C856 368 847 385 838 400H900C884 379 881 360 884 344C886 328 874 314 861 303Z" fill="url(#mw-reflected-moon)" opacity=".78"/>
+  <g fill="none" stroke="#d9e1d4" stroke-linecap="round">
+    <path d="M803 318q27 3 54 0" stroke-width="1.5" opacity=".48"/>
+    <path d="M788 333q46 4 92 0" stroke-width="1.35" opacity=".38"/>
+    <path d="M807 349q33 4 66 0" stroke-width="1.4" opacity=".32"/>
+    <path d="M796 366q43 4 86 0" stroke-width="1.2" opacity=".25"/>
+    <path d="M821 383q27 3 54 0" stroke-width="1" opacity=".2"/>
+  </g>
+  <g fill="none" stroke="#8ea9a7" stroke-linecap="round" opacity=".24">
+    <path d="M112 329q36 2 72 0m62 12q26 2 52 0m468-2q18 2 36 0m195 13q27 2 54 0"/>
+  </g>
+</g>
 <g id="mw-old-tree">
   <path d="M1034 334C1024 300 1027 272 1035 243C1040 217 1030 190 1010 164C994 143 974 128 951 113
     C979 120 1004 135 1027 157C1022 127 1007 99 986 75C1017 94 1043 125 1051 158
@@ -137,21 +152,6 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M813 270l4-2 4 2-3 2Z"/>
   </g>
   <path d="M738 258q20-5 42 0" fill="none" stroke="#e4e4cd" stroke-width="1" opacity=".22"/>
-</g>
-<g id="mw-water-reflection">
-  <path d="M0 309C145 296 265 306 390 301S645 292 770 304S1000 295 1200 304V400H0Z" fill="url(#mw-water-surface)"/>
-  <path d="M0 309C145 296 265 306 390 301S645 292 770 304S1000 295 1200 304" fill="none" stroke="#a7b5a5" stroke-width="1.1" opacity=".3"/>
-  <path d="M819 304C834 318 846 333 850 350C856 368 847 385 838 400H900C884 379 881 360 884 344C886 328 874 314 861 303Z" fill="url(#mw-reflected-moon)" opacity=".78"/>
-  <g fill="none" stroke="#d9e1d4" stroke-linecap="round">
-    <path d="M803 318q27 3 54 0" stroke-width="1.5" opacity=".48"/>
-    <path d="M788 333q46 4 92 0" stroke-width="1.35" opacity=".38"/>
-    <path d="M807 349q33 4 66 0" stroke-width="1.4" opacity=".32"/>
-    <path d="M796 366q43 4 86 0" stroke-width="1.2" opacity=".25"/>
-    <path d="M821 383q27 3 54 0" stroke-width="1" opacity=".2"/>
-  </g>
-  <g fill="none" stroke="#8ea9a7" stroke-linecap="round" opacity=".24">
-    <path d="M112 329q36 2 72 0m62 12q26 2 52 0m468-2q18 2 36 0m195 13q27 2 54 0"/>
-  </g>
 </g>
 <g id="mw-foreground">
   <path d="M0 349C130 331 241 344 352 337S566 334 655 347S822 354 922 340S1080 328 1200 342V400H0Z" fill="url(#mw-bank)"/>
