@@ -3,9 +3,15 @@ SPDX-FileCopyrightText: 2026 Deatrid
 SPDX-License-Identifier: GPL-3.0-only
 -->
 
+<div align="center">
+
 # Moonwell
 
-[![Русский](https://img.shields.io/badge/Язык-Русский-2B6CB0?style=for-the-badge)](README.md) [![English%20(US)](https://img.shields.io/badge/Language-English%20(US)-555?style=for-the-badge)](README.en-US.md)
+[Русский](README.md) · [English (US)](README.en-US.md)
+
+</div>
+
+---
 
 Moonwell is an independent project for creating compact, understandable, and reusable user-interface concepts.
 
@@ -13,7 +19,9 @@ Its purpose is to develop clear ways of presenting information and organizing in
 
 ## Current status
 
-The repository contains the project's normative and technical foundation, its first standalone interactive Overview prototype, 16 original SVG icons, and its first vector illustration. The prototype remains a demonstration, not a full application, stable component library, or public API. Media files are local; no external resources are used.
+> The repository contains the project's normative and technical foundation, its first standalone interactive Overview prototype, 16 original SVG icons, and its first vector illustration.
+>
+> The prototype remains a demonstration, not a full application, stable component library, or public API. Media files are local; no external resources are used.
 
 ## Language and localization
 
@@ -21,7 +29,7 @@ Russian is the project's primary language. The English (US) edition is maintaine
 
 Choose the page language:
 
-[![Русский](https://img.shields.io/badge/Russian-открыть-2B6CB0?style=flat)](README.md)
+[Русский →](README.md)
 
 ## Project documents
 
