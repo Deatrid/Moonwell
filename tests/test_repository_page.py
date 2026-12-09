@@ -118,6 +118,8 @@ class RepositoryPageTests(unittest.TestCase):
         self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 400")
         self.assertEqual((root.attrib.get("width"), root.attrib.get("height")), ("1200", "400"))
         self.assertEqual(len([item for item in root.iter() if item.tag == f"{SVG_NAMESPACE}text"]), 1)
+        self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
+        self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
         identifiers = {item.attrib.get("id") for item in root.iter()}
         self.assertIn("mw-old-tree", identifiers)
         self.assertIn("mw-stone-well", identifiers)
@@ -128,6 +130,23 @@ class RepositoryPageTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["id"], "moonwell-illustration-repository-banner")
         self.assertEqual(matches[0]["status"], "approved")
+
+    def test_all_banner_files_have_consistent_provenance_and_rights(self) -> None:
+        expected = {
+            "repository-page/assets/moonwell-repository-banner.svg",
+            *self.manifest["layers"],
+        }
+        records = [item for item in self.records if item["path"] in expected]
+        self.assertEqual({item["path"] for item in records}, expected)
+        self.assertEqual(len(records), 9)
+        for record in records:
+            with self.subTest(path=record["path"]):
+                self.assertEqual(record["kind"], "original")
+                self.assertEqual(record["creator"], "Deatrid (AI-assisted)")
+                self.assertEqual(record["rights_holder"], "Deatrid")
+                self.assertEqual(record["copyright"], ["2026 Deatrid"])
+                self.assertEqual(record["origin"], "created-internally")
+                self.assertEqual(record["status"], "approved")
 
     def test_readmes_reference_the_local_assembled_banner(self) -> None:
         expected = "repository-page/assets/moonwell-repository-banner.svg"
