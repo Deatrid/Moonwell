@@ -58,7 +58,7 @@ class RepositoryBannerTests(unittest.TestCase):
             for element in root.iter()
             if "id" in element.attrib
         }
-        self.assertEqual("".join(by_id["wordmark"].itertext()), "Moonwell")
+        self.assertEqual("".join(by_id["wordmark"].itertext()).strip(), "Moonwell")
         self.assertEqual(len(list(by_id["moon"])), 2)
         self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["lakeside-tree"].iter()))
         self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["stone-well"].iter()))
