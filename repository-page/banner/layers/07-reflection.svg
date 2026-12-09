@@ -1,0 +1,14 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <g id="moonwell-reflection">
+      <ellipse cx="954" cy="347" rx="128" ry="30" fill="url(#spring)"/>
+      <path d="M941 303q13 2 26 0" fill="none" stroke="#e6e8d7" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+      <path d="M924 316q30 4 60 0" fill="none" stroke="#dbe4d7" stroke-width="1.35" stroke-linecap="round" opacity=".34"/>
+      <path d="M907 331q47 6 94 0" fill="none" stroke="#c5d3c6" stroke-width="1.5" stroke-linecap="round" opacity=".3"/>
+      <path d="M923 346q31 4 62 0" fill="none" stroke="#d5dfd1" stroke-width="1.2" stroke-linecap="round" opacity=".26"/>
+      <path d="M941 360q14 2 28 0" fill="none" stroke="#b8cbc4" stroke-width="1" stroke-linecap="round" opacity=".22"/>
+    </g>
+</svg>
