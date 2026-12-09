@@ -308,7 +308,7 @@ notes = "Original Moonwell SVG layer sharing the 400 by 240 coordinate canvas wi
 
 [[assets]]
 id = "moonwell-illustration-repository-banner"
-path = "assets/graphics/illustrations/moonwell-repository-banner.svg"
+path = "repository-page/assets/moonwell-repository-banner.svg"
 kind = "original"
 media_type = "vector-image"
 category = "illustration"
@@ -319,4 +319,124 @@ created_or_obtained = "2026-12-09"
 purpose = "A decorative moonlit landscape for the Moonwell repository README, with a legible integrated wordmark, sparse stars and rare shooting stars, layered hills, an ancient forest silhouette, a weathered stone archway, and a quiet spring."
 origin = "created-internally"
 status = "approved"
-notes = "Original AI-assisted SVG illustration independently reconstructed for the repository presentation. The composition uses a clear spatial hierarchy: a readable single wordmark in the open sky, sparse stars with two restrained shooting-star traces, a crescent moon, successive hill layers, an ancient forest silhouette, a weathered stone archway, a quiet spring, and foreground stones. No well is depicted. Native SVG geometry and local gradients only; no third-party assets, external resources, embedded raster images, or external fonts."
+notes = "Assembled output of eight separately maintained semantic SVG layers under repository-page/assets/banner/layers/. The assembly order and 1200 by 400 canvas are defined in repository-page/banner/manifest.toml and reproduced by repository-page/tools/build_banner.py. No third-party assets, external resources, embedded raster images, or external fonts."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-atmosphere"
+path = "repository-page/assets/banner/layers/01-atmosphere.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "Shared SVG gradients, night sky, glow and atmospheric haze."
+origin = "created-internally"
+status = "approved"
+notes = "Original source SVG layer for the Moonwell repository banner; shared 1200 by 400 canvas; composed in the explicit order in repository-page/banner/manifest.toml; no third-party assets, external resources, or embedded raster images."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-celestial"
+path = "repository-page/assets/banner/layers/02-celestial.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "Sparse stars, one rare shooting star and the crescent moon."
+origin = "created-internally"
+status = "approved"
+notes = "Original source SVG layer for the Moonwell repository banner; shared 1200 by 400 canvas; composed in the explicit order in repository-page/banner/manifest.toml; no third-party assets, external resources, or embedded raster images."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-wordmark"
+path = "repository-page/assets/banner/layers/03-wordmark.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "The single Moonwell wordmark, positioned in the open sky."
+origin = "created-internally"
+status = "approved"
+notes = "Original source SVG layer for the Moonwell repository banner; shared 1200 by 400 canvas; composed in the explicit order in repository-page/banner/manifest.toml; no third-party assets, external resources, or embedded raster images."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-distant-landscape"
+path = "repository-page/assets/banner/layers/04-distant-landscape.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "Distant ridges, forest silhouette and middle hills."
+origin = "created-internally"
+status = "approved"
+notes = "Original source SVG layer for the Moonwell repository banner; shared 1200 by 400 canvas; composed in the explicit order in repository-page/banner/manifest.toml; no third-party assets, external resources, or embedded raster images."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-waterline"
+path = "repository-page/assets/banner/layers/05-waterline.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "The natural spring water and continuous far shoreline."
+origin = "created-internally"
+status = "approved"
+notes = "Original source SVG layer for the Moonwell repository banner; shared 1200 by 400 canvas; composed in the explicit order in repository-page/banner/manifest.toml; no third-party assets, external resources, or embedded raster images."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-archway"
+path = "repository-page/assets/banner/layers/06-archway.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "The refined stone archway, radial masonry and grounded footings."
+origin = "created-internally"
+status = "approved"
+notes = "Original source SVG layer for the Moonwell repository banner; shared 1200 by 400 canvas; composed in the explicit order in repository-page/banner/manifest.toml; no third-party assets, external resources, or embedded raster images."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-reflection"
+path = "repository-page/assets/banner/layers/07-reflection.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "The moon reflection and subtle water ripples."
+origin = "created-internally"
+status = "approved"
+notes = "Original source SVG layer for the Moonwell repository banner; shared 1200 by 400 canvas; composed in the explicit order in repository-page/banner/manifest.toml; no third-party assets, external resources, or embedded raster images."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-foreground"
+path = "repository-page/assets/banner/layers/08-foreground.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "Near bank, shoreline stones, contact shadows and sparse vegetation."
+origin = "created-internally"
+status = "approved"
+notes = "Original source SVG layer for the Moonwell repository banner; shared 1200 by 400 canvas; composed in the explicit order in repository-page/banner/manifest.toml; no third-party assets, external resources, or embedded raster images."
