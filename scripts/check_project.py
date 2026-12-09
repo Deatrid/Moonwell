@@ -24,11 +24,22 @@ ASSET_REGISTRY_VERSION = 3
 MEDIA_CATEGORY_PATHS = {
     "icon": ("assets/graphics/icons/",),
     "texture": ("assets/graphics/textures/",),
-    "illustration": ("assets/graphics/illustrations/", "repository-page/assets/"),
+    "illustration": ("assets/graphics/illustrations/",),
     "motion": ("assets/motion/",),
     "ui-sound": ("assets/audio/ui/",),
 }
 MEDIA_ASSET_ROOTS = ("assets/", "repository-page/assets/")
+REPOSITORY_PAGE_BANNER_ASSETS = frozenset({
+    "repository-page/assets/moonwell-repository-banner.svg",
+    "repository-page/assets/banner/layers/01-atmosphere.svg",
+    "repository-page/assets/banner/layers/02-celestial.svg",
+    "repository-page/assets/banner/layers/03-wordmark.svg",
+    "repository-page/assets/banner/layers/04-distant-landscape.svg",
+    "repository-page/assets/banner/layers/05-waterline.svg",
+    "repository-page/assets/banner/layers/06-archway.svg",
+    "repository-page/assets/banner/layers/07-reflection.svg",
+    "repository-page/assets/banner/layers/08-foreground.svg",
+})
 MEDIA_CATEGORY_TYPES = {
     "icon": {"vector-image", "raster-image"},
     "texture": {"raster-image"},
@@ -465,9 +476,15 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
             fail(f"{label}: media_type is incompatible with category {category!r}; expected {allowed}")
             continue
         allowed_directories = MEDIA_CATEGORY_PATHS[category]
-        if not any(asset_path.startswith(prefix) for prefix in allowed_directories):
+        matches_standard_directory = any(asset_path.startswith(prefix) for prefix in allowed_directories)
+        matches_repository_banner_allowlist = (
+            category == "illustration" and asset_path in REPOSITORY_PAGE_BANNER_ASSETS
+        )
+        if not matches_standard_directory and not matches_repository_banner_allowlist:
             expected_directories = " or ".join(allowed_directories)
-            fail(f"{label}: asset path does not match category {category!r}; expected directory {expected_directories}")
+            if category == "illustration":
+                expected_directories += " or an explicitly allowlisted repository-page banner asset"
+            fail(f"{label}: asset path does not match category {category!r}; expected {expected_directories}")
 
         created_or_obtained = entry["created_or_obtained"]
         if not isinstance(created_or_obtained, str):
@@ -740,8 +757,11 @@ def check_readme_language_routing(paths: list[str], root: Path) -> None:
         if content is None:
             continue
 
+        visible = markdown_without_fences(content)
+        raw_targets = re.findall(r"\]\(([^)]+)\)", visible)
+        raw_targets.extend(re.findall(r'href="([^"]+)"', visible))
         targets: list[str] = []
-        for raw_target in re.findall(r"\]\(([^)]+)\)", markdown_without_fences(content)):
+        for raw_target in raw_targets:
             target = raw_target.strip().strip("<>")
             parsed = urlsplit(target)
             if parsed.scheme or parsed.netloc or not parsed.path:

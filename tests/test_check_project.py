@@ -447,11 +447,11 @@ class MarkdownTests(unittest.TestCase):
             (root / "docs/GUIDE.md").write_text("# Руководство\n", encoding="utf-8")
             (root / "docs/en-US/GUIDE.md").write_text("# Guide\n", encoding="utf-8")
             (root / "README.md").write_text(
-                "[![English](https://example.org/badge.svg)](README.en-US.md)\n\n[Guide](docs/GUIDE.md)\n",
+                '<p><a href="README.en-US.md">English</a></p>\n\n[Guide](docs/GUIDE.md)\n',
                 encoding="utf-8",
             )
             (root / "README.en-US.md").write_text(
-                "[![Русский](https://example.org/badge.svg)](README.md)\n\n[Guide](docs/en-US/GUIDE.md)\n",
+                '<p><a href="README.md">Русский</a></p>\n\n[Guide](docs/en-US/GUIDE.md)\n',
                 encoding="utf-8",
             )
             check_project.check_markdown(
@@ -641,7 +641,7 @@ class AssetRegistryTests(unittest.TestCase):
     def test_repository_page_illustration_layer_is_allowed_and_registered(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            relative = "repository-page/assets/banner/layers/layer.svg"
+            relative = "repository-page/assets/banner/layers/01-atmosphere.svg"
             target = root / relative
             target.parent.mkdir(parents=True)
             target.write_text("<svg/>", encoding="utf-8")
@@ -663,6 +663,33 @@ class AssetRegistryTests(unittest.TestCase):
             )
             paths.append(relative)
             self.assertEqual(self.validate(root, paths), [])
+
+    def test_repository_page_illustration_outside_banner_allowlist_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            relative = "repository-page/assets/banner/layers/unlisted.svg"
+            target = root / relative
+            target.parent.mkdir(parents=True)
+            target.write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\\n[[assets]]\\n'
+                'id = "unlisted-banner-layer"\\n'
+                f'path = "{relative}"\\n'
+                'kind = "original"\\ncreator = "Test"\\n'
+                'purpose = "Unapproved repository-page media fixture."\\n'
+                'origin = "created-internally"\\nstatus = "approved"\\n'
+            )
+            paths = self.make_root(root, manifest)
+            registry = root / "ASSET_PROVENANCE.toml"
+            registry.write_text(
+                registry.read_text(encoding="utf-8").replace(
+                    'category = "icon"', 'category = "illustration"',
+                ),
+                encoding="utf-8",
+            )
+            paths.append(relative)
+            errors = self.validate(root, paths)
+            self.assertTrue(any("asset path does not match category" in item for item in errors))
 
     def test_unregistered_asset_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
