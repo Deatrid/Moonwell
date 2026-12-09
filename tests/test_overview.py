@@ -270,5 +270,35 @@ class OverviewLocalizationTests(unittest.TestCase):
         )
 
 
+
+class OverviewMultiViewTests(unittest.TestCase):
+    def test_five_navigation_items_have_matching_views(self) -> None:
+        parser = OverviewMarkupParser()
+        parser.feed(self.html)
+        parser.close()
+        fragment_ids = set(parser.fragments)
+        view_ids = set(re.findall(r'<section\b[^>]*\bid="([^"]+)"[^>]*\bdata-view=', self.html))
+        expected = {"overview", "tasks", "activity", "schedule", "notes"}
+        self.assertTrue(expected.issubset(fragment_ids))
+        self.assertTrue(expected.issubset(view_ids))
+
+    def test_view_switching_updates_visibility_and_navigation(self) -> None:
+        self.assertIn('view.hidden = view.dataset.view !== currentView;', self.js)
+        self.assertIn('link.setAttribute("aria-current", "page");', self.js)
+        self.assertIn('window.addEventListener("hashchange"', self.js)
+
+    def test_each_section_has_a_distinct_content_model(self) -> None:
+        for selector in ("#task-list", "#activity-list", "#schedule-list", "#note-list", "#note-form"):
+            with self.subTest(selector=selector):
+                self.assertIn(selector, self.html)
+        self.assertIn('data-schedule-filter="today"', self.html)
+        self.assertIn('data-task-filter="completed"', self.html)
+
+    def test_demo_state_is_not_persisted(self) -> None:
+        for pattern in (r"localStorage", r"sessionStorage", r"indexedDB", r"document\.cookie"):
+            with self.subTest(pattern=pattern):
+                self.assertNotRegex(self.js, pattern)
+
+
 if __name__ == "__main__":
     unittest.main()

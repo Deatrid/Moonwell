@@ -54,6 +54,8 @@ REQUIRED = {
     "requirements-doc-checks.txt",
     "README.md",
     "README.en-US.md",
+    "index.html",
+    "tests/test_project_landing.py",
     "docs/PROJECT_PRINCIPLES.md",
     "docs/en-US/PROJECT_PRINCIPLES.md",
     "docs/PROJECT_STRUCTURE.md",
