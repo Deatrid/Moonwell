@@ -45,7 +45,7 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertIn("moonlit", record["purpose"].lower())
         self.assertTrue(ASSET.is_file())
 
-    def test_svg_has_a_layered_moonlit_spring_and_no_external_content(self) -> None:
+    def test_svg_has_a_detailed_moonlit_scene_and_no_external_content(self) -> None:
         source = ASSET.read_text(encoding="utf-8")
         root = ET.fromstring(source)
         self.assertEqual(root.tag, f"{SVG_NAMESPACE}svg")
@@ -59,16 +59,20 @@ class RepositoryBannerTests(unittest.TestCase):
             if "id" in element.attrib
         }
         self.assertEqual(root.find(f"{SVG_NAMESPACE}title").text, "Moonwell")
-        self.assertIn("moonlit", root.find(f"{SVG_NAMESPACE}desc").text.lower())
+        self.assertIn("stone archway", root.find(f"{SVG_NAMESPACE}desc").text.lower())
         self.assertEqual("".join(by_id["wordmark"].itertext()).strip(), "Moonwell")
         self.assertEqual(len(list(by_id["wordmark"])), 1)
         self.assertIn("moon", by_id)
+        self.assertIn("stars", by_id)
+        self.assertIn("shooting-stars", by_id)
         self.assertIn("distant-hills", by_id)
         self.assertIn("middle-hills", by_id)
+        self.assertIn("ancient-forest", by_id)
         self.assertIn("spring-water", by_id)
+        self.assertIn("stone-archway", by_id)
         self.assertIn("moonwell-reflection", by_id)
+        self.assertIn("foreground-rocks", by_id)
         self.assertIn("near-bank", by_id)
-        self.assertNotIn("tree", by_id)
         self.assertNotIn("well", by_id)
         self.assertNotIn("garden-path", by_id)
 
@@ -76,9 +80,10 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(len(text_nodes), 1)
         title = text_nodes[0]
         self.assertEqual(title.text, "Moonwell")
-        self.assertEqual(title.attrib.get("font-size"), "78")
+        self.assertEqual(title.attrib.get("font-size"), "86")
         self.assertIn("serif", title.attrib.get("font-family", "").lower())
         self.assertEqual(title.attrib.get("paint-order"), "stroke fill")
+        self.assertGreater(float(title.attrib.get("stroke-width", "0")), 2)
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
 
@@ -118,4 +123,4 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].get("alt"), "")
         self.assertEqual(matches[0].get("aria-hidden"), "true")
-        self.assertIn("природной чаше воды", GALLERY.read_text(encoding="utf-8").lower())
+        self.assertIn("каменная арка", GALLERY.read_text(encoding="utf-8").lower())
