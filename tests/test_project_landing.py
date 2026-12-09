@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LANDING_PATH = ROOT / "index.html"
+MEDIA_GALLERY_PATH = ROOT / "examples" / "media" / "index.html"
 
 
 class LandingParser(HTMLParser):
@@ -60,6 +61,22 @@ class ProjectLandingTests(unittest.TestCase):
         self.assertIn('data-aria-label-ru="Демонстрации Moonwell"', self.source)
         self.assertIn('data-aria-label-en="Moonwell previews"', self.source)
         self.assertIn('element.setAttribute("aria-label", language === "ru" ? element.dataset.ariaLabelRu : element.dataset.ariaLabelEn)', self.source)
+
+    def test_media_gallery_explains_the_overview_illustration_layers(self) -> None:
+        media_source = MEDIA_GALLERY_PATH.read_text(encoding="utf-8")
+        self.assertIn("мастер-файл", media_source)
+        self.assertIn('aria-label="Слои иллюстрации в порядке наложения"', media_source)
+        for filename in (
+            "overview-welcome-surface.svg",
+            "overview-welcome-folio.svg",
+            "overview-welcome-vessel.svg",
+        ):
+            with self.subTest(layer=filename):
+                self.assertIn(filename, media_source)
+
+    def test_media_preview_description_mentions_the_layer_guide(self) -> None:
+        self.assertIn("описание трёх SVG-слоёв", self.source)
+        self.assertIn("a guide to the three SVG layers", self.source)
 
     def test_landing_page_has_spdx_notice(self) -> None:
         self.assertTrue(self.source.startswith("<!--"))
