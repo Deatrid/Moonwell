@@ -42,7 +42,7 @@ This English page links only to English editions of project documents. Russian e
 
 ## Online previews
 
-After GitHub Pages is enabled for the `main` branch with `/(root)` as the publishing source, the project landing page will be available at the [Moonwell project site](https://deatrid.github.io/Moonwell/). It opens the interactive [Overview](examples/overview/) and the [original media gallery](examples/media/) in separate tabs. Both demonstrations use files from the published repository revision; local data changes are not stored outside the browser tab.
+After GitHub Pages is enabled for the `main` branch with `/(root)` as the publishing source, the project landing page will be available at the [Moonwell project site](https://deatrid.github.io/Moonwell/). It opens the interactive [Overview](examples/overview/index.html) and the [original media gallery](examples/media/index.html) in separate tabs. Both demonstrations use files from the published repository revision; local data changes are not stored outside the browser tab.
 
 ## Run Overview locally
 
