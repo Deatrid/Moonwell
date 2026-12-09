@@ -3,31 +3,35 @@ SPDX-FileCopyrightText: 2026 Deatrid
 SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
-<g id="folio-layer">
-  <!-- The folio is turned diagonally; its unequal pages share one oblique view. -->
+<g id="folio-layer" transform="translate(0,-8)">
+  <!-- The folio rests just inside the table's front edge. -->
   <path id="folio-cover" d="M63 132C106 119 159 105 202 106C225 107 238 119 245 141L261 180C218 187 154 201 98 214C84 194 72 161 63 132Z" fill="#7a715d"/>
-  <path id="folio-cover-edge" d="M98 214C153 201 218 187 261 180L258 186C213 200 151 214 103 225C99 221 97 218 98 214Z" fill="#69634f" opacity=".7"/>
+  <path id="folio-cover-edge" d="M98 214C153 201 218 187 261 180L258 186C213 200 151 214 103 225C99 221 97 218 98 214Z" fill="#69634f" opacity=".74"/>
+  <path id="folio-cover-contour" d="M65 132C108 119 160 106 202 108C226 109 237 122 244 142L259 178" fill="none" stroke="#5f584a" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round" opacity=".68"/>
   <path id="folio-page-block" d="M72 132C113 120 161 108 200 110C224 111 235 123 241 143L253 175C211 183 154 197 105 208C92 190 80 158 72 132Z" fill="#e9e0cd"/>
   <path id="folio-left-page" d="M75 133C112 123 157 112 196 113L204 177C168 183 129 194 104 203C91 183 82 157 75 133Z" fill="#eee6d5"/>
   <path id="folio-right-page" d="M200 113C219 111 232 121 239 143L250 175C232 177 216 181 204 183L196 113Z" fill="#ddd3be"/>
-  <path id="folio-spine" d="M196 112C198 136 201 161 204 183" fill="none" stroke="#8f836d" stroke-width="1.15" stroke-linecap="round"/>
-  <path id="folio-page-edge" d="M104 203C132 193 169 183 204 183C218 181 232 177 250 175" fill="none" stroke="#a99d84" stroke-width=".9" stroke-linecap="round" opacity=".72"/>
-  <path id="folio-cover-fold" d="M72 132C80 158 91 186 104 203" fill="none" stroke="#8d8068" stroke-width=".8" opacity=".65"/>
-  <!-- A small botanical line study is illustrative, not text or page content. -->
-  <g id="folio-botanical-study" fill="none" stroke="#85907a" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
-    <path d="M220 150C225 143 229 136 231 127" stroke-width=".8"/>
-    <path d="M225 143C219 140 216 136 215 132C221 132 225 136 225 143Z" stroke-width=".65"/>
-    <path d="M228 137C234 136 238 132 239 128C233 128 229 132 228 137Z" stroke-width=".65"/>
-    <path d="M222 148C229 147 235 145 240 142" stroke-width=".65"/>
-    <path d="M221 151C232 151 239 149 244 146" stroke-width=".55" opacity=".7"/>
+  <path id="folio-spine" d="M196 112C195 136 199 161 204 183" fill="none" stroke="#8f836d" stroke-width="1.05" stroke-linecap="round"/>
+  <path id="folio-page-edge" d="M104 203C132 193 169 183 204 183C218 181 232 177 250 175" fill="none" stroke="#a99d84" stroke-width=".8" stroke-linecap="round" opacity=".78"/>
+  <path id="folio-page-block-edge" d="M105 207C153 196 211 182 252 174" fill="none" stroke="#c0b49d" stroke-width=".6" stroke-linecap="round" opacity=".72"/>
+  <path id="folio-cover-fold" d="M72 132C80 158 91 186 104 203" fill="none" stroke="#8d8068" stroke-width=".75" opacity=".62"/>
+  <!-- Fine botanical study: page detail, not decorative lettering. -->
+  <g id="folio-botanical-study" fill="none" stroke="#85907a" stroke-linecap="round" stroke-linejoin="round" opacity=".58">
+    <path d="M220 150C225 143 229 136 231 127" stroke-width=".75"/>
+    <path d="M225 143C219 140 216 136 215 132C221 132 225 136 225 143Z" stroke-width=".6"/>
+    <path d="M228 137C234 136 238 132 239 128C233 128 229 132 228 137Z" stroke-width=".6"/>
+    <path d="M222 148C229 147 235 145 240 142" stroke-width=".6"/>
+    <path d="M221 151C232 151 239 149 244 146" stroke-width=".55" opacity=".72"/>
   </g>
   <path id="folio-page-detail" d="M118 157C137 151 157 145 178 142M121 164C143 157 162 153 182 150" fill="none" stroke="#b9b09d" stroke-width=".6" stroke-linecap="round" opacity=".48"/>
   <path id="folio-bookmark" d="M91 192L97 190L101 201L95 199L92 204Z" fill="#8b775b"/>
-  <!-- A fine graphite pencil rests at an angle across the open page. -->
+  <path id="folio-bookmark-fold" d="M95 199L97 196L101 201" fill="none" stroke="#c2a982" stroke-width=".55" stroke-linecap="round" opacity=".72"/>
+  <!-- A slim graphite pencil with a readable sharpened point and ferrule. -->
   <g id="pencil">
     <path id="pencil-body" d="M112 156L173 132L175 136L114 160Z" fill="#8b795b"/>
     <path id="pencil-light" d="M114 155L173 132L174 134L115 158Z" fill="#c4ac80"/>
     <path id="pencil-shadow" d="M114 160L175 136L177 139L116 163Z" fill="#615744" opacity=".72"/>
+    <path id="pencil-core-line" d="M116 157L171 135" fill="none" stroke="#e0c99e" stroke-width=".55" stroke-linecap="round" opacity=".72"/>
     <path id="pencil-tip" d="M112 156L104 164L114 160Z" fill="#c1b49a"/>
     <path id="pencil-graphite" d="M104 164L108 160L112 156Z" fill="#514e45"/>
     <path id="pencil-ferrule" d="M170 133L174 131L177 137L173 139Z" fill="#91968a"/>

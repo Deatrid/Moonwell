@@ -281,10 +281,17 @@ class IllustrationTests(unittest.TestCase):
         self.assertEqual(elements["pencil"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(elements["botanical-leaves"].tag, f"{SVG_NAMESPACE}g")
         self.assertEqual(elements["folio-botanical-study"].tag, f"{SVG_NAMESPACE}g")
-        self.assertEqual(len(elements["pencil"]), 7)
+        self.assertEqual(len(elements["pencil"]), 8)
         self.assertEqual(len(elements["botanical-leaves"]), 6)
         self.assertIn("folio-page-detail", elements)
         self.assertIn("table-front-face", elements)
+        self.assertIn("folio-cover-contour", elements)
+        self.assertIn("folio-page-block-edge", elements)
+        self.assertIn("pencil-core-line", elements)
+        self.assertIn("table-front-edge", elements)
+        self.assertEqual(elements["folio-layer"].attrib.get("transform"), "translate(0,-8)")
+        for detail_id in ("vessel-foot", "vessel-foot-highlight", "vessel-lip-highlight", "vessel-contour-accent"):
+            self.assertIn(detail_id, elements)
 
     def test_overview_and_gallery_use_registered_local_artwork(self) -> None:
         parser = ImageParser()

@@ -4,16 +4,19 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
 <g id="vessel-layer">
-  <!-- A small matte bud vase, with a narrowed neck and weighted lower body. -->
-  <path id="ceramic-vessel" d="M319 130C319 139 317 147 313 155C309 163 313 171 321 173C330 176 341 173 345 167C349 161 344 154 341 148C337 141 337 135 338 130Z" fill="#7a8879"/>
-  <path id="vessel-shadow-plane" d="M335 132C336 144 341 152 345 158C349 164 342 172 333 172C344 166 338 153 333 147C330 142 330 136 335 132Z" fill="#53695c" opacity=".56"/>
-  <ellipse id="vessel-rim" cx="329.5" cy="129" rx="10.7" ry="3.4" fill="#b4b7a4"/>
-  <ellipse id="vessel-mouth" cx="329.5" cy="129" rx="7.2" ry="1.8" fill="#4c5d51"/>
-  <path id="vessel-foot" d="M311 165C319 171 343 173 351 164L350 169C341 178 318 178 311 171Z" fill="#637467"/>
-  <path id="vessel-glaze-line" d="M316 146C314 155 316 162 321 167" fill="none" stroke="#c9cdb9" stroke-width=".75" stroke-linecap="round" opacity=".52"/>
-  <!-- One cut branch with distinct leaf directions and tapered silhouettes. -->
-  <path id="botanical-stem" d="M329 127C326 114 320 105 313 96C307 88 303 79 301 68" fill="none" stroke="#5f725f" stroke-width="1.15" stroke-linecap="round"/>
-  <path id="botanical-side-branch" d="M318 107C310 101 304 97 296 96M321 112C330 104 337 100 345 98M309 96C303 89 297 85 290 83" fill="none" stroke="#61735e" stroke-width=".85" stroke-linecap="round"/>
+  <!-- A compact matte ceramic bud vase: narrow neck, rounded shoulder, weighted foot. -->
+  <path id="ceramic-vessel" d="M319 130C319 138 318 144 313 152C308 160 308 166 313 171C318 177 326 179 334 178C342 177 348 173 350 167C352 161 348 154 344 148C340 141 340 136 340 130Z" fill="#7a8879"/>
+  <path id="vessel-shadow-plane" d="M335 132C336 143 341 151 345 157C349 164 347 170 340 174C345 166 340 155 336 149C331 142 331 136 335 132Z" fill="#53695c" opacity=".4"/>
+  <path id="vessel-foot" d="M313 169C322 175 340 176 348 169L349 173C341 180 322 180 313 174Z" fill="#637467"/>
+  <path id="vessel-foot-highlight" d="M317 173C326 177 338 177 345 173" fill="none" stroke="#aab39f" stroke-width=".65" stroke-linecap="round" opacity=".66"/>
+  <ellipse id="vessel-rim" cx="329.5" cy="129" rx="10.7" ry="3.3" fill="#b4b7a4"/>
+  <ellipse id="vessel-mouth" cx="329.5" cy="129" rx="7.2" ry="1.75" fill="#4c5d51"/>
+  <path id="vessel-lip-highlight" d="M321 127.8C325 126.2 334 126.2 338 127.8" fill="none" stroke="#e0dfca" stroke-width=".6" stroke-linecap="round" opacity=".78"/>
+  <path id="vessel-glaze-line" d="M316 146C313 155 314 163 320 169" fill="none" stroke="#c9cdb9" stroke-width=".75" stroke-linecap="round" opacity=".48"/>
+  <path id="vessel-contour-accent" d="M344 149C350 159 352 165 347 171" fill="none" stroke="#4f6658" stroke-width=".75" stroke-linecap="round" opacity=".56"/>
+  <!-- One cut botanical sprig, emerging from the vase mouth. -->
+  <path id="botanical-stem" d="M329 127C326 114 320 105 313 96C307 88 303 79 301 68" fill="none" stroke="#5f725f" stroke-width="1.05" stroke-linecap="round"/>
+  <path id="botanical-side-branch" d="M318 107C310 101 304 97 296 96M321 112C330 104 337 100 345 98M309 96C303 89 297 85 290 83" fill="none" stroke="#61735e" stroke-width=".8" stroke-linecap="round"/>
   <g id="botanical-leaves">
     <path d="M302 96C296 87 287 87 283 91C288 99 296 102 302 96Z" fill="#87927b"/>
     <path d="M313 103C310 94 314 86 320 84C325 92 321 100 313 103Z" fill="#697b66"/>

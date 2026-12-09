@@ -4,13 +4,17 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" fill="none" role="img" aria-hidden="true" focusable="false">
 <g id="surface-layer">
-  <!-- A skewed tabletop slab gives the objects a clear ground plane and perspective. -->
+  <!-- A restrained oblique tabletop; its front bevel follows the same plane. -->
   <path id="tabletop" d="M30 147L343 126L376 146L371 184L76 220L24 185Z" fill="#c9bea9"/>
-  <path id="tabletop-light-plane" d="M40 151L344 132L365 146L105 180L34 178Z" fill="#e0d5c0" opacity=".72"/>
-  <path id="table-front-face" d="M24 185L76 220L371 184L369 194L77 229L22 195Z" fill="#a99e87" opacity=".72"/>
-  <path id="table-front-highlight" d="M79 222L367 187" fill="none" stroke="#e7dece" stroke-width=".95" stroke-linecap="round" opacity=".72"/>
-  <path id="table-grain-one" d="M42 171L113 161M298 145L358 151" fill="none" stroke="#b7aa91" stroke-width=".7" stroke-linecap="round" opacity=".32"/>
-  <path id="folio-contact-shadow" d="M69 199C111 185 157 174 207 171C235 173 262 184 281 193C241 205 190 213 140 213C108 210 83 205 69 199Z" fill="#665f50" opacity=".15"/>
-  <path id="vessel-contact-shadow" d="M307 171C323 165 346 167 360 174C345 180 321 181 307 171Z" fill="#6f6d5c" opacity=".13"/>
+  <path id="tabletop-light-plane" d="M40 151L344 132L365 146L105 180L34 178Z" fill="#e0d5c0" opacity=".66"/>
+  <path id="tabletop-mid-plane" d="M105 180L365 146L371 184L76 220L34 178Z" fill="#c1b59f" opacity=".18"/>
+  <path id="table-front-face" d="M24 185L76 220L371 184L369 194L77 229L22 195Z" fill="#ada28d" opacity=".58"/>
+  <path id="table-front-edge" d="M77 220L371 184" fill="none" stroke="#786f5e" stroke-width=".8" stroke-linecap="round" opacity=".58"/>
+  <path id="table-front-highlight" d="M79 222L367 187" fill="none" stroke="#e7dece" stroke-width=".75" stroke-linecap="round" opacity=".68"/>
+  <path id="table-grain-one" d="M42 171L113 161M298 145L358 151" fill="none" stroke="#a99d84" stroke-width=".65" stroke-linecap="round" opacity=".28"/>
+  <path id="table-grain-two" d="M144 190C178 185 208 180 236 176" fill="none" stroke="#b1a58e" stroke-width=".55" stroke-linecap="round" opacity=".2"/>
+  <!-- Shadows are slightly offset toward the front edge, not detached shapes. -->
+  <path id="folio-contact-shadow" d="M69 198C111 184 157 175 207 172C235 173 260 183 279 193C240 205 190 212 140 212C108 210 83 205 69 198Z" fill="#665f50" opacity=".14"/>
+  <path id="vessel-contact-shadow" d="M305 174C316 168 344 167 361 174C350 181 320 184 305 174Z" fill="#625f52" opacity=".14"/>
 </g>
 </svg>
