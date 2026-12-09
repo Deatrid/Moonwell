@@ -41,9 +41,11 @@ The automated validator checks:
 7. **Markdown.** Blank lines before headings, existence of relative link and local image targets, and prevention of their paths escaping the repository.
 8. **Localization.** Automatic discovery of all Markdown documents under docs/ and validation of their counterparts under docs/en-US/; matching heading hierarchy; validation of the language switch and documentation-link routing on both README landing pages and within each docs/ language edition; the only permitted cross-language exception is an explicitly labelled link to the paired document; and allowance only for exact-path exceptions registered in LOCALIZATION_EXCEPTIONS.
 9. **LICENSE.** Standard GNU GPL v3 markers and a SHA-256 digest matching the pinned value, so accidental text changes are detected.
-10. **Media register.** Every file under assets/ must have an ASSET_PROVENANCE.toml record with valid media type and category, directory alignment, creator, rights holder, `copyright` notice list, YYYY-MM-DD date, purpose, status, and consistent SPDX notices between the file and registries.
+10. **Media register.** Every media file in the approved `assets/` and `repository-page/assets/` roots must have an `ASSET_PROVENANCE.toml` record with a valid media type and category, path alignment, creator, rights holder, `copyright` notice list, YYYY-MM-DD date, purpose, status, and consistent SPDX notices between the file and registries.
 
 The required-file list and the README landing-page pair are explicitly defined in the validator. Markdown pairs under docs/ are discovered automatically from their paths, so adding a document does not require manually adding a pair to a list. Exceptions are defined only in LOCALIZATION_EXCEPTIONS, by the exact path of the Russian edition and a non-empty rationale. The validator rejects missing pairs, invalid exception paths, and exceptions for files that no longer exist.
+
+The `repository-page/assets/` directory is restricted to the nine README-banner paths explicitly listed in the validator's `REPOSITORY_PAGE_BANNER_ASSETS` allowlist. Other media files are not permitted there; ordinary illustrations belong under `assets/graphics/illustrations/`.
 
 Media-register checks and future UI validation levels are also described in the [Media System](MEDIA_SYSTEM.md), [Quality Assurance](QUALITY_ASSURANCE.md), and the [Asset Provenance Register](ASSET_PROVENANCE.md).
 

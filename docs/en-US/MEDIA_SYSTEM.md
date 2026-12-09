@@ -40,6 +40,8 @@ The media system uses these categories:
 | `motion` | Standalone animation assets, only when separate files are justified | `assets/motion/` |
 | `ui-sound` | Short user-interface sound effects | `assets/audio/ui/` |
 
+`repository-page/assets/` is a narrow exception for only the nine explicitly approved root-README banner files: the assembled SVG and its eight source SVG layers. It is not a general alternative illustration directory; new paths require an explicit validator-allowlist change and a decision-log entry.
+
 This is a target layout, not a requirement to create directories in advance. A directory is added together with the first admitted file in its category.
 
 Background music and musical compositions are not part of the baseline media set. Any future inclusion requires separate justification and a separate decision.
