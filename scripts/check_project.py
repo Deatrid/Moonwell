@@ -35,9 +35,9 @@ REPOSITORY_PAGE_BANNER_ASSETS = frozenset({
     "repository-page/assets/banner/layers/02-celestial.svg",
     "repository-page/assets/banner/layers/03-wordmark.svg",
     "repository-page/assets/banner/layers/04-distant-landscape.svg",
-    "repository-page/assets/banner/layers/05-waterline.svg",
-    "repository-page/assets/banner/layers/06-archway.svg",
-    "repository-page/assets/banner/layers/07-reflection.svg",
+    "repository-page/assets/banner/layers/05-old-tree.svg",
+    "repository-page/assets/banner/layers/06-stone-well.svg",
+    "repository-page/assets/banner/layers/07-water-reflection.svg",
     "repository-page/assets/banner/layers/08-foreground.svg",
 })
 MEDIA_CATEGORY_TYPES = {

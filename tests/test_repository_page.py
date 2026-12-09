@@ -108,9 +108,12 @@ class RepositoryPageTests(unittest.TestCase):
         self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 400")
         self.assertEqual((root.attrib.get("width"), root.attrib.get("height")), ("1200", "400"))
         self.assertEqual(len([item for item in root.iter() if item.tag == f"{SVG_NAMESPACE}text"]), 1)
-        self.assertIn("stone-archway", {item.attrib.get("id") for item in root.iter()})
-        self.assertIn("stars", {item.attrib.get("id") for item in root.iter()})
-        self.assertNotIn("well", {item.attrib.get("id") for item in root.iter()})
+        identifiers = {item.attrib.get("id") for item in root.iter()}
+        self.assertIn("mw-old-tree", identifiers)
+        self.assertIn("mw-stone-well", identifiers)
+        self.assertIn("mw-celestial", identifiers)
+        self.assertIn("mw-wordmark", identifiers)
+        self.assertNotIn("stone-archway", identifiers)
         matches = [item for item in self.records if item["path"] == "repository-page/assets/moonwell-repository-banner.svg"]
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["id"], "moonwell-illustration-repository-banner")
@@ -155,7 +158,7 @@ class RepositoryPageTests(unittest.TestCase):
         parser.feed(source)
         expected = "../../repository-page/assets/moonwell-repository-banner.svg"
         self.assertIn(expected, [item.get("src") for item in parser.images])
-        self.assertIn("каменная арка", source.lower())
+        self.assertIn("каменный колодец", source.lower())
 
     def test_maintenance_guides_are_present_in_both_languages(self) -> None:
         ru = (PAGE / "README.md").read_text(encoding="utf-8")
