@@ -18,7 +18,11 @@ PAGE_ROOT = ROOT / "repository-page"
 MANIFEST_PATH = PAGE_ROOT / "banner" / "manifest.toml"
 SVG_NAMESPACE = "http://www.w3.org/2000/svg"
 SVG = f"{{{SVG_NAMESPACE}}}"
-FORBIDDEN_ELEMENTS = {"script", "foreignObject", "image", "use", "animate", "animateMotion", "animateTransform"}
+FORBIDDEN_ELEMENTS = {
+    "script", "foreignObject", "image", "use", "animate", "animateMotion",
+    "animateTransform", "style", "link",
+}
+RESOURCE_URL_PATTERN = re.compile(r"url\(\s*([^)]+?)\s*\)", re.IGNORECASE)
 
 
 def load_manifest() -> dict:
@@ -44,6 +48,16 @@ def load_manifest() -> dict:
     if len(manifest["layers"]) != len(set(manifest["layers"])):
         raise ValueError("The banner layer list contains duplicate entries.")
     return manifest
+
+
+def validate_local_svg_references(value: str, relative_path: str) -> None:
+    """Allow SVG url() references only when they target a local fragment."""
+    if re.search(r"@import\\b", value, flags=re.IGNORECASE):
+        raise ValueError(f"CSS imports are not allowed in {relative_path}")
+    for match in RESOURCE_URL_PATTERN.finditer(value):
+        target = match.group(1).strip().strip(chr(34) + chr(39))
+        if not target.startswith("#") or len(target) == 1:
+            raise ValueError(f"Non-local SVG resource reference is not allowed in {relative_path}: {target}")
 
 
 def load_layer(relative_path: str, width: int, height: int, view_box: str) -> tuple[ET.Element, str]:
@@ -76,8 +90,7 @@ def load_layer(relative_path: str, width: int, height: int, view_box: str) -> tu
         for name, value in element.attrib.items():
             if name.rsplit("}", 1)[-1].lower() == "href":
                 raise ValueError(f"External or linked content is not allowed in {relative_path}")
-            if "url(http://" in value.lower() or "url(https://" in value.lower():
-                raise ValueError(f"Remote resource reference is not allowed in {relative_path}")
+            validate_local_svg_references(value, relative_path)
 
     match = re.search(r"<svg\b[^>]*>\s*([\s\S]*?)\s*</svg>\s*$", source)
     if not match:
