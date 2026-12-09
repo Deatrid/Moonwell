@@ -29,7 +29,6 @@ Moonwell/
 │       ├── icons/
 │       │   └── *.svg
 │       └── illustrations/
-│           ├── moonwell-repository-banner.svg
 │           └── overview-welcome.svg
 ├── docs/
 │   ├── *.md
@@ -41,6 +40,13 @@ Moonwell/
 │       ├── app.js
 │       ├── index.html
 │       └── styles.css
+├── repository-page/
+│   ├── assets/
+│   │   ├── moonwell-repository-banner.svg
+│   │   └── banner/layers/*.svg
+│   ├── banner/manifest.toml
+│   ├── tools/build_banner.py
+│   └── README*.md
 ├── scripts/
 ├── tests/
 ├── ASSET_PROVENANCE.toml
@@ -53,7 +59,9 @@ Moonwell/
 
 This layout describes the current foundation. It does not imply that a component library, application, or public API has already been implemented.
 
-The root `index.html` is a small bilingual static landing page for the two published previews. It links to the original demonstration directories rather than copying their files. GitHub Pages can publish it directly from `main` and the repository root (`/(root)`).
+The root `README.md` and `README.en-US.md` remain the repository-page entry points because GitHub renders those files automatically. The `repository-page/` directory contains the materials specific to maintaining that page: the banner's source SVG layers, paint-order manifest, reproducible builder, assembled banner, and bilingual maintenance guide. The assembled SVG is stored in the page asset directory and referenced directly by the README; GitHub does not need to run the builder to display it.
+
+The root `index.html` is a separate bilingual static landing page for the two published previews. It links to the original demonstration directories rather than copying their files. GitHub Pages can publish it directly from `main` and the repository root (`/(root)`).
 
 ## 3. Directory responsibilities
 
@@ -65,6 +73,7 @@ The root `index.html` is a small bilingual static landing page for the two publi
 | tests/ | Automated tests | Organized by checked logic and test level |
 | src/ | Future component and shared-module sources | After the library architecture is approved |
 | examples/ | Standalone usage demonstrations | A demo does not replace component source or claim to be a stable API |
+| repository-page/ | README-specific source assets, assembly tools, and maintenance guide | Root README files remain GitHub's required entry points; the published banner is assembled from modular sources |
 | assets/ | Original or admitted third-party media resources | Directories are created with the first admitted file; every file is registered in ASSET_PROVENANCE.toml and has SPDX metadata |
 
 ## 4. Target media layout
@@ -83,7 +92,7 @@ assets/
 # assets/audio/ui/
 ~~~
 
-Locations are determined by the category in ASSET_PROVENANCE.toml: `icon`, `texture`, `illustration`, `motion`, or `ui-sound`. The validator checks that category and path agree. Background music is not part of the baseline media set.
+Locations are determined by the category in ASSET_PROVENANCE.toml: `icon`, `texture`, `illustration`, `motion`, or `ui-sound`. The validator checks that category and path agree. Illustrations have one scoped exception: the repository-page banner and its source modules are stored under `repository-page/assets/`; other illustrations remain under `assets/graphics/illustrations/`. Background music is not part of the baseline media set.
 
 Each media file must have a provenance record with its media type, category, creator, rights holder, exact `copyright` notice list, creation or acquisition date, purpose, source, and admission status. Notices must match the file's SPDX metadata or sidecar and, for third-party materials, `SPDX_POLICY.toml`. Binary formats use a `.license` sidecar when the format does not support suitable comments.
 
