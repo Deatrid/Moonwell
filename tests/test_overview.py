@@ -24,7 +24,7 @@ def translation_keys(source: str, locale: str) -> set[str]:
     )
     if match is None:
         raise AssertionError(f"Missing {locale!r} translation dictionary")
-    return set(re.findall(r"(?m)^    ([A-Za-z_$][\w$]*):", match.group(1)))
+    return set(re.findall(r"(?:^|,)\s*([A-Za-z_$][\w$]*):", match.group(1)))
 
 
 def relative_luminance(hex_color: str) -> float:
@@ -256,7 +256,7 @@ class OverviewLocalizationTests(unittest.TestCase):
         )
         self.assertRegex(
             handler,
-            r"taskInput\.setCustomValidity\(currentStrings\(\)\.emptyTask\)",
+            r"taskInput\.setCustomValidity\(strings\(\)\.emptyTask\)",
             "An active validation error must be refreshed in the selected locale",
         )
 
@@ -272,6 +272,11 @@ class OverviewLocalizationTests(unittest.TestCase):
 
 
 class OverviewMultiViewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.html = HTML_PATH.read_text(encoding="utf-8")
+        cls.js = JS_PATH.read_text(encoding="utf-8")
+
     def test_five_navigation_items_have_matching_views(self) -> None:
         parser = OverviewMarkupParser()
         parser.feed(self.html)
