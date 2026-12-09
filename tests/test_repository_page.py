@@ -72,6 +72,16 @@ class RepositoryPageTests(unittest.TestCase):
         self.assertEqual(self.manifest["height"], 400)
         self.assertEqual(self.manifest["view_box"], "0 0 1200 400")
         self.assertEqual(len(self.manifest["layers"]), 8)
+        self.assertEqual(self.manifest["layers"], [
+            "assets/banner/layers/01-atmosphere.svg",
+            "assets/banner/layers/02-celestial.svg",
+            "assets/banner/layers/03-wordmark.svg",
+            "assets/banner/layers/04-distant-landscape.svg",
+            "assets/banner/layers/05-water-reflection.svg",
+            "assets/banner/layers/06-old-tree.svg",
+            "assets/banner/layers/07-stone-well.svg",
+            "assets/banner/layers/08-foreground.svg",
+        ])
         self.assertEqual(len(set(self.manifest["layers"])), len(self.manifest["layers"]))
         self.assertEqual(self.manifest["output"], "repository-page/assets/moonwell-repository-banner.svg")
         for relative in self.manifest["layers"]:

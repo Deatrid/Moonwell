@@ -383,7 +383,7 @@ notes = "Original AI-assisted Moonwell landscape source; shared 1200 by 400 canv
 
 [[assets]]
 id = "moonwell-repository-banner-layer-old-tree"
-path = "repository-page/assets/banner/layers/05-old-tree.svg"
+path = "repository-page/assets/banner/layers/06-old-tree.svg"
 kind = "original"
 media_type = "vector-image"
 category = "illustration"
@@ -398,7 +398,7 @@ notes = "Original AI-assisted Moonwell tree source; branch structure, canopy and
 
 [[assets]]
 id = "moonwell-repository-banner-layer-stone-well"
-path = "repository-page/assets/banner/layers/06-stone-well.svg"
+path = "repository-page/assets/banner/layers/07-stone-well.svg"
 kind = "original"
 media_type = "vector-image"
 category = "illustration"
@@ -413,7 +413,7 @@ notes = "Original AI-assisted Moonwell well source; elliptical masonry rim, tape
 
 [[assets]]
 id = "moonwell-repository-banner-layer-water-reflection"
-path = "repository-page/assets/banner/layers/07-water-reflection.svg"
+path = "repository-page/assets/banner/layers/05-water-reflection.svg"
 kind = "original"
 media_type = "vector-image"
 category = "illustration"
