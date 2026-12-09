@@ -142,35 +142,56 @@ SPDX-License-Identifier: GPL-3.0-only
   </g>
 
   <!-- A weathered stone threshold rises from the far bank; it is architectural scenery, not a well. -->
+  <!-- A slender round-headed passage, assembled from radial voussoirs and quiet coursed piers. -->
   <g id="stone-archway">
-    <path d="M703 326V257C703 207 739 177 789 177C839 177 875 207 875 257V326"
-      fill="none" stroke="#263f42" stroke-width="38" stroke-linecap="butt" opacity=".65"/>
-    <path d="M704 324V258C704 214 739 188 789 188C839 188 874 214 874 258V324"
-      fill="none" stroke="url(#stone)" stroke-width="30" stroke-linecap="butt"/>
-    <path d="M715 322V259C715 222 745 199 789 199C833 199 863 222 863 259V322"
-      fill="none" stroke="#b3b69f" stroke-width="1.5" opacity=".43"/>
-    <path d="M721 255C721 214 750 190 789 190C828 190 857 214 857 255"
-      fill="none" stroke="#c2c5ad" stroke-width="2" opacity=".35"/>
-    <g fill="url(#stone-light)" stroke="#405659" stroke-width="1">
-      <path d="M689 320l2-50 26-2 1 54Z"/>
-      <path d="M860 322l1-54 27 2 2 52Z"/>
-      <path d="M704 214l20-19 18 13-12 19Z"/>
-      <path d="M740 185l26-10 18 13-17 16Z"/>
-      <path d="M790 176l27 2 13 18-28 4Z"/>
-      <path d="M831 190l23 13-9 22-24-15Z"/>
-    </g>
-    <g fill="none" stroke="#344b4d" stroke-width="1.1" opacity=".82">
-      <path d="M693 287l24 2m-25 17 24 1m145-20 25 1m-24 18 24-1"/>
-      <path d="M739 195l-4 17m48-34-2 19m38-5 8 16"/>
-    </g>
-    <path d="M723 326H858" fill="none" stroke="#a9ae9a" stroke-width="3" opacity=".7"/>
-    <path d="M738 331q50-9 101 0" fill="none" stroke="#172e34" stroke-width="4" opacity=".45"/>
-  </g>
+    <ellipse cx="790" cy="334" rx="91" ry="8" fill="#172b30" opacity=".28"/>
 
-  <g id="archside-stones" fill="#536866" stroke="#293f42" stroke-width="1">
-    <path d="M660 329l9-15 27 4 8 14-30 6Z"/>
-    <path d="M876 329l11-16 28 3 8 15-32 7Z"/>
-    <path d="M935 330l9-12 19 3 6 12-23 5Z"/>
+    <path d="M724 326V260A66 66 0 0 1 856 260V326H839V260A49 49 0 0 0 741 260V326Z"
+      fill="url(#stone)" stroke="#263f42" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Radial joints follow the arch curve rather than forming arbitrary block shapes. -->
+    <g fill="none" stroke="#3d5556" stroke-width="1.15" opacity=".8" stroke-linecap="round">
+      <path d="M732.8 227L747.6 235.5"/>
+      <path d="M757 202.8L765.5 217.6"/>
+      <path d="M790 194V211"/>
+      <path d="M823 202.8L814.5 217.6"/>
+      <path d="M847.2 227L832.4 235.5"/>
+      <path d="M724 260H741M839 260H856"/>
+    </g>
+
+    <!-- A restrained keystone gives the crown a clear centre without adding an emblem. -->
+    <path d="M780 196L790 192L800 196L797 211H783Z"
+      fill="url(#stone-light)" stroke="#405659" stroke-width="1.05" stroke-linejoin="round"/>
+    <path d="M789 195V208" stroke="#d0d0b9" stroke-width="1" opacity=".42"/>
+
+    <!-- Inner arris and selective highlights describe the depth of the opening. -->
+    <path d="M742 322V260A48 48 0 0 1 838 260V322"
+      fill="none" stroke="#c1c4ad" stroke-width="1.25" opacity=".48"/>
+    <path d="M747 257A43 43 0 0 1 790 216"
+      fill="none" stroke="#e0ddc4" stroke-width="1.3" opacity=".24" stroke-linecap="round"/>
+
+    <!-- The piers are narrow, tapered by their footing, and laid in quiet courses. -->
+    <g fill="none" stroke="#3b5253" stroke-width="1" opacity=".74">
+      <path d="M725 282H740M725 302H740M840 282H855M840 302H855"/>
+      <path d="M725 282l5-2m-5 22 5-2m125-18-5-2m5 22-5-2" opacity=".3"/>
+    </g>
+    <path d="M726 270V318M854 270V318" fill="none" stroke="#bac0aa" stroke-width="1" opacity=".22"/>
+
+    <!-- Low moulded footings and one continuous threshold seat the passage on the bank. -->
+    <g fill="url(#stone-light)" stroke="#334a4d" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M719 316L746 316L750 328L714 328Z"/>
+      <path d="M834 316L861 316L866 328L830 328Z"/>
+      <path d="M740 324H840L847 333H733Z" fill="#657871"/>
+    </g>
+    <path d="M721 319H744M836 319H859M740 327H840"
+      fill="none" stroke="#d0d0b9" stroke-width="1" opacity=".45"/>
+
+    <!-- A few fine seams and moss-darkened edges keep the stone from looking newly built. -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M718 327q7-2 13 0m116 0q7-2 14 0" stroke="#293f3e" stroke-width="2" opacity=".7"/>
+      <path d="M730 332q9-2 17 0m96 0q9-2 17 0" stroke="#718477" stroke-width="1.2" opacity=".48"/>
+    </g>
+    <path d="M748 333q12-3 22 0m61 0q9-2 18 0" fill="none" stroke="#1c3536" stroke-width="2" opacity=".4"/>
   </g>
 
   <g id="moonwell-reflection">
