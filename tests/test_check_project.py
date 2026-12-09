@@ -673,11 +673,11 @@ class AssetRegistryTests(unittest.TestCase):
             target.write_text("<svg/>", encoding="utf-8")
             manifest = (
                 'version = 1\n[[assets]]\n'
-                'id = "unlisted-banner-layer"\\n'
-                f'path = "{relative}"\\n'
-                'kind = "original"\\ncreator = "Test"\\n'
-                'purpose = "Unapproved repository-page media fixture."\\n'
-                'origin = "created-internally"\\nstatus = "approved"\\n'
+                'id = "unlisted-banner-layer"\n'
+                f'path = "{relative}"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "Unapproved repository-page media fixture."\n'
+                'origin = "created-internally"\nstatus = "approved"\n'
             )
             paths = self.make_root(root, manifest)
             registry = root / "ASSET_PROVENANCE.toml"
