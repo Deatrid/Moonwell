@@ -56,6 +56,11 @@ class ProjectLandingTests(unittest.TestCase):
         self.assertIn('data-ru="ЖИВЫЕ ДЕМОНСТРАЦИИ"', self.source)
         self.assertIn('data-en="LIVE PREVIEWS"', self.source)
 
+    def test_preview_region_accessible_name_is_localized(self) -> None:
+        self.assertIn('data-aria-label-ru="Демонстрации Moonwell"', self.source)
+        self.assertIn('data-aria-label-en="Moonwell previews"', self.source)
+        self.assertIn('element.setAttribute("aria-label", language === "ru" ? element.dataset.ariaLabelRu : element.dataset.ariaLabelEn)', self.source)
+
     def test_landing_page_has_spdx_notice(self) -> None:
         self.assertTrue(self.source.startswith("<!--"))
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", self.source)
