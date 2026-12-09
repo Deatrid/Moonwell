@@ -95,7 +95,7 @@ SPDX-License-Identifier: GPL-3.0-only
   <!-- Single ceramic vessel with a believable neck, shoulder, body and foot -->
   <path d="M963 205 C961 194 962 183 967 172 L1011 172 C1016 184 1017 195 1015 205 C1040 224 1052 259 1044 293 C1038 317 1020 329 989 329 C958 329 940 317 934 293 C926 259 938 224 963 205 Z" fill="url(#ceramic)" stroke="#8d7b63" stroke-width="1.4"/>
   <path d="M967 174 C979 169 999 169 1011 174 L1009 188 C998 193 979 193 969 188 Z" fill="#b9a78b"/>
-  <ellipse cx="989" sy="173" rx="22" ry="6" fill="#8a785f"/>
+  <ellipse cx="989" cy="173" rx="22" ry="6" fill="#8a785f"/>
   <ellipse cx="989" cy="173" rx="15" ry="3.5" fill="#56604e"/>
   <path d="M950 305 C967 317 1010 318 1028 304" fill="none" stroke="#eadcc5" stroke-width="2" opacity="0.46"/>
   <path d="M955 327 C972 335 1007 335 1023 327 L1018 339 C1000 346 978 346 960 339 Z" fill="#938067" opacity="0.86"/>
