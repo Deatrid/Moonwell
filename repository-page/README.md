@@ -5,6 +5,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 # Сопровождение страницы репозитория Moonwell
 
+**Английская редакция:** [English (US)](README.en-US.md)
+
 Каталог содержит исходники и инструменты для оформления GitHub-страницы проекта: модульный исходный баннер, манифест порядка слоёв, сборщик и правила обслуживания.
 
 ## Границы каталога
@@ -31,18 +33,18 @@ repository-page/
 
 ## Модульное построение баннера
 
-Баннер — единая композиция с общим холстом `1200 × 400`, а не набор независимых иллюстраций. Каждый модуль является самостоятельным SVG-файлом с теми же размерами и `viewBox`. Слои собираются в фиксированном порядке из `banner/manifest.toml`.
+Баннер — единая композиция с общим холстом `1200 × 400`, а не набор независимых иллюстраций. Каждый модуль хранится в отдельном исходном SVG-файле с теми же размерами и `viewBox`. Слои собираются в фиксированном порядке из `banner/manifest.toml`; общие определения принадлежат первому слою, поэтому последующие модули рассчитаны на совместную сборку, а не на независимое воспроизведение.
 
 | Слой | Содержание |
 | --- | --- |
-| `assets/banner/layers/01-atmosphere.svg` | Atmosphere, shared gradients, night sky and light haze. |
-| `assets/banner/layers/02-celestial.svg` | Sparse stars, one shooting star and the crescent moon. |
-| `assets/banner/layers/03-wordmark.svg` | The single Moonwell wordmark. |
-| `assets/banner/layers/04-distant-landscape.svg` | Distant ridges, forest silhouette and middle hills. |
-| `assets/banner/layers/05-waterline.svg` | Spring water and the continuous far shoreline. |
-| `assets/banner/layers/06-archway.svg` | Refined stone archway with radial masonry and footings. |
-| `assets/banner/layers/07-reflection.svg` | Moonlight reflected in broken ripples. |
-| `assets/banner/layers/08-foreground.svg` | Near bank, contact-shadowed stones and shoreline vegetation. |
+| `assets/banner/layers/01-atmosphere.svg` | Атмосфера, общие градиенты, ночное небо и мягкая дымка. |
+| `assets/banner/layers/02-celestial.svg` | Немногочисленные звёзды, одна падающая звезда и серп Луны. |
+| `assets/banner/layers/03-wordmark.svg` | Единственное начертание названия Moonwell. |
+| `assets/banner/layers/04-distant-landscape.svg` | Дальние гряды, силуэт леса и холмы среднего плана. |
+| `assets/banner/layers/05-waterline.svg` | Вода источника и непрерывная дальняя береговая линия. |
+| `assets/banner/layers/06-archway.svg` | Каменная арка с радиальной кладкой и опорными основаниями. |
+| `assets/banner/layers/07-reflection.svg` | Лунный свет, отражённый в прерывистых бликах ряби. |
+| `assets/banner/layers/08-foreground.svg` | Ближний берег, камни с контактными тенями и прибрежная растительность. |
 
 Градиенты и общие определения принадлежат первому слою. Последующие слои используют их по идентификаторам; идентификаторы SVG должны быть уникальными во всей собранной композиции. Не следует добавлять внешние шрифты, изображения, ссылки, скрипты или сетевые зависимости.
 

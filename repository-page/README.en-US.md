@@ -5,6 +5,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 # Moonwell Repository Page Maintenance
 
+**Russian edition:** [Русский](README.md)
+
 This directory contains the source materials and tools for the project's GitHub repository page: the modular banner source, layer-order manifest, builder, and maintenance rules.
 
 ## Directory boundaries
@@ -31,7 +33,7 @@ repository-page/
 
 ## Modular banner construction
 
-The banner is one composition on a shared `1200 × 400` canvas, not a set of unrelated illustrations. Every module is a standalone SVG file with the same dimensions and `viewBox`. The modules are assembled in the explicit order declared by `banner/manifest.toml`.
+The banner is one composition on a shared `1200 × 400` canvas, not a set of unrelated illustrations. Each module is stored as a separate source SVG file with the same dimensions and `viewBox`. The modules are assembled in the explicit order declared by `banner/manifest.toml`; shared definitions belong to the first layer, so subsequent modules are intended to be assembled together rather than rendered independently.
 
 | Layer | Contents |
 | --- | --- |
