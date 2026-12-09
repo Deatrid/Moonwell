@@ -35,14 +35,14 @@ repository-page/
 
 | Слой | Содержание |
 | --- | --- |
-| `layers/01-atmosphere.svg` | Atmosphere, shared gradients, night sky and light haze. |
-| `layers/02-celestial.svg` | Sparse stars, one shooting star and the crescent moon. |
-| `layers/03-wordmark.svg` | The single Moonwell wordmark. |
-| `layers/04-distant-landscape.svg` | Distant ridges, forest silhouette and middle hills. |
-| `layers/05-waterline.svg` | Spring water and the continuous far shoreline. |
-| `layers/06-archway.svg` | Refined stone archway with radial masonry and footings. |
-| `layers/07-reflection.svg` | Moonlight reflected in broken ripples. |
-| `layers/08-foreground.svg` | Near bank, contact-shadowed stones and shoreline vegetation. |
+| `assets/banner/layers/01-atmosphere.svg` | Atmosphere, shared gradients, night sky and light haze. |
+| `assets/banner/layers/02-celestial.svg` | Sparse stars, one shooting star and the crescent moon. |
+| `assets/banner/layers/03-wordmark.svg` | The single Moonwell wordmark. |
+| `assets/banner/layers/04-distant-landscape.svg` | Distant ridges, forest silhouette and middle hills. |
+| `assets/banner/layers/05-waterline.svg` | Spring water and the continuous far shoreline. |
+| `assets/banner/layers/06-archway.svg` | Refined stone archway with radial masonry and footings. |
+| `assets/banner/layers/07-reflection.svg` | Moonlight reflected in broken ripples. |
+| `assets/banner/layers/08-foreground.svg` | Near bank, contact-shadowed stones and shoreline vegetation. |
 
 Градиенты и общие определения принадлежат первому слою. Последующие слои используют их по идентификаторам; идентификаторы SVG должны быть уникальными во всей собранной композиции. Не следует добавлять внешние шрифты, изображения, ссылки, скрипты или сетевые зависимости.
 
