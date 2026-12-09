@@ -116,7 +116,7 @@ class RepositoryPageTests(unittest.TestCase):
         parser.feed(source)
         expected = "../../repository-page/assets/moonwell-repository-banner.svg"
         self.assertIn(expected, [item.get("src") for item in parser.images])
-        self.assertIn("каменную арку", source.lower())
+        self.assertIn("каменная арка", source.lower())
 
     def test_maintenance_guides_are_present_in_both_languages(self) -> None:
         ru = (PAGE / "README.md").read_text(encoding="utf-8")
