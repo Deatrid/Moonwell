@@ -71,6 +71,8 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertIn("spring-water", by_id)
         self.assertIn("far-bank", by_id)
         self.assertIn("stone-archway", by_id)
+        self.assertIn("V348Q1153 340 1101 348", source)
+        self.assertIn("id=\"foreground-rocks\"", source)
         self.assertIn("moonwell-reflection", by_id)
         arch_source = ET.tostring(by_id["stone-archway"], encoding="unicode")
         self.assertIn("A66 66 0 0 1 856 260", arch_source)
