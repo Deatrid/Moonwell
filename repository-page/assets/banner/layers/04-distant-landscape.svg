@@ -3,26 +3,17 @@ SPDX-FileCopyrightText: 2026 Deatrid
 SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
-  <g id="distant-hills">
-      <path d="M0 245Q102 222 205 237T395 229Q510 214 620 230T834 221Q948 202 1050 222T1200 214V325H0Z" fill="url(#far-ridge)"/>
-      <path d="M0 259Q126 241 241 254T457 245Q571 231 692 247T926 239Q1066 223 1200 239" fill="none" stroke="#a5b5a7" stroke-width="1.25" opacity=".32"/>
-      <path d="M0 269Q120 250 244 264T470 255Q580 241 699 257T926 249Q1062 234 1200 249" fill="none" stroke="#263f44" stroke-width="2" opacity=".35"/>
-    </g>
-  <g id="ancient-forest">
-      <g fill="#172b2d" stroke="#263e40" stroke-width=".9">
-        <path d="M0 315V259l12-17 10 17v-24l15-23 15 23v-18l13-20 14 20v98Z"/>
-        <path d="M58 316V272l11-15 11 15v-22l15-18 14 18v-13l12-17 13 17v79Z"/>
-        <path d="M1048 318V271l13-19 13 19v-25l17-23 17 23v-17l15-22 16 22v90Z"/>
-        <path d="M1110 321V260l14-20 14 20v-22l16-23 16 23v-14l12-18 12 18v97Z"/>
-        <path d="M1163 321V281l10-14 10 14v-19l13-18 4 6v71Z"/>
-      </g>
-      <g fill="none" stroke="#72847b" stroke-width="1" opacity=".22">
-        <path d="M35 315v-54m45 55v-47m956 49v-48m78 51v-57"/>
-      </g>
-    </g>
-  <g id="middle-hills">
-      <path d="M0 279Q135 255 270 271T502 261Q623 244 750 261T1000 251Q1112 240 1200 255V345H0Z" fill="url(#middle-ridge)"/>
-      <path d="M0 283Q143 260 274 277T507 267Q634 249 754 266T1000 257Q1118 246 1200 260" fill="none" stroke="#a3b1a1" stroke-width="1" opacity=".24"/>
-      <path d="M0 308Q135 290 266 300T500 293Q655 276 792 294T1040 283Q1130 277 1200 287" fill="none" stroke="#172f35" stroke-width="18" opacity=".11"/>
-    </g>
+<g id="mw-distant-landscape">
+  <path d="M0 247Q112 220 224 235T430 224Q548 209 655 226T865 218Q1002 196 1100 220T1200 211V330H0Z" fill="url(#mw-far-earth)"/>
+  <path d="M0 258Q118 234 229 247T432 236Q552 222 661 239T867 230Q1001 210 1102 233T1200 224" fill="none" stroke="#9eafa2" stroke-width="1.1" opacity=".28"/>
+  <path d="M0 279Q145 252 276 268T522 258Q652 242 780 259T1028 250Q1125 241 1200 252V352H0Z" fill="url(#mw-mid-earth)"/>
+  <path d="M0 282Q146 258 278 273T524 264Q652 249 782 265T1028 257Q1127 247 1200 259" fill="none" stroke="#a2b09e" stroke-width="1" opacity=".2"/>
+  <g fill="#172f32" opacity=".88">
+    <path d="M0 292V265L14 244L28 265V252L42 232L57 252V242L70 224L84 242V292Z"/>
+    <path d="M74 300V273L88 251L102 273V258L117 238L132 258V246L146 228L160 246V300Z"/>
+    <path d="M162 300V278L176 257L190 278V263L204 244L219 263V252L233 236L247 252V300Z"/>
+    <path d="M1092 299V274L1107 251L1122 274V259L1138 237L1154 259V246L1168 227L1183 246V299Z"/>
+    <path d="M1150 304V281L1164 261L1178 281V266L1190 248L1200 266V304Z"/>
+  </g>
+</g>
 </svg>

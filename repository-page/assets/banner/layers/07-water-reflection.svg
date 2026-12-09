@@ -1,0 +1,21 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+<g id="mw-water-reflection">
+  <path d="M0 309C145 296 265 306 390 301S645 292 770 304S1000 295 1200 304V400H0Z" fill="url(#mw-water-surface)"/>
+  <path d="M0 309C145 296 265 306 390 301S645 292 770 304S1000 295 1200 304" fill="none" stroke="#a7b5a5" stroke-width="1.1" opacity=".3"/>
+  <path d="M819 304C834 318 846 333 850 350C856 368 847 385 838 400H900C884 379 881 360 884 344C886 328 874 314 861 303Z" fill="url(#mw-reflected-moon)" opacity=".78"/>
+  <g fill="none" stroke="#d9e1d4" stroke-linecap="round">
+    <path d="M803 318q27 3 54 0" stroke-width="1.5" opacity=".48"/>
+    <path d="M788 333q46 4 92 0" stroke-width="1.35" opacity=".38"/>
+    <path d="M807 349q33 4 66 0" stroke-width="1.4" opacity=".32"/>
+    <path d="M796 366q43 4 86 0" stroke-width="1.2" opacity=".25"/>
+    <path d="M821 383q27 3 54 0" stroke-width="1" opacity=".2"/>
+  </g>
+  <g fill="none" stroke="#8ea9a7" stroke-linecap="round" opacity=".24">
+    <path d="M112 329q36 2 72 0m62 12q26 2 52 0m468-2q18 2 36 0m195 13q27 2 54 0"/>
+  </g>
+</g>
+</svg>

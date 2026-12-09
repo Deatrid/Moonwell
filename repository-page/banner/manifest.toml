@@ -1,19 +1,19 @@
 # SPDX-FileCopyrightText: 2026 Deatrid
-SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: GPL-3.0-only
 version = 1
 width = 1200
 height = 400
 view_box = "0 0 1200 400"
 title = "Moonwell"
-description = "A detailed moonlit landscape with a legible Moonwell wordmark, a crescent moon, sparse stars and one rare shooting star. Layered hills, a dark ancient forest, a refined stone archway and a quiet spring create a calm, storybook-like scene."
+description = "An original moonlit landscape with the Moonwell wordmark, a crescent moon, a mature tree and a carefully constructed stone well beside still water."
 output = "repository-page/assets/moonwell-repository-banner.svg"
 layers = [
   "assets/banner/layers/01-atmosphere.svg",
   "assets/banner/layers/02-celestial.svg",
   "assets/banner/layers/03-wordmark.svg",
   "assets/banner/layers/04-distant-landscape.svg",
-  "assets/banner/layers/05-waterline.svg",
-  "assets/banner/layers/06-archway.svg",
-  "assets/banner/layers/07-reflection.svg",
+  "assets/banner/layers/05-old-tree.svg",
+  "assets/banner/layers/06-stone-well.svg",
+  "assets/banner/layers/07-water-reflection.svg",
   "assets/banner/layers/08-foreground.svg",
 ]
