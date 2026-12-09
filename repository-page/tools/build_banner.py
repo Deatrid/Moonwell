@@ -48,10 +48,10 @@ def load_manifest() -> dict:
 
 def load_layer(relative_path: str, width: int, height: int, view_box: str) -> tuple[ET.Element, str]:
     """Load and validate one standalone SVG layer and return its inner source."""
-    banner_root = (PAGE_ROOT / "banner").resolve()
-    layer_path = (PAGE_ROOT / "banner" / relative_path).resolve()
+    asset_root = (PAGE_ROOT / "assets").resolve()
+    layer_path = (PAGE_ROOT / relative_path).resolve()
     try:
-        layer_path.relative_to(banner_root)
+        layer_path.relative_to(asset_root)
     except ValueError as error:
         raise ValueError(f"Layer path escapes the banner source directory: {relative_path}") from error
     if not layer_path.is_file():
