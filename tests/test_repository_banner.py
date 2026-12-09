@@ -118,4 +118,4 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].get("alt"), "")
         self.assertEqual(matches[0].get("aria-hidden"), "true")
-        self.assertIn("природную чашу воды", GALLERY.read_text(encoding="utf-8").lower())
+        self.assertIn("природной чаше воды", GALLERY.read_text(encoding="utf-8").lower())
