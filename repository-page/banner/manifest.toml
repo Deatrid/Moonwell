@@ -8,12 +8,12 @@ title = "Moonwell"
 description = "A detailed moonlit landscape with a legible Moonwell wordmark, a crescent moon, sparse stars and one rare shooting star. Layered hills, a dark ancient forest, a refined stone archway and a quiet spring create a calm, storybook-like scene."
 output = "repository-page/assets/moonwell-repository-banner.svg"
 layers = [
-  "layers/01-atmosphere.svg",
-  "layers/02-celestial.svg",
-  "layers/03-wordmark.svg",
-  "layers/04-distant-landscape.svg",
-  "layers/05-waterline.svg",
-  "layers/06-archway.svg",
-  "layers/07-reflection.svg",
-  "layers/08-foreground.svg",
+  "assets/banner/layers/01-atmosphere.svg",
+  "assets/banner/layers/02-celestial.svg",
+  "assets/banner/layers/03-wordmark.svg",
+  "assets/banner/layers/04-distant-landscape.svg",
+  "assets/banner/layers/05-waterline.svg",
+  "assets/banner/layers/06-archway.svg",
+  "assets/banner/layers/07-reflection.svg",
+  "assets/banner/layers/08-foreground.svg",
 ]
