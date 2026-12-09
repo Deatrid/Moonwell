@@ -41,9 +41,9 @@ The banner is one composition on a shared `1200 × 400` canvas, not a set of unr
 | `assets/banner/layers/02-celestial.svg` | Sparse stars, one shooting star and the crescent moon. |
 | `assets/banner/layers/03-wordmark.svg` | The single Moonwell wordmark. |
 | `assets/banner/layers/04-distant-landscape.svg` | Distant ridges, forest silhouette and middle hills. |
-| `assets/banner/layers/05-waterline.svg` | Spring water and the continuous far shoreline. |
-| `assets/banner/layers/06-archway.svg` | Refined stone archway with radial masonry and footings. |
-| `assets/banner/layers/07-reflection.svg` | Moonlight reflected in broken ripples. |
+| `assets/banner/layers/05-old-tree.svg` | Mature tree with a coherent canopy, branches, trunk and grounded roots. |
+| `assets/banner/layers/06-stone-well.svg` | Stone well with an elliptical opening, masonry courses and a stable base. |
+| `assets/banner/layers/07-water-reflection.svg` | Still water and moonlight reflected in quiet horizontal ripples. |
 | `assets/banner/layers/08-foreground.svg` | Near bank, contact-shadowed stones and shoreline vegetation. |
 
 Shared gradients and definitions belong to the first layer. Later layers reference them by ID; SVG IDs must be unique across the assembled composition. Do not add external fonts, images, links, scripts, or network dependencies.
