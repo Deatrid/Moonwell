@@ -5,12 +5,12 @@ SPDX-License-Identifier: GPL-3.0-only
 
 <div align="center">
 
-# Moonwell
-
-[Русский](README.md) · [English (US)](README.en-US.md)
+<p align="center">
+  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — a quiet terrace workspace with an open folio, pencil, and ceramic vessel with a botanical branch against an evening landscape." width="100%">
+</p>
 
 <p align="center">
-  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="A quiet terrace workspace with an open folio, pencil, ceramic vessel, botanical branch, and distant evening landscape." width="100%">
+  [Русский](README.md) · [English (US)](README.en-US.md)
 </p>
 
 </div>
