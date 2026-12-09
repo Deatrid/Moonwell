@@ -66,6 +66,12 @@ class RepositoryBannerTests(unittest.TestCase):
             element.tag == f"{SVG_NAMESPACE}text"
             for element in root.iter()
         ))
+        vessels = [
+            element for element in root.iter()
+            if element.attrib.get("id") == "vessel-group"
+        ]
+        self.assertEqual(len(vessels), 1)
+        self.assertEqual(vessels[0].attrib.get("transform"), "translate(-28 0)")
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
         forbidden_attributes = {"href", "filter", "mask", "clip-path"}
