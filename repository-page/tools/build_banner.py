@@ -53,7 +53,7 @@ def load_layer(relative_path: str, width: int, height: int, view_box: str) -> tu
     try:
         layer_path.relative_to(asset_root)
     except ValueError as error:
-        raise ValueError(f"Layer path escapes the banner source directory: {relative_path}") from error
+        raise ValueError(f"Layer path escapes the repository page asset root: {relative_path}") from error
     if not layer_path.is_file():
         raise ValueError(f"Missing banner layer: {relative_path}")
 
