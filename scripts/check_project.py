@@ -22,12 +22,13 @@ LICENSE_SHA256 = "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6
 ASSET_REGISTRY_VERSION = 3
 
 MEDIA_CATEGORY_PATHS = {
-    "icon": "assets/graphics/icons/",
-    "texture": "assets/graphics/textures/",
-    "illustration": "assets/graphics/illustrations/",
-    "motion": "assets/motion/",
-    "ui-sound": "assets/audio/ui/",
+    "icon": ("assets/graphics/icons/",),
+    "texture": ("assets/graphics/textures/",),
+    "illustration": ("assets/graphics/illustrations/", "repository-page/assets/"),
+    "motion": ("assets/motion/",),
+    "ui-sound": ("assets/audio/ui/",),
 }
+MEDIA_ASSET_ROOTS = ("assets/", "repository-page/assets/")
 MEDIA_CATEGORY_TYPES = {
     "icon": {"vector-image", "raster-image"},
     "texture": {"raster-image"},
@@ -383,8 +384,8 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
         if path.endswith(".license"):
             continue
         suffix = PurePosixPath(path).suffix.lower()
-        if suffix in MEDIA_FILE_EXTENSIONS and not path.startswith("assets/"):
-            fail(f"{path}: media files must be stored under assets/ and registered in {ASSET_REGISTRY}")
+        if suffix in MEDIA_FILE_EXTENSIONS and not any(path.startswith(prefix) for prefix in MEDIA_ASSET_ROOTS):
+            fail(f"{path}: media files must be stored under assets/ or repository-page/assets/ and registered in {ASSET_REGISTRY}")
     raw = read(ASSET_REGISTRY, root)
     if raw is None:
         return
@@ -434,7 +435,7 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
         if (
             not isinstance(asset_path, str)
             or not normalized_registry_path(asset_path)
-            or not asset_path.startswith("assets/")
+            or not any(asset_path.startswith(prefix) for prefix in MEDIA_ASSET_ROOTS)
             or asset_path.endswith(".license")
         ):
             fail(f"{label}: path must be a normalized file path under assets/")
@@ -463,8 +464,10 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
             allowed = ", ".join(sorted(MEDIA_CATEGORY_TYPES[category]))
             fail(f"{label}: media_type is incompatible with category {category!r}; expected {allowed}")
             continue
-        if not asset_path.startswith(MEDIA_CATEGORY_PATHS[category]):
-            fail(f"{label}: asset path does not match category {category!r}; expected directory {MEDIA_CATEGORY_PATHS[category]}")
+        allowed_directories = MEDIA_CATEGORY_PATHS[category]
+        if not any(asset_path.startswith(prefix) for prefix in allowed_directories):
+            expected_directories = " or ".join(allowed_directories)
+            fail(f"{label}: asset path does not match category {category!r}; expected directory {expected_directories}")
 
         created_or_obtained = entry["created_or_obtained"]
         if not isinstance(created_or_obtained, str):
@@ -525,7 +528,8 @@ def check_asset_registry(paths: list[str], root: Path | None = None) -> None:
 
     unregistered = sorted(
         path for path in known
-        if path.startswith("assets/") and not path.endswith(".license") and path not in seen_paths
+        if any(path.startswith(prefix) for prefix in MEDIA_ASSET_ROOTS)
+        and not path.endswith(".license") and path not in seen_paths
     )
     for path in unregistered:
         fail(f"{path}: asset is missing from {ASSET_REGISTRY}")
