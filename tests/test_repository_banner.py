@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Deatrid
 # SPDX-License-Identifier: GPL-3.0-only
-"""Regression tests for the original repository README banner."""
+"""Regression tests for the original moonlit repository README banner."""
 
 from __future__ import annotations
 
@@ -42,49 +42,37 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(record["origin"], "created-internally")
         self.assertEqual(record["status"], "approved")
         self.assertEqual(record["copyright"], ["2026 Deatrid"])
+        self.assertIn("moonlit", record["purpose"].lower())
         self.assertTrue(ASSET.is_file())
 
-    def test_svg_is_self_contained_and_carries_spdx_notices(self) -> None:
+    def test_svg_has_the_new_moonlit_scene_and_no_external_content(self) -> None:
         source = ASSET.read_text(encoding="utf-8")
         root = ET.fromstring(source)
         self.assertEqual(root.tag, f"{SVG_NAMESPACE}svg")
         self.assertEqual(root.attrib.get("width"), "1200")
         self.assertEqual(root.attrib.get("height"), "400")
         self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 400")
-        wordmarks = [
-            element for element in root.iter()
-            if element.attrib.get("id") == "wordmark"
-        ]
-        self.assertEqual(len(wordmarks), 1)
-        self.assertEqual(len(list(wordmarks[0])), 8)
-        self.assertTrue(all(
-            element.tag == f"{SVG_NAMESPACE}path"
-            and element.attrib.get("fill") == "#344b3d"
-            for element in wordmarks[0]
-        ))
-        self.assertFalse(any(
-            element.tag == f"{SVG_NAMESPACE}text"
+
+        by_id = {
+            element.attrib["id"]: element
             for element in root.iter()
-        ))
-        vessels = [
-            element for element in root.iter()
-            if element.attrib.get("id") == "vessel-group"
-        ]
-        self.assertEqual(len(vessels), 1)
-        self.assertEqual(vessels[0].attrib.get("transform"), "translate(-28 0)")
-        leaves = [
-            element for element in root.iter()
-            if element.attrib.get("id") == "vessel-leaves"
-        ]
-        self.assertEqual(len(leaves), 1)
-        self.assertEqual(len(list(leaves[0])), 5)
-        self.assertTrue(all(
-            element.tag == f"{SVG_NAMESPACE}path"
-            and element.attrib.get("d", "").rstrip().endswith("Z")
-            for element in leaves[0]
-        ))
+            if "id" in element.attrib
+        }
+        self.assertEqual("".join(by_id["wordmark"].itertext()), "Moonwell")
+        self.assertEqual(len(list(by_id["moon"])), 2)
+        self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["lakeside-tree"].iter()))
+        self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["stone-well"].iter()))
+        self.assertEqual(by_id["well-frame"].tag, f"{SVG_NAMESPACE}g")
+
+        text_nodes = [element for element in root.iter() if element.tag == f"{SVG_NAMESPACE}text"]
+        self.assertEqual(len(text_nodes), 1)
+        self.assertIn("serif", text_nodes[0].attrib.get("font-family", "").lower())
+        self.assertIn("moonlit", "".join(root.itertext()).lower())
+        self.assertIn("#111b2c", source)
+        self.assertIn("#e2e5d8", source)
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
+
         forbidden_attributes = {"href", "filter", "mask", "clip-path"}
         forbidden_elements = {"script", "foreignObject", "image", "use", "animate", "animateMotion", "animateTransform"}
         for element in root.iter():
@@ -98,19 +86,22 @@ class RepositoryBannerTests(unittest.TestCase):
                     self.assertNotIn("url(https://", normalized)
                     self.assertFalse(value.strip().startswith(("http://", "https://")))
 
-    def test_both_readmes_use_the_local_banner_with_accessible_alt_text(self) -> None:
+    def test_both_readmes_use_the_local_banner_and_language_links_below_it(self) -> None:
+        expected_phrases = ("лунный", "moonlit")
         for readme in READMES:
             parser = ImageSourceParser()
             parser.feed(readme.read_text(encoding="utf-8"))
             matches = [item for item in parser.images if item.get("src") == ASSET_PATH]
             self.assertEqual(len(matches), 1, readme.name)
-            self.assertIn("Moonwell", matches[0].get("alt") or "", readme.name)
-            self.assertTrue(ASSET.is_file())
+            alt = matches[0].get("alt") or ""
+            self.assertIn("Moonwell", alt, readme.name)
+            self.assertTrue(any(phrase in alt.lower() for phrase in expected_phrases), readme.name)
+
             source = readme.read_text(encoding="utf-8")
             self.assertLess(source.index(ASSET_PATH), source.index("[Русский]"), readme.name)
             self.assertNotIn("# Moonwell", source, readme.name)
 
-    def test_media_gallery_displays_the_local_banner_as_decorative_artwork(self) -> None:
+    def test_media_gallery_labels_the_moonlit_banner_as_decorative_artwork(self) -> None:
         parser = ImageSourceParser()
         parser.feed(GALLERY.read_text(encoding="utf-8"))
         matches = [
@@ -120,7 +111,6 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].get("alt"), "")
         self.assertEqual(matches[0].get("aria-hidden"), "true")
+        self.assertIn("лунный пейзаж", GALLERY.read_text(encoding="utf-8").lower())
 
 
-if __name__ == "__main__":
-    unittest.main()
