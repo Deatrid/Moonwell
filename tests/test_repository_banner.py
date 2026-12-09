@@ -45,7 +45,7 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertIn("moonlit", record["purpose"].lower())
         self.assertTrue(ASSET.is_file())
 
-    def test_svg_has_the_new_moonlit_scene_and_no_external_content(self) -> None:
+    def test_svg_has_a_layered_moonlit_spring_and_no_external_content(self) -> None:
         source = ASSET.read_text(encoding="utf-8")
         root = ET.fromstring(source)
         self.assertEqual(root.tag, f"{SVG_NAMESPACE}svg")
@@ -58,20 +58,27 @@ class RepositoryBannerTests(unittest.TestCase):
             for element in root.iter()
             if "id" in element.attrib
         }
+        self.assertEqual(root.find(f"{SVG_NAMESPACE}title").text, "Moonwell")
+        self.assertIn("moonlit", root.find(f"{SVG_NAMESPACE}desc").text.lower())
         self.assertEqual("".join(by_id["wordmark"].itertext()).strip(), "Moonwell")
-        self.assertEqual(len(list(by_id["moon"])), 2)
-        self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["tree"].iter()))
-        self.assertTrue(any(element.tag == f"{SVG_NAMESPACE}path" for element in by_id["well"].iter()))
-        self.assertEqual(by_id["well-supports"].tag, f"{SVG_NAMESPACE}g")
-        self.assertIn("garden-path", by_id)
-        self.assertIn("clear path", "".join(root.itertext()).lower())
+        self.assertEqual(len(list(by_id["wordmark"])), 1)
+        self.assertIn("moon", by_id)
+        self.assertIn("distant-hills", by_id)
+        self.assertIn("middle-hills", by_id)
+        self.assertIn("spring-water", by_id)
+        self.assertIn("moonwell-reflection", by_id)
+        self.assertIn("near-bank", by_id)
+        self.assertNotIn("tree", by_id)
+        self.assertNotIn("well", by_id)
+        self.assertNotIn("garden-path", by_id)
 
         text_nodes = [element for element in root.iter() if element.tag == f"{SVG_NAMESPACE}text"]
         self.assertEqual(len(text_nodes), 1)
-        self.assertIn("serif", text_nodes[0].attrib.get("font-family", "").lower())
-        self.assertIn("moonlit", "".join(root.itertext()).lower())
-        self.assertIn("#111b2c", source)
-        self.assertIn("#e2e5d8", source)
+        title = text_nodes[0]
+        self.assertEqual(title.text, "Moonwell")
+        self.assertEqual(title.attrib.get("font-size"), "78")
+        self.assertIn("serif", title.attrib.get("font-family", "").lower())
+        self.assertEqual(title.attrib.get("paint-order"), "stroke fill")
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
 
@@ -89,7 +96,6 @@ class RepositoryBannerTests(unittest.TestCase):
                     self.assertFalse(value.strip().startswith(("http://", "https://")))
 
     def test_both_readmes_use_the_local_banner_and_language_links_below_it(self) -> None:
-        expected_phrases = ("лунный", "moonlit")
         for readme in READMES:
             parser = ImageSourceParser()
             parser.feed(readme.read_text(encoding="utf-8"))
@@ -97,13 +103,12 @@ class RepositoryBannerTests(unittest.TestCase):
             self.assertEqual(len(matches), 1, readme.name)
             alt = matches[0].get("alt") or ""
             self.assertIn("Moonwell", alt, readme.name)
-            self.assertTrue(any(phrase in alt.lower() for phrase in expected_phrases), readme.name)
 
             source = readme.read_text(encoding="utf-8")
             self.assertLess(source.index(ASSET_PATH), source.index("[Русский]"), readme.name)
             self.assertNotIn("# Moonwell", source, readme.name)
 
-    def test_media_gallery_labels_the_moonlit_banner_as_decorative_artwork(self) -> None:
+    def test_media_gallery_labels_the_banner_as_decorative_artwork(self) -> None:
         parser = ImageSourceParser()
         parser.feed(GALLERY.read_text(encoding="utf-8"))
         matches = [
@@ -113,6 +118,4 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].get("alt"), "")
         self.assertEqual(matches[0].get("aria-hidden"), "true")
-        self.assertIn("лунный сад", GALLERY.read_text(encoding="utf-8").lower())
-
-
+        self.assertIn("лунный источник", GALLERY.read_text(encoding="utf-8").lower())
