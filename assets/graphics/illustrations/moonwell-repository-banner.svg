@@ -68,7 +68,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
   <!-- Contact shadows keep the objects grounded on the same surface -->
   <path d="M365 341 C442 322 777 318 890 339 C817 359 465 366 365 341 Z" fill="#403a2e" opacity="0.2"/>
-  <ellipse cx="1000" cy="334" rx="67" ry="12" fill="#403a2e" opacity="0.2"/>
+  <ellipse cx="972" cy="334" rx="67" ry="12" fill="#403a2e" opacity="0.2"/>
 
   <!-- Open folio: one cover, one page block, two pages and a continuous gutter -->
   <path d="M356 257 C438 224 554 221 639 246 C722 220 829 222 891 246 L866 340 C788 322 707 319 641 348 C565 321 462 320 381 343 Z" fill="url(#cover)"/>
@@ -103,6 +103,7 @@ SPDX-License-Identifier: GPL-3.0-only
   </g>
 
   <!-- Single ceramic vessel with a believable neck, shoulder, body and foot -->
+  <g id="vessel-group" transform="translate(-28 0)">
   <path d="M963 205 C961 194 962 183 967 172 L1011 172 C1016 184 1017 195 1015 205 C1040 224 1052 259 1044 293 C1038 317 1020 329 989 329 C958 329 940 317 934 293 C926 259 938 224 963 205 Z" fill="url(#ceramic)" stroke="#8d7b63" stroke-width="1.4"/>
   <path d="M967 174 C979 169 999 169 1011 174 L1009 188 C998 193 979 193 969 188 Z" fill="#b9a78b"/>
   <ellipse cx="989" cy="173" rx="22" ry="6" fill="#8a785f"/>
@@ -129,5 +130,6 @@ SPDX-License-Identifier: GPL-3.0-only
   </g>
   <g fill="none" stroke="#b0ba91" stroke-width="1" opacity="0.64" stroke-linecap="round">
     <path d="M864 37 C873 46 880 56 885 64 M875 111 C888 115 900 120 913 124 M979 30 C976 43 973 55 970 65 M841 78 C853 83 864 88 872 92 M1057 79 C1047 88 1038 95 1030 99 M925 78 C933 87 939 95 946 102"/>
+  </g>
   </g>
 </svg>
