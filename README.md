@@ -10,7 +10,8 @@ SPDX-License-Identifier: GPL-3.0-only
 </p>
 
 <p align="center">
-  [Русский](README.md) · [English (US)](README.en-US.md)
+  <a href="README.md">Русский</a> ·
+  <a href="README.en-US.md">English (US)</a>
 </p>
 
 </div>
