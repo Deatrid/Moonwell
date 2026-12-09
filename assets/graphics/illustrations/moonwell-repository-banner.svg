@@ -82,11 +82,11 @@ SPDX-License-Identifier: GPL-3.0-only
   <!-- A natural spring: the moon's reflection gathers in a quiet oval of still water. -->
   <g id="moonwell-reflection">
     <ellipse cx="954" cy="343" rx="170" ry="47" fill="url(#spring)"/>
-    <path d="M950 291Q965 317 958 343T960 373" fill="none" stroke="url(#reflection)" stroke-width="17" stroke-linecap="round" opacity=".5"/>
-    <path d="M870 333Q954 320 1038 334" fill="none" stroke="#c5d3c6" stroke-width="1.5" opacity=".26"/>
-    <path d="M884 347Q954 338 1024 347" fill="none" stroke="#d5dfd1" stroke-width="1.2" opacity=".23"/>
-    <path d="M914 359Q954 354 994 359" fill="none" stroke="#b8cbc4" stroke-width="1" opacity=".2"/>
-    <path d="M930 324q24-4 48 0M938 367q18-2 36 0" fill="none" stroke="#e2e8d9" stroke-width="1" stroke-linecap="round" opacity=".19"/>
+    <path d="M946 302q8 2 16 0" fill="none" stroke="#e6e8d7" stroke-width="1.4" stroke-linecap="round" opacity=".35"/>
+    <path d="M928 314q26 4 52 0" fill="none" stroke="#dbe4d7" stroke-width="1.3" stroke-linecap="round" opacity=".29"/>
+    <path d="M910 328q44 6 88 0" fill="none" stroke="#c5d3c6" stroke-width="1.5" stroke-linecap="round" opacity=".26"/>
+    <path d="M925 343q29 4 58 0" fill="none" stroke="#d5dfd1" stroke-width="1.2" stroke-linecap="round" opacity=".23"/>
+    <path d="M940 356q14 2 28 0" fill="none" stroke="#b8cbc4" stroke-width="1" stroke-linecap="round" opacity=".2"/>
   </g>
 
   <g id="near-bank">
