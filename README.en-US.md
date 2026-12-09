@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-only
 <div align="center">
 
 <p align="center">
-  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — a quiet evening scene with an open folio, a pencil resting on its page, and a ceramic vessel with a botanical branch on a stone terrace." width="100%">
+  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — a moonlit landscape with a crescent moon over still water, a tree on the bank, and a stone well in the foreground." width="100%">
 </p>
 
 <p align="center">
@@ -74,7 +74,7 @@ Automated checks supplement manual review. They do not replace review of asset p
 
 ## License
 
-Original Moonwell materials are distributed under GNU GPL version 3 only — SPDX: `GPL-3.0-only`. The complete, unmodified license text is in [LICENSE](LICENSE). Third-party materials retain their own licenses and rights-holder terms.
+Original Moonwell materials are distributed under GNU General Public License version 3 only — SPDX: `GPL-3.0-only`. The complete, unmodified license text is in [LICENSE](LICENSE). Third-party materials retain their own licenses and rights-holder terms.
 
 ## Initial interface concepts
 
