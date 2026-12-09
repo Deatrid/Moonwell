@@ -86,8 +86,7 @@ SPDX-License-Identifier: GPL-3.0-only
   <g id="shooting-stars" fill="none" stroke-linecap="round">
     <path d="M625 62L578 84" stroke="url(#shooting-star)" stroke-width="1.8" opacity=".76"/>
     <circle cx="577" cy="85" r="1.65" fill="#f0edda" stroke="none" opacity=".82"/>
-    <path d="M757 40L739 49" stroke="url(#shooting-star)" stroke-width="1.05" opacity=".35"/>
-    <circle cx="738" cy="50" r=".95" fill="#e7e9dc" stroke="none" opacity=".45"/>
+
   </g>
 
   <g id="moon">
