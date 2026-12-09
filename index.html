@@ -1,0 +1,74 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Интерактивные демонстрации интерфейсных концепций и оригинальных медиа Moonwell.">
+  <title>Moonwell — предпросмотр</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #26352f; background: #f5f6f1; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 32px 18px; }
+    main { width: min(100%, 880px); }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 42px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+    .mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 13px 13px 13px 4px; background: #405d49; color: #fff; font: 26px Georgia, serif; }
+    .brand strong { display: block; font: 22px Georgia, serif; }
+    .brand small { display: block; color: #5d6c61; font-size: 11px; letter-spacing: .08em; }
+    .language { min-height: 40px; padding: 0 13px; border: 1px solid #718575; border-radius: 7px; background: #fffefa; color: #405d49; font: inherit; cursor: pointer; }
+    .eyebrow { margin: 0 0 10px; color: #5d6c61; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+    h1 { max-width: 620px; margin: 0; font: 400 clamp(34px, 6vw, 54px)/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .intro { max-width: 650px; margin: 17px 0 30px; color: #58685d; font-size: 15px; line-height: 1.7; }
+    .previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .preview { display: flex; min-height: 180px; flex-direction: column; justify-content: space-between; padding: 23px; border: 1px solid #e1e6dc; border-radius: 12px; background: #fffefa; color: inherit; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+    .preview:hover { border-color: #9aa995; transform: translateY(-2px); }
+    .preview:focus-visible, .language:focus-visible { outline: 3px solid #718575; outline-offset: 3px; }
+    .preview-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 9px; background: #e8eee5; color: #405d49; }
+    .preview-icon svg { width: 21px; height: 21px; }
+    .preview strong { display: block; margin-top: 22px; font: 24px Georgia, serif; }
+    .preview small { display: block; margin-top: 5px; color: #5d6c61; font-size: 13px; line-height: 1.5; }
+    .open { display: inline-flex; align-items: center; gap: 8px; margin-top: 19px; color: #405d49; font-size: 13px; font-weight: 700; }
+    footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 34px; padding-top: 16px; border-top: 1px solid #e1e6dc; color: #5d6c61; font-size: 11px; }
+    footer a { color: #405d49; }
+    @media (max-width: 620px) { header { margin-bottom: 34px; } .previews { grid-template-columns: 1fr; } .preview { min-height: 150px; } footer { flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { .preview { transition: none; } .preview:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="https://github.com/Deatrid/Moonwell" aria-label="Moonwell — GitHub"><span class="mark" aria-hidden="true">M</span><span><strong>Moonwell</strong><small>INTERFACE CONCEPTS</small></span></a>
+      <button id="language-toggle" class="language" type="button" aria-label="Switch language to English">English</button>
+    </header>
+    <p class="eyebrow" data-ru="ЖИВЫЕ ДЕМОНСТРАЦИИ" data-en="LIVE PREVIEWS">ЖИВЫЕ ДЕМОНСТРАЦИИ</p>
+    <h1 data-ru="Посмотрите, как работают концепции Moonwell." data-en="Explore the Moonwell interface concepts.">Посмотрите, как работают концепции Moonwell.</h1>
+    <p class="intro" data-ru="Две самостоятельные демонстрации открываются в отдельных вкладках. Они используют непосредственно файлы текущей опубликованной версии репозитория; изменения данных остаются только в открытой вкладке." data-en="Two standalone demonstrations open in separate browser tabs. They use the files from the currently published repository revision; data changes remain in the open tab only.">Две самостоятельные демонстрации открываются в отдельных вкладках. Они используют непосредственно файлы текущей опубликованной версии репозитория; изменения данных остаются только в открытой вкладке.</p>
+    <section class="previews" aria-label="Демонстрации Moonwell" data-aria-label-ru="Демонстрации Moonwell" data-aria-label-en="Moonwell previews">
+      <a class="preview" href="examples/overview/" target="_blank" rel="noopener"><span><span class="preview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M8 9h13M12 13h5M12 16h4"/></svg></span><strong data-ru="Overview" data-en="Overview">Overview</strong><small data-ru="Пять представлений рабочего пространства: обзор, задачи, активность, расписание и заметки." data-en="Five workspace views: overview, tasks, activity, schedule, and notes.">Пять представлений рабочего пространства: обзор, задачи, активность, расписание и заметки.</small></span><span class="open" data-ru="Открыть в новой вкладке ↗" data-en="Open in a new tab ↗">Открыть в новой вкладке ↗</span></a>
+      <a class="preview" href="examples/media/" target="_blank" rel="noopener"><span><span class="preview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><strong data-ru="Галерея медиа" data-en="Media gallery">Галерея медиа</strong><small data-ru="Цельная иллюстрация Overview и описание трёх SVG-слоёв, из которых она собирается в интерфейсе." data-en="Complete Overview illustration and a guide to the three SVG layers used to compose it in the interface.">Цельная иллюстрация Overview и описание трёх SVG-слоёв, из которых она собирается в интерфейсе.</small></span><span class="open" data-ru="Открыть в новой вкладке ↗" data-en="Open in a new tab ↗">Открыть в новой вкладке ↗</span></a>
+    </section>
+    <footer><span>MOONWELL · GPL-3.0-only</span><span><a href="https://github.com/Deatrid/Moonwell" data-ru="Исходный код и документация" data-en="Source code and documentation">Исходный код и документация</a></span></footer>
+  </main>
+  <script>
+    "use strict";
+    const languageToggle = document.querySelector("#language-toggle");
+    let language = "ru";
+    languageToggle.addEventListener("click", () => {
+      language = language === "ru" ? "en" : "ru";
+      document.documentElement.lang = language === "ru" ? "ru" : "en-US";
+      document.querySelectorAll("[data-ru][data-en]").forEach((element) => { element.textContent = element.dataset[language]; });
+      document.querySelectorAll("[data-aria-label-ru][data-aria-label-en]").forEach((element) => {
+        element.setAttribute("aria-label", language === "ru" ? element.dataset.ariaLabelRu : element.dataset.ariaLabelEn);
+      });
+      languageToggle.textContent = language === "ru" ? "English" : "Русский";
+      languageToggle.setAttribute("aria-label", language === "ru" ? "Switch language to English" : "Переключить язык на русский");
+      document.title = language === "ru" ? "Moonwell — предпросмотр" : "Moonwell — Previews";
+    });
+  </script>
+</body>
+</html>

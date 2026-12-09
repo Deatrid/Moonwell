@@ -24,7 +24,7 @@ def translation_keys(source: str, locale: str) -> set[str]:
     )
     if match is None:
         raise AssertionError(f"Missing {locale!r} translation dictionary")
-    return set(re.findall(r"(?m)^    ([A-Za-z_$][\w$]*):", match.group(1)))
+    return set(re.findall(r"(?:^|,)\s*([A-Za-z_$][\w$]*):", match.group(1)))
 
 
 def relative_luminance(hex_color: str) -> float:
@@ -256,7 +256,7 @@ class OverviewLocalizationTests(unittest.TestCase):
         )
         self.assertRegex(
             handler,
-            r"taskInput\.setCustomValidity\(currentStrings\(\)\.emptyTask\)",
+            r"taskInput\.setCustomValidity\(strings\(\)\.emptyTask\)",
             "An active validation error must be refreshed in the selected locale",
         )
 
@@ -268,6 +268,52 @@ class OverviewLocalizationTests(unittest.TestCase):
             r"\bnovalidate(?:\s|>|=)",
             "Native form validation must not block the localized submit handler",
         )
+
+
+
+class OverviewMultiViewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.html = HTML_PATH.read_text(encoding="utf-8")
+        cls.js = JS_PATH.read_text(encoding="utf-8")
+
+    def test_five_navigation_items_have_matching_views(self) -> None:
+        parser = OverviewMarkupParser()
+        parser.feed(self.html)
+        parser.close()
+        fragment_ids = set(parser.fragments)
+        view_ids = set(re.findall(r'<section\b[^>]*\bid="([^"]+)"[^>]*\bdata-view=', self.html))
+        expected = {"overview", "tasks", "activity", "schedule", "notes"}
+        self.assertTrue(expected.issubset(fragment_ids))
+        self.assertTrue(expected.issubset(view_ids))
+
+    def test_view_switching_updates_visibility_and_navigation(self) -> None:
+        self.assertIn('view.hidden = view.dataset.view !== currentView;', self.js)
+        self.assertIn('link.setAttribute("aria-current", "page");', self.js)
+        self.assertIn('window.addEventListener("hashchange"', self.js)
+
+    def test_each_section_has_a_distinct_content_model(self) -> None:
+        for selector in ("#task-list", "#activity-list", "#schedule-list", "#note-list", "#note-form"):
+            with self.subTest(selector=selector):
+                self.assertIn(f'id="{selector[1:]}"', self.html)
+        self.assertIn('data-schedule-filter="today"', self.html)
+        self.assertIn('data-task-filter="completed"', self.html)
+
+    def test_activity_titles_follow_the_selected_locale(self) -> None:
+        self.assertIn('typeof entry.title === "string" ? entry.title : entry.title[locale]', self.js)
+        for call in (
+            'recordActivity("eventCompleted", task.title,',
+            'recordActivity("eventRestored", task.title,',
+            'recordActivity("eventCreated", { ru: title, en: title },',
+            'recordActivity("eventNoteSaved", note.title,'
+        ):
+            with self.subTest(call=call):
+                self.assertIn(call, self.js)
+
+    def test_demo_state_is_not_persisted(self) -> None:
+        for pattern in (r"localStorage", r"sessionStorage", r"indexedDB", r"document\.cookie"):
+            with self.subTest(pattern=pattern):
+                self.assertNotRegex(self.js, pattern)
 
 
 if __name__ == "__main__":

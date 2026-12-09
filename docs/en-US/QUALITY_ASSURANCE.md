@@ -61,17 +61,19 @@ The current CI checks the repository, SPDX, and documentation. Component, browse
 
 Media is reviewed before a file is admitted to the public tree. This supplements automated ASSET_PROVENANCE.toml and SPDX validation. For the first SVG icon edition, automated tests check set membership, XML structure, dimensions, viewBox, stroke/currentColor consistency, embedded SPDX notices, and the absence of external references or active content. For the Overview composition, tests additionally check the exact 400 × 240 viewBox for the master image and each layer, XML structure, SPDX notices, individual registry records, equality between each layer and its corresponding master-image group, paint order, and local use of the three layers in Overview and the master image in the gallery. Manual review of an illustration assesses its fit with the intent and genre, compositional integrity, spatial layers, hierarchy of primary and secondary focal points, visual-mass balance, viewing direction, and purposeful use of negative space. It also checks silhouette clarity at the actual display size, fit within the welcome area, clipping and text overlap at responsive widths, and distinction against the background. Object dimensions and proportions, consistent perspective, inset background contours, and their soft terminals are assessed separately. For roads and other elongated forms, review the continuity of their side boundaries, visible beginning, logical endpoint, perspective-dependent width, and relationship between the endpoint and the surrounding scene. When real-world objects are depicted, verify their characteristic shape and construction, proportions, perspective, plausible connections, ground contact, and material consistency. Any detail that makes an object look inaccurate or ambiguous must be refined or removed; reducing the number of objects is preferable to accumulating decorative shorthand. Textures must not interfere with reading; illustrations must be appropriate and must not replace required text; animation must have a functional reason, avoid irritating flashing, and respect reduced-motion preferences; sounds must be distinguishable, moderate in loudness, and not fatiguing when repeated. Important states and actions must remain understandable without sound and with animation disabled. Manual review is recorded in the Pull Request and is not replaced by a passing CI run.
 
-## 7. Checks for the first Overview prototype
+## 7. Checks for the multi-view Overview prototype
 
-The following manual checks apply to `examples/overview/` before the prototype is considered complete:
+The following manual checks apply to `examples/overview/`:
 
-- open `index.html` directly in current desktop and mobile browsers without a network connection;
-- check 320 px, intermediate, and wide viewports for horizontal overflow or lost content;
-- operate every interactive element with the keyboard and verify visible focus and the skip-navigation link;
-- add a task, check and uncheck it, and verify that active, completed, and total counters are all derived from the same list, alongside activity-feed entries and live-region announcements;
-- switch between Russian and English and verify that labels, the date, input errors, events, and announcements change without reloading;
+- open `index.html` through a local HTTP server and in the published GitHub Pages site; confirm that local SVG, CSS, and JavaScript resources load from the repository paths;
+- visit all five views (Overview, Tasks, Activity, Schedule, and Notes) through the navigation, browser history, and direct fragment URLs; verify that only the selected view is exposed and the active navigation item is announced;
+- check 320 px, intermediate, and wide viewports for horizontal overflow, clipped controls, and lost content; inspect the mobile navigation when all five destinations are present;
+- add a task, check and uncheck it, and verify that the task filters, counters, Overview preview, and Activity timeline reflect the same in-memory task state;
+- switch Schedule between all days, today, and tomorrow; verify day grouping, dates, and event labels;
+- select, edit, save, and create notes; verify selection state and confirmation, and confirm that the changes reset after reloading the page;
+- switch Russian and English in every view and verify headings, controls, dates, task priorities, event descriptions, note categories, validation messages, and announcements;
+- operate all controls using a keyboard; verify visible focus, meaningful labels, native form validation messages, and live-region announcements;
 - on a wide screen, verify exact alignment of the three welcome-illustration layers; at widths up to 520 px, verify that they move below the text without clipping or overlap; also assess scene legibility at approximately 300 × 180;
-- check long strings in both localizations, text scaling, and the system reduced-motion preference;
-- confirm that the demonstration requests no external resources and stores no data outside the page.
+- verify long strings, text scaling, reduced-motion preferences, and the absence of external resources or storage outside the page.
 
-The repository CI currently validates source metadata and structure but does not run browser tests. Until these checks are actually performed, their status is NOT RUN, not PASS.
+The repository CI checks source structure and localization but does not render the interface in a browser. Until the applicable manual checks are actually performed, their status is NOT RUN, not PASS.
