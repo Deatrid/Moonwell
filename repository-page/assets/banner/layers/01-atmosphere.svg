@@ -57,7 +57,7 @@ SPDX-License-Identifier: GPL-3.0-only
 </defs>
 <g id="mw-atmosphere">
   <rect width="1200" height="400" fill="url(#mw-night-sky)"/>
-  <circle cx="835" cy="82" r="174" fill="url(#mw-moon-halo)"/>
+  <circle cx="860" cy="82" r="174" fill="url(#mw-moon-halo)"/>
   <path d="M0 206C175 185 290 197 420 190S670 178 815 191S1060 181 1200 192V265H0Z" fill="#91a49a" opacity=".035"/>
   <path d="M0 232C180 214 320 225 480 215S790 211 950 219S1100 212 1200 219" fill="none" stroke="#b6c1ad" stroke-width="1" opacity=".10"/>
 </g>

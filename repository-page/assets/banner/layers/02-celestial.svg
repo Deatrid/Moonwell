@@ -18,7 +18,7 @@ SPDX-License-Identifier: GPL-3.0-only
   <g fill="none" stroke="#dfe5d8" stroke-linecap="round" opacity=".42">
     <path d="M332 118v7m-3.5-3.5h7M1048 172v6m-3-3h6" stroke-width=".8"/>
   </g>
-  <path d="M837 35A48 48 0 1 0 879 112A42 42 0 0 1 837 35Z" fill="#e5e6d4"/>
-  <path d="M821 101Q834 116 853 119" fill="none" stroke="#fff8e7" stroke-width="1.2" opacity=".34"/>
+  <path d="M860 35A48 48 0 1 0 902 112A42 42 0 0 1 860 35Z" fill="#e5e6d4"/>
+  <path d="M844 101Q857 116 876 119" fill="none" stroke="#fff8e7" stroke-width="1.2" opacity=".34"/>
 </g>
 </svg>

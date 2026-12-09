@@ -59,7 +59,7 @@ SPDX-License-Identifier: GPL-3.0-only
 </defs>
 <g id="mw-atmosphere">
   <rect width="1200" height="400" fill="url(#mw-night-sky)"/>
-  <circle cx="835" cy="82" r="174" fill="url(#mw-moon-halo)"/>
+  <circle cx="860" cy="82" r="174" fill="url(#mw-moon-halo)"/>
   <path d="M0 206C175 185 290 197 420 190S670 178 815 191S1060 181 1200 192V265H0Z" fill="#91a49a" opacity=".035"/>
   <path d="M0 232C180 214 320 225 480 215S790 211 950 219S1100 212 1200 219" fill="none" stroke="#b6c1ad" stroke-width="1" opacity=".10"/>
 </g>
@@ -78,8 +78,8 @@ SPDX-License-Identifier: GPL-3.0-only
   <g fill="none" stroke="#dfe5d8" stroke-linecap="round" opacity=".42">
     <path d="M332 118v7m-3.5-3.5h7M1048 172v6m-3-3h6" stroke-width=".8"/>
   </g>
-  <path d="M837 35A48 48 0 1 0 879 112A42 42 0 0 1 837 35Z" fill="#e5e6d4"/>
-  <path d="M821 101Q834 116 853 119" fill="none" stroke="#fff8e7" stroke-width="1.2" opacity=".34"/>
+  <path d="M860 35A48 48 0 1 0 902 112A42 42 0 0 1 860 35Z" fill="#e5e6d4"/>
+  <path d="M844 101Q857 116 876 119" fill="none" stroke="#fff8e7" stroke-width="1.2" opacity=".34"/>
 </g>
 <g id="mw-wordmark">
   <text x="88" y="154" fill="#edf0e2" stroke="#172a35" stroke-width="2.4" paint-order="stroke fill"
@@ -116,7 +116,7 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M1007 225C1007 205 1026 196 1042 203C1055 183 1081 189 1090 206C1111 202 1124 220 1115 236C1103 252 1081 245 1069 235C1052 252 1029 244 1023 234C1013 238 1007 234 1007 225Z" fill="#496650"/>
     <path d="M1022 215C1034 203 1048 207 1057 216C1068 204 1086 209 1090 226C1077 238 1062 230 1055 224C1043 235 1028 228 1022 215Z" fill="#73816b" opacity=".36"/>
   </g>
-  <g id="mw-tree-columnar">
+  <g id="mw-tree-columnar" transform="translate(-18 0)">
     <path d="M1141 309C1142 283 1147 258 1157 238L1145 220L1163 234L1169 210L1176 237L1194 225L1181 248C1188 268 1190 290 1187 309Z" fill="#2d4840"/>
     <path d="M1130 231L1119 249L1139 242L1132 261L1150 254L1144 276L1188 276L1179 254L1196 261L1182 242L1200 249L1176 230L1167 187Z" fill="#506a55"/>
     <path d="M1147 214L1138 231L1153 226L1147 243L1168 237L1182 243L1174 226L1188 231L1170 214L1167 196Z" fill="#74826a" opacity=".36"/>
