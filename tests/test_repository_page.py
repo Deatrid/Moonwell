@@ -69,7 +69,7 @@ class RepositoryPageTests(unittest.TestCase):
         seen: set[str] = {"title", "desc"}
         forbidden = {"script", "foreignObject", "image", "use", "animate", "animateMotion", "animateTransform"}
         for relative in self.manifest["layers"]:
-            path = PAGE / "banner" / relative
+            path = PAGE / relative
             root = ET.fromstring(path.read_text(encoding="utf-8"))
             self.assertEqual(root.tag, f"{SVG_NAMESPACE}svg")
             self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 400")
