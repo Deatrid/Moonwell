@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-only
 <div align="center">
 
 <p align="center">
-  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — лунный пейзаж со звёздами, лесными силуэтами, каменной аркой и отражением луны в воде." width="100%">
+  <img src="repository-page/assets/moonwell-repository-banner.svg" alt="Moonwell — лунный пейзаж со звёздами, лесными силуэтами, каменной аркой и отражением луны в воде." width="100%">
 </p>
 
 <p align="center">
@@ -44,6 +44,7 @@ Moonwell — самостоятельный проект по созданию �
 - [Реестр происхождения активов](docs/ASSET_PROVENANCE.md)
 - [Медиа-система](docs/MEDIA_SYSTEM.md)
 - [Визуальная спецификация медиа](docs/MEDIA_STYLE.md)
+- [Сопровождение страницы репозитория](repository-page/README.md)
 - [Процесс разработки](docs/DEVELOPMENT.md)
 - [Структура проекта](docs/PROJECT_STRUCTURE.md)
 - [Концепции интерфейсов](docs/INTERFACE_CONCEPTS.md)
