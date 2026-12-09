@@ -6,10 +6,12 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import tomllib
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGE_ROOT = ROOT / "repository-page"
@@ -44,19 +46,21 @@ def load_manifest() -> dict:
     return manifest
 
 
-def parse_layer(relative_path: str, width: int, height: int, view_box: str) -> ET.Element:
-    """Load one SVG layer while rejecting path traversal and active or remote content."""
-    layer_root = (PAGE_ROOT / "banner" / relative_path).resolve()
+def load_layer(relative_path: str, width: int, height: int, view_box: str) -> tuple[ET.Element, str]:
+    """Load and validate one standalone SVG layer and return its inner source."""
+    banner_root = (PAGE_ROOT / "banner").resolve()
+    layer_path = (PAGE_ROOT / "banner" / relative_path).resolve()
     try:
-        layer_root.relative_to((PAGE_ROOT / "banner").resolve())
+        layer_path.relative_to(banner_root)
     except ValueError as error:
         raise ValueError(f"Layer path escapes the banner source directory: {relative_path}") from error
-    if not layer_root.is_file():
+    if not layer_path.is_file():
         raise ValueError(f"Missing banner layer: {relative_path}")
 
     try:
-        root = ET.parse(layer_root).getroot()
-    except (ET.ParseError, OSError) as error:
+        source = layer_path.read_text(encoding="utf-8")
+        root = ET.fromstring(source)
+    except (ET.ParseError, OSError, UnicodeDecodeError) as error:
         raise ValueError(f"Invalid SVG layer {relative_path}: {error}") from error
 
     if root.tag != SVG + "svg":
@@ -74,33 +78,23 @@ def parse_layer(relative_path: str, width: int, height: int, view_box: str) -> E
                 raise ValueError(f"External or linked content is not allowed in {relative_path}")
             if "url(http://" in value.lower() or "url(https://" in value.lower():
                 raise ValueError(f"Remote resource reference is not allowed in {relative_path}")
-    return root
+
+    match = re.search(r"<svg\b[^>]*>\s*([\s\S]*?)\s*</svg>\s*$", source)
+    if not match:
+        raise ValueError(f"Could not extract SVG layer body: {relative_path}")
+    return root, match.group(1).strip()
 
 
 def assemble() -> str:
-    """Build one complete SVG from the manifest's ordered semantic layers."""
+    """Build one deterministic SVG from the manifest's ordered semantic layers."""
     manifest = load_manifest()
-    ET.register_namespace("", SVG_NAMESPACE)
-    root = ET.Element(
-        SVG + "svg",
-        {
-            "width": str(manifest["width"]),
-            "height": str(manifest["height"]),
-            "viewBox": manifest["view_box"],
-            "role": "img",
-            "aria-labelledby": "title desc",
-        },
-    )
-    title = ET.SubElement(root, SVG + "title", {"id": "title"})
-    title.text = manifest["title"]
-    desc = ET.SubElement(root, SVG + "desc", {"id": "desc"})
-    desc.text = manifest["description"]
-
     seen_ids = {"title", "desc"}
     defs_count = 0
+    bodies: list[str] = []
+
     for index, relative_path in enumerate(manifest["layers"]):
-        layer = parse_layer(relative_path, manifest["width"], manifest["height"], manifest["view_box"])
-        for child in list(layer):
+        root, body = load_layer(relative_path, manifest["width"], manifest["height"], manifest["view_box"])
+        for child in list(root):
             if child.tag == SVG + "defs":
                 defs_count += 1
                 if index != 0 or defs_count != 1:
@@ -111,19 +105,30 @@ def assemble() -> str:
                     if element_id in seen_ids:
                         raise ValueError(f"Duplicate SVG id in banner layers: {element_id}")
                     seen_ids.add(element_id)
-            root.append(child)
+        bodies.append(body)
 
     if defs_count != 1:
         raise ValueError("The first banner layer must provide the shared SVG definitions.")
-    ET.indent(root, space="  ")
-    serialized = ET.tostring(root, encoding="unicode", xml_declaration=False)
+
+    root_open = (
+        f'<svg xmlns="{SVG_NAMESPACE}" width="{manifest["width"]}" '
+        f'height="{manifest["height"]}" viewBox="{manifest["view_box"]}" '
+        'role="img" aria-labelledby="title desc">'
+    )
     header = (
         "<!--\n"
         "SPDX-FileCopyrightText: 2026 Deatrid\n"
         "SPDX-License-Identifier: GPL-3.0-only\n"
         "-->\n"
     )
-    return header + serialized + "\n"
+    parts = [
+        root_open,
+        f'  <title id="title">{escape(manifest["title"])}</title>',
+        f'  <desc id="desc">{escape(manifest["description"])}</desc>',
+    ]
+    parts.extend(bodies)
+    parts.append("</svg>")
+    return header + "\n".join(parts) + "\n"
 
 
 def main() -> int:
@@ -132,9 +137,9 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
+        manifest = load_manifest()
         expected = assemble()
-        output_relative = load_manifest()["output"]
-        output_path = (ROOT / output_relative).resolve()
+        output_path = (ROOT / manifest["output"]).resolve()
         output_path.relative_to(PAGE_ROOT.resolve())
     except (ValueError, OSError) as error:
         print(f"Banner build failed: {error}", file=sys.stderr)
@@ -154,7 +159,7 @@ def main() -> int:
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(expected, encoding="utf-8")
-    print(f"Built {output_relative} from {len(load_manifest()['layers'])} ordered SVG layers.")
+    print(f"Built {manifest['output']} from {len(manifest['layers'])} ordered SVG layers.")
     return 0
 
 
