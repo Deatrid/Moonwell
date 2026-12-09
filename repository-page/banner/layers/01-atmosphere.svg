@@ -1,0 +1,67 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#101a2a"/>
+        <stop offset=".56" stop-color="#243947"/>
+        <stop offset="1" stop-color="#506268"/>
+      </linearGradient>
+      <radialGradient id="moon-glow">
+        <stop stop-color="#e5e8d9" stop-opacity=".24"/>
+        <stop offset=".42" stop-color="#cbd9d0" stop-opacity=".09"/>
+        <stop offset="1" stop-color="#cbd9d0" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="wordmark-haze">
+        <stop stop-color="#d5ddcf" stop-opacity=".105"/>
+        <stop offset="1" stop-color="#d5ddcf" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="far-ridge" x2="0" y2="1">
+        <stop stop-color="#526a6b"/>
+        <stop offset="1" stop-color="#40575b"/>
+      </linearGradient>
+      <linearGradient id="middle-ridge" x2="0" y2="1">
+        <stop stop-color="#405958"/>
+        <stop offset="1" stop-color="#263f43"/>
+      </linearGradient>
+      <linearGradient id="near-bank-gradient" x2="0" y2="1">
+        <stop stop-color="#354d49"/>
+        <stop offset="1" stop-color="#172f35"/>
+      </linearGradient>
+      <linearGradient id="water" x2="0" y2="1">
+        <stop stop-color="#3d5b63"/>
+        <stop offset=".45" stop-color="#294650"/>
+        <stop offset="1" stop-color="#172f3b"/>
+      </linearGradient>
+      <linearGradient id="spring" x2="0" y2="1">
+        <stop stop-color="#afc0b2" stop-opacity=".2"/>
+        <stop offset=".55" stop-color="#819d9a" stop-opacity=".09"/>
+        <stop offset="1" stop-color="#67858a" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="reflection" x2="0" y2="1">
+        <stop stop-color="#e6e8d7" stop-opacity=".76"/>
+        <stop offset=".38" stop-color="#c9d6c8" stop-opacity=".34"/>
+        <stop offset="1" stop-color="#a9c1bd" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="stone" x2="1" y2="0">
+        <stop stop-color="#526366"/>
+        <stop offset=".5" stop-color="#829087"/>
+        <stop offset="1" stop-color="#4b6062"/>
+      </linearGradient>
+      <linearGradient id="stone-light" x2="0" y2="1">
+        <stop stop-color="#a8af9c"/>
+        <stop offset="1" stop-color="#586a65"/>
+      </linearGradient>
+      <linearGradient id="shooting-star" x1="1" y1="0" x2="0" y2="1">
+        <stop stop-color="#e6e8d7" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#e6e8d7" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  <g id="atmosphere">
+  <rect width="1200" height="400" fill="url(#sky)"/>
+  <circle cx="954" cy="91" r="174" fill="url(#moon-glow)"/>
+  <ellipse cx="320" cy="145" rx="370" ry="132" fill="url(#wordmark-haze)"/>
+  </g>
+</svg>
