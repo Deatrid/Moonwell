@@ -638,6 +638,32 @@ class AssetRegistryTests(unittest.TestCase):
             errors = self.validate(root, paths)
             self.assertTrue(any("media files must be stored under assets/" in item for item in errors))
 
+    def test_repository_page_illustration_layer_is_allowed_and_registered(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            relative = "repository-page/assets/banner/layers/layer.svg"
+            target = root / relative
+            target.parent.mkdir(parents=True)
+            target.write_text("<svg/>", encoding="utf-8")
+            manifest = (
+                'version = 1\n[[assets]]\n'
+                'id = "repository-banner-layer"\n'
+                f'path = "{relative}"\n'
+                'kind = "original"\ncreator = "Test"\n'
+                'purpose = "A source layer for the repository banner."\n'
+                'origin = "created-internally"\nstatus = "approved"\n'
+            )
+            paths = self.make_root(root, manifest)
+            registry = root / "ASSET_PROVENANCE.toml"
+            registry.write_text(
+                registry.read_text(encoding="utf-8").replace(
+                    'category = "icon"', 'category = "illustration"',
+                ),
+                encoding="utf-8",
+            )
+            paths.append(relative)
+            self.assertEqual(self.validate(root, paths), [])
+
     def test_unregistered_asset_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
