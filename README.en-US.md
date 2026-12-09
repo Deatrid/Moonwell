@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-only
 <div align="center">
 
 <p align="center">
-  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — a quiet terrace workspace with an open folio, pencil, and ceramic vessel with a botanical branch against an evening landscape." width="100%">
+  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — a quiet evening scene with an open folio, a pencil resting on its page, and a ceramic vessel with a botanical branch on a stone terrace." width="100%">
 </p>
 
 <p align="center">
