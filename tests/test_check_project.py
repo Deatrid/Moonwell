@@ -672,7 +672,7 @@ class AssetRegistryTests(unittest.TestCase):
             target.parent.mkdir(parents=True)
             target.write_text("<svg/>", encoding="utf-8")
             manifest = (
-                'version = 1\\n[[assets]]\\n'
+                'version = 1\n[[assets]]\n'
                 'id = "unlisted-banner-layer"\\n'
                 f'path = "{relative}"\\n'
                 'kind = "original"\\ncreator = "Test"\\n'

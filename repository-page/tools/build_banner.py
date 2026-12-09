@@ -52,7 +52,7 @@ def load_manifest() -> dict:
 
 def validate_local_svg_references(value: str, relative_path: str) -> None:
     """Allow SVG url() references only when they target a local fragment."""
-    if re.search(r"@import\\b", value, flags=re.IGNORECASE):
+    if re.search(r"@import\b", value, flags=re.IGNORECASE):
         raise ValueError(f"CSS imports are not allowed in {relative_path}")
     for match in RESOURCE_URL_PATTERN.finditer(value):
         target = match.group(1).strip().strip(chr(34) + chr(39))
