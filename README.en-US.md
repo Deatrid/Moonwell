@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-only
 <div align="center">
 
 <p align="center">
-  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — a moonlit landscape with sparse stars, an ancient forest silhouette, a stone archway, and moonlit water." width="100%">
+  <img src="repository-page/assets/moonwell-repository-banner.svg" alt="Moonwell — a moonlit landscape with sparse stars, an ancient forest silhouette, a stone archway, and moonlit water." width="100%">
 </p>
 
 <p align="center">
@@ -44,6 +44,7 @@ Choose the page language:
 - [Asset Provenance Register](docs/en-US/ASSET_PROVENANCE.md)
 - [Media System](docs/en-US/MEDIA_SYSTEM.md)
 - [Media Style Guide](docs/en-US/MEDIA_STYLE.md)
+- [Repository Page Maintenance](repository-page/README.en-US.md)
 - [Development Workflow](docs/en-US/DEVELOPMENT.md)
 - [Project Structure](docs/en-US/PROJECT_STRUCTURE.md)
 - [Interface Concepts](docs/en-US/INTERFACE_CONCEPTS.md)
