@@ -1,0 +1,220 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Moonwell</title>
+  <desc id="desc">A detailed moonlit landscape with a legible Moonwell wordmark, a crescent moon, sparse stars and one rare shooting star. Layered hills, a dark ancient forest, a refined stone archway and a quiet spring create a calm, storybook-like scene.</desc>
+<defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#101a2a"/>
+        <stop offset=".56" stop-color="#243947"/>
+        <stop offset="1" stop-color="#506268"/>
+      </linearGradient>
+      <radialGradient id="moon-glow">
+        <stop stop-color="#e5e8d9" stop-opacity=".24"/>
+        <stop offset=".42" stop-color="#cbd9d0" stop-opacity=".09"/>
+        <stop offset="1" stop-color="#cbd9d0" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="wordmark-haze">
+        <stop stop-color="#d5ddcf" stop-opacity=".105"/>
+        <stop offset="1" stop-color="#d5ddcf" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="far-ridge" x2="0" y2="1">
+        <stop stop-color="#526a6b"/>
+        <stop offset="1" stop-color="#40575b"/>
+      </linearGradient>
+      <linearGradient id="middle-ridge" x2="0" y2="1">
+        <stop stop-color="#405958"/>
+        <stop offset="1" stop-color="#263f43"/>
+      </linearGradient>
+      <linearGradient id="near-bank-gradient" x2="0" y2="1">
+        <stop stop-color="#354d49"/>
+        <stop offset="1" stop-color="#172f35"/>
+      </linearGradient>
+      <linearGradient id="water" x2="0" y2="1">
+        <stop stop-color="#3d5b63"/>
+        <stop offset=".45" stop-color="#294650"/>
+        <stop offset="1" stop-color="#172f3b"/>
+      </linearGradient>
+      <linearGradient id="spring" x2="0" y2="1">
+        <stop stop-color="#afc0b2" stop-opacity=".2"/>
+        <stop offset=".55" stop-color="#819d9a" stop-opacity=".09"/>
+        <stop offset="1" stop-color="#67858a" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="reflection" x2="0" y2="1">
+        <stop stop-color="#e6e8d7" stop-opacity=".76"/>
+        <stop offset=".38" stop-color="#c9d6c8" stop-opacity=".34"/>
+        <stop offset="1" stop-color="#a9c1bd" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="stone" x2="1" y2="0">
+        <stop stop-color="#526366"/>
+        <stop offset=".5" stop-color="#829087"/>
+        <stop offset="1" stop-color="#4b6062"/>
+      </linearGradient>
+      <linearGradient id="stone-light" x2="0" y2="1">
+        <stop stop-color="#a8af9c"/>
+        <stop offset="1" stop-color="#586a65"/>
+      </linearGradient>
+      <linearGradient id="shooting-star" x1="1" y1="0" x2="0" y2="1">
+        <stop stop-color="#e6e8d7" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#e6e8d7" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  <g id="atmosphere">
+  <rect width="1200" height="400" fill="url(#sky)"/>
+  <circle cx="954" cy="91" r="174" fill="url(#moon-glow)"/>
+  <ellipse cx="320" cy="145" rx="370" ry="132" fill="url(#wordmark-haze)"/>
+  </g>
+<g id="stars" fill="#e5e7d8">
+      <circle cx="164" cy="53" r="1.45" opacity=".76"/>
+      <circle cx="238" cy="95" r="1.05" opacity=".53"/>
+      <circle cx="358" cy="44" r="1.2" opacity=".62"/>
+      <circle cx="472" cy="91" r="1.5" opacity=".68"/>
+      <circle cx="548" cy="35" r="1.1" opacity=".6"/>
+      <circle cx="627" cy="119" r="1.15" opacity=".52"/>
+      <circle cx="710" cy="57" r="1.4" opacity=".66"/>
+      <circle cx="784" cy="145" r="1.05" opacity=".49"/>
+      <circle cx="846" cy="34" r="1.25" opacity=".7"/>
+      <circle cx="1037" cy="44" r="1.45" opacity=".75"/>
+      <circle cx="1091" cy="137" r="1.1" opacity=".57"/>
+      <circle cx="1150" cy="77" r="1.35" opacity=".68"/>
+      <path d="M322 112v8m-4-4h8M1102 207v7m-3.5-3.5h7" fill="none" stroke="#e5e7d8" stroke-width=".8" opacity=".52"/>
+      <path d="M748 103v5m-2.5-2.5h5M887 155v4m-2-2h4" fill="none" stroke="#e5e7d8" stroke-width=".7" opacity=".42"/>
+    </g>
+  <g id="shooting-stars" fill="none" stroke-linecap="round">
+      <path d="M625 62L578 84" stroke="url(#shooting-star)" stroke-width="1.8" opacity=".76"/>
+      <circle cx="577" cy="85" r="1.65" fill="#f0edda" stroke="none" opacity=".82"/>
+  
+    </g>
+  <g id="moon">
+      <path d="M958 39a48 48 0 1 0 39 79 43 43 0 0 1-39-79Z" fill="#e3e7d9"/>
+      <path d="M937 104q14 18 35 20" fill="none" stroke="#fff9e8" stroke-width="1.2" opacity=".38"/>
+    </g>
+<g id="wordmark">
+      <text x="82" y="176"
+        fill="#edf0e2"
+        stroke="#1a2c38"
+        stroke-width="2.5"
+        paint-order="stroke fill"
+        font-family="Palatino Linotype, Book Antiqua, Georgia, serif"
+        font-size="86"
+        font-weight="400"
+        letter-spacing=".75">Moonwell</text>
+    </g>
+<g id="distant-hills">
+      <path d="M0 245Q102 222 205 237T395 229Q510 214 620 230T834 221Q948 202 1050 222T1200 214V325H0Z" fill="url(#far-ridge)"/>
+      <path d="M0 259Q126 241 241 254T457 245Q571 231 692 247T926 239Q1066 223 1200 239" fill="none" stroke="#a5b5a7" stroke-width="1.25" opacity=".32"/>
+      <path d="M0 269Q120 250 244 264T470 255Q580 241 699 257T926 249Q1062 234 1200 249" fill="none" stroke="#263f44" stroke-width="2" opacity=".35"/>
+    </g>
+  <g id="ancient-forest">
+      <g fill="#172b2d" stroke="#263e40" stroke-width=".9">
+        <path d="M0 315V259l12-17 10 17v-24l15-23 15 23v-18l13-20 14 20v98Z"/>
+        <path d="M58 316V272l11-15 11 15v-22l15-18 14 18v-13l12-17 13 17v79Z"/>
+        <path d="M1048 318V271l13-19 13 19v-25l17-23 17 23v-17l15-22 16 22v90Z"/>
+        <path d="M1110 321V260l14-20 14 20v-22l16-23 16 23v-14l12-18 12 18v97Z"/>
+        <path d="M1163 321V281l10-14 10 14v-19l13-18 4 6v71Z"/>
+      </g>
+      <g fill="none" stroke="#72847b" stroke-width="1" opacity=".22">
+        <path d="M35 315v-54m45 55v-47m956 49v-48m78 51v-57"/>
+      </g>
+    </g>
+  <g id="middle-hills">
+      <path d="M0 279Q135 255 270 271T502 261Q623 244 750 261T1000 251Q1112 240 1200 255V345H0Z" fill="url(#middle-ridge)"/>
+      <path d="M0 283Q143 260 274 277T507 267Q634 249 754 266T1000 257Q1118 246 1200 260" fill="none" stroke="#a3b1a1" stroke-width="1" opacity=".24"/>
+      <path d="M0 308Q135 290 266 300T500 293Q655 276 792 294T1040 283Q1130 277 1200 287" fill="none" stroke="#172f35" stroke-width="18" opacity=".11"/>
+    </g>
+<path id="spring-water" d="M0 318Q155 297 308 312T585 304Q732 290 850 304T1088 297Q1155 294 1200 301V400H0Z" fill="url(#water)"/>
+  <g id="far-bank">
+      <!-- The bank runs into the right shoreline so the arch is planted on land, not an isolated platform. -->
+      <path d="M610 337Q641 317 691 319L854 319Q913 321 970 306Q1034 289 1090 294Q1154 297 1200 310V348Q1153 340 1101 348Q1032 359 972 345Q922 337 878 349L690 347Q641 346 610 337Z"
+        fill="#314a49" stroke="none"/>
+      <path d="M628 333Q664 319 704 322L852 322Q916 324 972 311Q1038 295 1091 300Q1150 303 1198 315"
+        fill="none" stroke="#9aa595" stroke-width="1.15" opacity=".28"/>
+      <path d="M655 340q39-7 78-2m105-2q34-5 64 1m105-19q34-7 63-1"
+        fill="none" stroke="#182f35" stroke-width="1.5" opacity=".22"/>
+      <path d="M646 336l-7-8 11-7 12 6m279 2 9-8 12 4m128-24 9-8 12 4"
+        fill="none" stroke="#70837a" stroke-width="1.1" opacity=".48"/>
+      <g fill="none" stroke="#879987" stroke-width="1.2" stroke-linecap="round" opacity=".55">
+        <path d="M665 323l-3-7m3 7 4-5M691 322l-2-8m2 8 5-6M925 323l-3-7m3 7 5-5M1138 310l-3-8m3 8 5-6"/>
+      </g>
+    </g>
+<g id="stone-archway">
+      <ellipse cx="790" cy="333" rx="70" ry="4.5" fill="#172b30" opacity=".19"/>
+  
+      <path d="M724 326V260A66 66 0 0 1 856 260V326H839V260A49 49 0 0 0 741 260V326Z"
+        fill="url(#stone)" stroke="#263f42" stroke-width="1.8" stroke-linejoin="round"/>
+  
+      <!-- Radial joints follow the arch curve rather than forming arbitrary block shapes. -->
+      <g fill="none" stroke="#3d5556" stroke-width="1.15" opacity=".8" stroke-linecap="round">
+        <path d="M732.8 227L747.6 235.5"/>
+        <path d="M757 202.8L765.5 217.6"/>
+        <path d="M790 194V211"/>
+        <path d="M823 202.8L814.5 217.6"/>
+        <path d="M847.2 227L832.4 235.5"/>
+        <path d="M724 260H741M839 260H856"/>
+      </g>
+  
+      <!-- A restrained keystone gives the crown a clear centre without adding an emblem. -->
+      <path d="M780 196L790 192L800 196L797 211H783Z"
+        fill="url(#stone-light)" stroke="#405659" stroke-width="1.05" stroke-linejoin="round"/>
+      <path d="M789 195V208" stroke="#d0d0b9" stroke-width="1" opacity=".42"/>
+  
+      <!-- Inner arris and selective highlights describe the depth of the opening. -->
+      <path d="M742 322V260A48 48 0 0 1 838 260V322"
+        fill="none" stroke="#c1c4ad" stroke-width="1.25" opacity=".48"/>
+      <path d="M747 257A43 43 0 0 1 790 216"
+        fill="none" stroke="#e0ddc4" stroke-width="1.3" opacity=".24" stroke-linecap="round"/>
+  
+      <!-- The piers are narrow, tapered by their footing, and laid in quiet courses. -->
+      <g fill="none" stroke="#3b5253" stroke-width="1" opacity=".74">
+        <path d="M725 282H740M725 302H740M840 282H855M840 302H855"/>
+        <path d="M725 282l5-2m-5 22 5-2m125-18-5-2m5 22-5-2" opacity=".3"/>
+      </g>
+      <path d="M726 270V318M854 270V318" fill="none" stroke="#bac0aa" stroke-width="1" opacity=".22"/>
+  
+      <!-- Low moulded footings and one continuous threshold seat the passage on the bank. -->
+      <g fill="url(#stone-light)" stroke="#334a4d" stroke-width="1.1" stroke-linejoin="round">
+        <path d="M719 316L746 316L750 328L714 328Z"/>
+        <path d="M834 316L861 316L866 328L830 328Z"/>
+        <path d="M740 324H840L847 333H733Z" fill="#657871"/>
+      </g>
+      <path d="M721 319H744M836 319H859M740 327H840"
+        fill="none" stroke="#d0d0b9" stroke-width="1" opacity=".45"/>
+  
+      <!-- A few fine seams and moss-darkened edges keep the stone from looking newly built. -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M718 327q7-2 13 0m116 0q7-2 14 0" stroke="#293f3e" stroke-width="2" opacity=".7"/>
+        <path d="M730 332q9-2 17 0m96 0q9-2 17 0" stroke="#718477" stroke-width="1.2" opacity=".48"/>
+      </g>
+      <path d="M748 333q12-3 22 0m61 0q9-2 18 0" fill="none" stroke="#1c3536" stroke-width="2" opacity=".4"/>
+    </g>
+<g id="moonwell-reflection">
+      <ellipse cx="954" cy="347" rx="128" ry="30" fill="url(#spring)"/>
+      <path d="M941 303q13 2 26 0" fill="none" stroke="#e6e8d7" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+      <path d="M924 316q30 4 60 0" fill="none" stroke="#dbe4d7" stroke-width="1.35" stroke-linecap="round" opacity=".34"/>
+      <path d="M907 331q47 6 94 0" fill="none" stroke="#c5d3c6" stroke-width="1.5" stroke-linecap="round" opacity=".3"/>
+      <path d="M923 346q31 4 62 0" fill="none" stroke="#d5dfd1" stroke-width="1.2" stroke-linecap="round" opacity=".26"/>
+      <path d="M941 360q14 2 28 0" fill="none" stroke="#b8cbc4" stroke-width="1" stroke-linecap="round" opacity=".22"/>
+    </g>
+<g id="near-bank">
+      <path d="M0 354Q132 336 261 349T495 345Q595 338 670 352Q749 367 840 356T1034 341Q1120 330 1200 344V400H0Z" fill="url(#near-bank-gradient)"/>
+      <path d="M0 354Q132 336 261 349T495 345Q595 338 670 352Q749 367 840 356T1034 341Q1120 330 1200 344" fill="none" stroke="#87988a" stroke-width="1.2" opacity=".32"/>
+    </g>
+  <g id="foreground-rocks">
+      <ellipse cx="199" cy="372" rx="31" ry="4.5" fill="#142c31" opacity=".36"/>
+      <ellipse cx="1025" cy="369" rx="34" ry="4.5" fill="#142c31" opacity=".34"/>
+      <g fill="#526563" stroke="#263e41" stroke-width="1" stroke-linejoin="round">
+        <path d="M173 366l9-10 7-5 15 2 13 10-5 10-25 2Z"/>
+        <path d="M193 363l10-11 12 3 8 9-14 7Z" fill="#738277"/>
+        <path d="M1000 361l9-11 9-7 14 3 11 11-4 9-25 3Z"/>
+        <path d="M1021 356l11-11 13 5 7 9-18 7Z" fill="#728177"/>
+      </g>
+      <g fill="none" stroke="#a1ad9a" stroke-width="1" stroke-linecap="round" opacity=".28">
+        <path d="M183 359l7-5 7 1m807 8 8-8 8 2"/>
+      </g>
+    </g>
+  <g id="shoreline-details" fill="none" stroke="#94a18e" stroke-linecap="round" opacity=".44">
+      <path d="M73 365l-4-10m4 10 6-8M112 359l-2-9m2 9 5-7M1077 356l-3-11m3 11 6-8M1120 355l-2-8m2 8 5-6M1022 373l-4-9m4 9 5-6" stroke-width="1.3"/>
+    </g>
+</svg>
