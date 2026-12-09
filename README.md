@@ -9,6 +9,10 @@ SPDX-License-Identifier: GPL-3.0-only
 
 [Русский](README.md) · [English (US)](README.en-US.md)
 
+<p align="center">
+  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Спокойная рабочая сцена на каменной террасе: раскрытый фолиант, карандаш, керамический сосуд с ботанической ветвью и вечерний пейзаж." width="100%">
+</p>
+
 </div>
 
 ---

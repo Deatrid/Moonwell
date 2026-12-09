@@ -16,7 +16,7 @@ This register records the provenance, purpose, type, category, and admission sta
 
 ## 2. Current state
 
-The current tree contains 16 registered original SVG icons in the `icon` category and the first original SVG illustration, `overview-welcome.svg`, in the `illustration` category. All files are under `assets/graphics/`, carry embedded SPDX notices, and have individual schema version 3 records. Textures, other illustrations, animation, and sound effects have not been added; their empty directories are not created.
+The current tree contains 16 original SVG icons in the `icon` category, the three-layer vector composition `overview-welcome.svg`, and a separate vector illustration, `moonwell-repository-banner.svg`, used only in the repository README. All assets are under `assets/graphics/`, carry embedded SPDX notices, and have individual schema version 3 records. Textures, animation, and sound effects have not been added; their empty directories are not created.
 
 Every new asset must be reviewed and registered before it is included in a distributed project version. A registry entry does not replace manual review of authorship and rights.
 

@@ -209,13 +209,13 @@ Identifiers are permanent and must not be reused. Changes to requirements are ha
 
 ## 10. Current state and future work
 
-The current tree contains the first edition of 16 original SVG icons under `assets/graphics/icons/`; every file is registered in `ASSET_PROVENANCE.toml`. A local gallery is available under `examples/media/`. Other media categories are not represented yet, and their empty directories are not created.
+The current tree contains 16 original SVG icons, the vector composition for the Overview welcome area, and a separate SVG illustration used only as the repository README banner. Every asset is registered in `ASSET_PROVENANCE.toml`; the local gallery under `examples/media/` presents the icon set and both illustrations. Textures, animation, and sound effects have not been added, and their empty directories are not created.
 
 The following decisions remain open:
 
 - the overall final visual system, palette, and typography;
 - iconography beyond the first edition;
-- the approach to textures and illustrations;
+- the approach to textures and future in-app illustrations;
 - whether standalone animation files are needed;
 - the exact sound palette and set of interface signals;
 - media formats and creation tools;

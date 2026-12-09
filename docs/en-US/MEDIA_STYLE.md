@@ -152,4 +152,4 @@ The SVG contains no text, scripts, animation, filters, masks, embedded raster im
 
 ## 9. Deferred categories
 
-Textures, additional illustrations, standalone animation files, and sound effects are not added yet. Their inclusion requires a concrete use case, a separate specification, quality criteria, and provenance records. Empty directories are not created.
+Textures, new illustrations for in-app scenarios, standalone animation files, and sound effects are not added yet. The README banner is a separate documentation illustration for the repository page; it is not part of the interface prototype and does not change the visual contract of the Overview illustration. Any further media requires a concrete use case, a separate specification, quality criteria, and provenance records. Empty directories are not created.

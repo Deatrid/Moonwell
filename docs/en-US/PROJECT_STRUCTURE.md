@@ -29,6 +29,7 @@ Moonwell/
 │       ├── icons/
 │       │   └── *.svg
 │       └── illustrations/
+│           ├── moonwell-repository-banner.svg
 │           └── overview-welcome.svg
 ├── docs/
 │   ├── *.md

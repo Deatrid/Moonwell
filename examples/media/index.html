@@ -8,8 +8,8 @@ SPDX-License-Identifier: GPL-3.0-only
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Галерея оригинальных векторных пиктограмм Moonwell.">
-  <title>Moonwell — Пиктограммы</title>
+  <meta name="description" content="Галерея оригинальных пиктограмм и иллюстраций Moonwell.">
+  <title>Moonwell — Оригинальные медиа</title>
   <style>
     :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #34443a; background: #f5f6f1; }
     * { box-sizing: border-box; }
@@ -24,6 +24,7 @@ SPDX-License-Identifier: GPL-3.0-only
     .layer-list span { display: block; margin-top: 4px; color: #5d6c61; font-size: 13px; }
     .illustration-figure { align-items: center; flex-wrap: wrap; }
     .illustration-figure img { flex: 0 1 400px; width: min(100%, 400px); height: auto; border-radius: 8px; background: #edf2e9; }
+    .repository-banner-figure img { flex: 1 1 100%; width: 100%; max-width: 900px; height: auto; border-radius: 8px; }
     .icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     figure { display: flex; align-items: center; gap: 13px; min-width: 0; margin: 0; padding: 14px; border: 1px solid #e1e6dc; border-radius: 10px; background: #fffefa; }
     figure > span { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border-radius: 8px; background: #eef2e9; color: #405d49; }
@@ -41,7 +42,7 @@ SPDX-License-Identifier: GPL-3.0-only
   <header>
     <p>Moonwell · Original media</p>
     <h1>Оригинальные медиа</h1>
-    <p class="intro">Оригинальные медиа Moonwell: 16 функциональных SVG-пиктограмм и цельная векторная композиция для приветственной области Overview. В интерфейсе она собирается из трёх согласованных SVG-слоёв; здесь показан её полный вид. Пиктограммы наследуют цвет интерфейса, иллюстрация использует собственную сдержанную палитру. Материалы не образуют стабильный публичный API.</p>
+    <p class="intro">Оригинальные медиа Moonwell: 16 функциональных SVG-пиктограмм, цельная векторная композиция для приветственной области Overview и отдельный баннер страницы репозитория. В интерфейсе композиция Overview собирается из трёх согласованных SVG-слоёв; здесь показан её полный вид. Пиктограммы наследуют цвет интерфейса, иллюстрации используют собственную сдержанную палитру. Материалы не образуют стабильный публичный API.</p>
   </header>
   <main>
     <section class="icon-grid" aria-label="Набор пиктограмм">
@@ -109,6 +110,14 @@ SPDX-License-Identifier: GPL-3.0-only
       <span><img src="../../assets/graphics/icons/chevron-right.svg" width="24" height="24" alt=""></span>
       <figcaption><strong>Далее</strong><small>Chevron right</small><code>chevron-right.svg</code></figcaption>
     </figure>
+    </section>
+    <section class="illustration-section" aria-labelledby="repository-banner-title">
+      <h2 id="repository-banner-title">Иллюстрация страницы репозитория</h2>
+      <figure class="illustration-figure repository-banner-figure">
+        <img src="../../assets/graphics/illustrations/moonwell-repository-banner.svg" width="1200" height="400" alt="" aria-hidden="true">
+        <figcaption><strong>Баннер README</strong><small>Repository README banner</small><code>moonwell-repository-banner.svg</code></figcaption>
+      </figure>
+      <p class="intro">Широкая декоративная сцена для верхней части README. Она поддерживает спокойный образ рабочего пространства, не передаёт обязательные данные и не заменяет текстовую информацию.</p>
     </section>
     <section class="illustration-section" aria-labelledby="illustration-title">
       <h2 id="illustration-title">Первая иллюстрация</h2>

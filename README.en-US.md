@@ -9,6 +9,10 @@ SPDX-License-Identifier: GPL-3.0-only
 
 [Русский](README.md) · [English (US)](README.en-US.md)
 
+<p align="center">
+  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="A quiet terrace workspace with an open folio, pencil, ceramic vessel, botanical branch, and distant evening landscape." width="100%">
+</p>
+
 </div>
 
 ---

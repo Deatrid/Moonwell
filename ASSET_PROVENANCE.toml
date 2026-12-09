@@ -305,3 +305,18 @@ purpose = "The ceramic vessel and cut botanical branch in the Overview welcome s
 origin = "created-internally"
 status = "approved"
 notes = "Original Moonwell SVG layer sharing the 400 by 240 coordinate canvas with overview-welcome.svg; the layer is specific to this composition and follows its semantic object and spatial boundaries; no third-party assets, external resources, or embedded raster images; see docs/MEDIA_STYLE.md."
+
+[[assets]]
+id = "moonwell-illustration-repository-banner"
+path = "assets/graphics/illustrations/moonwell-repository-banner.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "Wide decorative visual anchor for the Moonwell repository README; it expresses a calm workspace context without conveying essential information."
+origin = "created-internally"
+status = "approved"
+notes = "Original AI-assisted vector illustration created specifically for the repository presentation; native SVG geometry and gradients, with no embedded raster assets or external dependencies."
