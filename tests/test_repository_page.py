@@ -77,9 +77,9 @@ class RepositoryPageTests(unittest.TestCase):
             "assets/banner/layers/02-celestial.svg",
             "assets/banner/layers/03-wordmark.svg",
             "assets/banner/layers/04-distant-landscape.svg",
-            "assets/banner/layers/05-water-reflection.svg",
-            "assets/banner/layers/06-old-tree.svg",
-            "assets/banner/layers/07-stone-well.svg",
+            "assets/banner/layers/05-woodland.svg",
+            "assets/banner/layers/06-water-reflection.svg",
+            "assets/banner/layers/07-stone-arch.svg",
             "assets/banner/layers/08-foreground.svg",
         ])
         self.assertEqual(len(set(self.manifest["layers"])), len(self.manifest["layers"]))
@@ -121,11 +121,16 @@ class RepositoryPageTests(unittest.TestCase):
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
         identifiers = {item.attrib.get("id") for item in root.iter()}
-        self.assertIn("mw-old-tree", identifiers)
-        self.assertIn("mw-stone-well", identifiers)
+        self.assertIn("mw-woodland", identifiers)
+        self.assertIn("mw-stone-arch", identifiers)
+        self.assertIn("mw-tree-broad", identifiers)
+        self.assertIn("mw-tree-spruce", identifiers)
+        self.assertIn("mw-tree-spreading", identifiers)
+        self.assertIn("mw-tree-columnar", identifiers)
         self.assertIn("mw-celestial", identifiers)
         self.assertIn("mw-wordmark", identifiers)
-        self.assertNotIn("stone-archway", identifiers)
+        self.assertNotIn("mw-old-tree", identifiers)
+        self.assertNotIn("mw-stone-well", identifiers)
         matches = [item for item in self.records if item["path"] == "repository-page/assets/moonwell-repository-banner.svg"]
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["id"], "moonwell-illustration-repository-banner")
@@ -187,7 +192,7 @@ class RepositoryPageTests(unittest.TestCase):
         parser.feed(source)
         expected = "../../repository-page/assets/moonwell-repository-banner.svg"
         self.assertIn(expected, [item.get("src") for item in parser.images])
-        self.assertIn("каменный колодец", source.lower())
+        self.assertIn("каменная арка", source.lower())
 
     def test_maintenance_guides_are_present_in_both_languages(self) -> None:
         ru = (PAGE / "README.md").read_text(encoding="utf-8")

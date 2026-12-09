@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-only
 <div align="center">
 
 <p align="center">
-  <img src="repository-page/assets/moonwell-repository-banner.svg" alt="Moonwell — a moonlit landscape with a mature tree, a stone well, and the moon reflected in still water." width="100%">
+  <img src="repository-page/assets/moonwell-repository-banner.svg" alt="Moonwell — a moonlit landscape with a stone arch, varied simplified trees, and the moon reflected in still water." width="100%">
 </p>
 
 <p align="center">

@@ -316,10 +316,10 @@ creator = "Deatrid (AI-assisted)"
 rights_holder = "Deatrid"
 copyright = ["2026 Deatrid"]
 created_or_obtained = "2026-12-09"
-purpose = "A decorative moonlit landscape for the Moonwell repository README, with the integrated wordmark, crescent moon, mature tree and stone well beside still water."
+purpose = "The assembled moonlit repository banner with the Moonwell wordmark, crescent moon, varied simplified woodland, stone archway, and still water."
 origin = "created-internally"
 status = "approved"
-notes = "Assembled output of eight original semantic SVG source layers under repository-page/assets/banner/layers/. The 1200 by 400 canvas and explicit paint order are defined in repository-page/banner/manifest.toml and reproduced by repository-page/tools/build_banner.py. Original AI-assisted vector artwork; no third-party assets, external resources, embedded raster images, or external fonts."
+notes = "Assembled output of eight original semantic SVG source layers under repository-page/assets/banner/layers/. The 1200 by 400 canvas and fixed paint order are defined in repository-page/banner/manifest.toml and reproduced by repository-page/tools/build_banner.py. No third-party assets, external resources, embedded raster images, or external fonts."
 
 [[assets]]
 id = "moonwell-repository-banner-layer-atmosphere"
@@ -331,10 +331,10 @@ creator = "Deatrid (AI-assisted)"
 rights_holder = "Deatrid"
 copyright = ["2026 Deatrid"]
 created_or_obtained = "2026-12-09"
-purpose = "Shared SVG gradients and the full-bleed night-sky atmosphere."
+purpose = "Shared SVG gradients and the full-bleed moonlit night atmosphere."
 origin = "created-internally"
 status = "approved"
-notes = "Original AI-assisted Moonwell vector source; shared 1200 by 400 canvas; shared definitions are declared here and referenced by later layers; no third-party assets or external resources."
+notes = "Original AI-assisted Moonwell vector source; shared 1200 by 400 canvas; shared definitions are declared in this first layer and referenced by later layers; no third-party assets or external resources."
 
 [[assets]]
 id = "moonwell-repository-banner-layer-celestial"
@@ -346,10 +346,10 @@ creator = "Deatrid (AI-assisted)"
 rights_holder = "Deatrid"
 copyright = ["2026 Deatrid"]
 created_or_obtained = "2026-12-09"
-purpose = "Sparse stars and the crescent moon."
+purpose = "The crescent moon, sparse stars, and one restrained shooting-star trail."
 origin = "created-internally"
 status = "approved"
-notes = "Original AI-assisted Moonwell vector source; shared 1200 by 400 canvas; no third-party assets, external resources, or embedded raster images."
+notes = "Original AI-assisted Moonwell celestial artwork; shared 1200 by 400 canvas; no third-party assets, external resources, or embedded raster images."
 
 [[assets]]
 id = "moonwell-repository-banner-layer-wordmark"
@@ -376,14 +376,14 @@ creator = "Deatrid (AI-assisted)"
 rights_holder = "Deatrid"
 copyright = ["2026 Deatrid"]
 created_or_obtained = "2026-12-09"
-purpose = "Distant ridges, layered hills and a restrained far-forest silhouette."
+purpose = "Distant ridges, layered terrain, and far-forest silhouettes."
 origin = "created-internally"
 status = "approved"
 notes = "Original AI-assisted Moonwell landscape source; shared 1200 by 400 canvas; no third-party assets, external resources, or embedded raster images."
 
 [[assets]]
-id = "moonwell-repository-banner-layer-old-tree"
-path = "repository-page/assets/banner/layers/06-old-tree.svg"
+id = "moonwell-repository-banner-layer-woodland"
+path = "repository-page/assets/banner/layers/05-woodland.svg"
 kind = "original"
 media_type = "vector-image"
 category = "illustration"
@@ -391,29 +391,14 @@ creator = "Deatrid (AI-assisted)"
 rights_holder = "Deatrid"
 copyright = ["2026 Deatrid"]
 created_or_obtained = "2026-12-09"
-purpose = "A mature old tree with an organic canopy, branching structure, trunk and grounded roots."
+purpose = "A grove of four distinct but consistently simplified tree silhouettes."
 origin = "created-internally"
 status = "approved"
-notes = "Original AI-assisted Moonwell tree source; branch structure, canopy and root contacts are drawn for this composition; no third-party assets or external resources."
-
-[[assets]]
-id = "moonwell-repository-banner-layer-stone-well"
-path = "repository-page/assets/banner/layers/07-stone-well.svg"
-kind = "original"
-media_type = "vector-image"
-category = "illustration"
-creator = "Deatrid (AI-assisted)"
-rights_holder = "Deatrid"
-copyright = ["2026 Deatrid"]
-created_or_obtained = "2026-12-09"
-purpose = "A carefully proportioned stone well with an elliptical opening, masonry courses and a grounded base."
-origin = "created-internally"
-status = "approved"
-notes = "Original AI-assisted Moonwell well source; elliptical masonry rim, tapered body and base are drawn for this composition; no third-party assets or external resources."
+notes = "Original AI-assisted Moonwell vector source; tree variation is drawn through crown shape, height, branching, and mass rather than fine detail; shared 1200 by 400 canvas; no third-party assets or external resources."
 
 [[assets]]
 id = "moonwell-repository-banner-layer-water-reflection"
-path = "repository-page/assets/banner/layers/05-water-reflection.svg"
+path = "repository-page/assets/banner/layers/06-water-reflection.svg"
 kind = "original"
 media_type = "vector-image"
 category = "illustration"
@@ -421,10 +406,25 @@ creator = "Deatrid (AI-assisted)"
 rights_holder = "Deatrid"
 copyright = ["2026 Deatrid"]
 created_or_obtained = "2026-12-09"
-purpose = "Still water with a restrained moon reflection and coherent horizontal ripples."
+purpose = "Still water, a subdued moon reflection, and horizontal ripples."
 origin = "created-internally"
 status = "approved"
-notes = "Original AI-assisted Moonwell water and reflection source; local gradients only; no third-party assets or external resources."
+notes = "Original AI-assisted Moonwell water and reflection source; uses shared local gradients only; no third-party assets or external resources."
+
+[[assets]]
+id = "moonwell-repository-banner-layer-stone-arch"
+path = "repository-page/assets/banner/layers/07-stone-arch.svg"
+kind = "original"
+media_type = "vector-image"
+category = "illustration"
+creator = "Deatrid (AI-assisted)"
+rights_holder = "Deatrid"
+copyright = ["2026 Deatrid"]
+created_or_obtained = "2026-12-09"
+purpose = "The stone archway, its open passage, voussoirs, piers, and foundations."
+origin = "created-internally"
+status = "approved"
+notes = "Original AI-assisted Moonwell architectural vector source; the arch ring, opening, masonry joints, piers, and foundation contacts are drawn specifically for this composition; no third-party assets or external resources."
 
 [[assets]]
 id = "moonwell-repository-banner-layer-foreground"
@@ -436,7 +436,7 @@ creator = "Deatrid (AI-assisted)"
 rights_holder = "Deatrid"
 copyright = ["2026 Deatrid"]
 created_or_obtained = "2026-12-09"
-purpose = "Near bank, contact-shadowed stones and sparse shoreline vegetation."
+purpose = "Near banks, contact stones, and sparse shoreline vegetation."
 origin = "created-internally"
 status = "approved"
-notes = "Original AI-assisted Moonwell foreground source; bank, stone contacts and sparse vegetation are drawn for this composition; no third-party assets or external resources."
+notes = "Original AI-assisted Moonwell foreground source; bank contours and contact details are drawn for the composition; no third-party assets or external resources."

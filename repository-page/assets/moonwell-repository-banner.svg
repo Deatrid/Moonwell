@@ -4,7 +4,7 @@ SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
   <title id="title">Moonwell</title>
-  <desc id="desc">An original moonlit landscape with the Moonwell wordmark, a crescent moon, a mature tree and a carefully constructed stone well beside still water.</desc>
+  <desc id="desc">An original moonlit landscape with the Moonwell wordmark, a crescent moon reflected in still water, a varied grove of simplified trees and a stone archway.</desc>
 <defs>
   <linearGradient id="mw-night-sky" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#101a2b"/>
@@ -99,6 +99,33 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M1150 304V281L1164 261L1178 281V266L1190 248L1200 266V304Z"/>
   </g>
 </g>
+<g id="mw-woodland">
+  <g id="mw-tree-broad">
+    <path d="M422 309C426 280 427 251 420 229C414 211 401 196 385 184C405 190 423 203 433 219C438 198 436 178 427 160C446 174 455 198 454 220C472 199 493 188 514 187C494 201 480 219 472 241C481 262 482 286 477 309Z" fill="url(#mw-tree-bark)"/>
+    <path d="M370 204C358 182 377 160 401 160C413 139 448 137 465 156C487 141 518 153 520 178C545 185 552 207 535 225C525 245 499 250 480 235C459 255 429 246 419 230C395 239 373 224 370 204Z" fill="url(#mw-leaf-shade)"/>
+    <path d="M386 190C397 172 416 169 431 179C446 164 468 172 472 191C490 184 507 197 502 214C489 231 468 225 456 215C441 232 418 224 414 209C400 215 388 205 386 190Z" fill="#71816a" opacity=".42"/>
+    <path d="M390 220C401 207 417 207 427 216C439 205 456 210 460 225C452 240 432 244 419 235C407 243 392 235 390 220Z" fill="#2f4d43" opacity=".72"/>
+  </g>
+  <g id="mw-tree-spruce">
+    <path d="M558 309L558 230L553 230L568 198L562 198L580 162L598 198L592 198L607 230L601 230L601 309Z" fill="#2b4641"/>
+    <path d="M557 242L534 267L556 261L543 283L560 277L551 299L608 299L596 277L614 283L600 261L622 267L599 242Z" fill="#415f4f"/>
+    <path d="M568 213L550 236L567 231L559 249L580 242L600 249L591 231L607 236L587 213Z" fill="#5a735e" opacity=".62"/>
+  </g>
+  <g id="mw-tree-spreading">
+    <path d="M1030 309C1033 287 1039 270 1049 254L1032 240L1053 252L1061 230L1069 254L1091 244L1077 264C1087 282 1089 296 1086 309Z" fill="url(#mw-tree-bark)"/>
+    <path d="M1007 225C1007 205 1026 196 1042 203C1055 183 1081 189 1090 206C1111 202 1124 220 1115 236C1103 252 1081 245 1069 235C1052 252 1029 244 1023 234C1013 238 1007 234 1007 225Z" fill="#496650"/>
+    <path d="M1022 215C1034 203 1048 207 1057 216C1068 204 1086 209 1090 226C1077 238 1062 230 1055 224C1043 235 1028 228 1022 215Z" fill="#73816b" opacity=".36"/>
+  </g>
+  <g id="mw-tree-columnar">
+    <path d="M1141 309C1142 283 1147 258 1157 238L1145 220L1163 234L1169 210L1176 237L1194 225L1181 248C1188 268 1190 290 1187 309Z" fill="#2d4840"/>
+    <path d="M1130 231L1119 249L1139 242L1132 261L1150 254L1144 276L1188 276L1179 254L1196 261L1182 242L1200 249L1176 230L1167 187Z" fill="#506a55"/>
+    <path d="M1147 214L1138 231L1153 226L1147 243L1168 237L1182 243L1174 226L1188 231L1170 214L1167 196Z" fill="#74826a" opacity=".36"/>
+  </g>
+  <g id="mw-shore-shrubs" fill="#314d43" opacity=".92">
+    <path d="M330 309C335 295 347 291 358 300C368 289 382 297 383 309Z"/>
+    <path d="M954 309C961 296 974 295 982 304C991 297 1003 300 1007 309Z"/>
+  </g>
+</g>
 <g id="mw-water-reflection">
   <path d="M0 309C145 296 265 306 390 301S645 292 770 304S1000 295 1200 304V400H0Z" fill="url(#mw-water-surface)"/>
   <path d="M0 309C145 296 265 306 390 301S645 292 770 304S1000 295 1200 304" fill="none" stroke="#a7b5a5" stroke-width="1.1" opacity=".3"/>
@@ -114,44 +141,25 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M112 329q36 2 72 0m62 12q26 2 52 0m468-2q18 2 36 0m195 13q27 2 54 0"/>
   </g>
 </g>
-<g id="mw-old-tree">
-  <path d="M1034 334C1024 300 1027 272 1035 243C1040 217 1030 190 1010 164C994 143 974 128 951 113
-    C979 120 1004 135 1027 157C1022 127 1007 99 986 75C1017 94 1043 125 1051 158
-    C1064 125 1087 101 1114 86C1090 111 1075 141 1070 172C1091 154 1118 142 1145 140
-    C1115 154 1092 174 1075 197C1088 231 1091 278 1080 334Z" fill="url(#mw-tree-bark)"/>
-  <path d="M1042 325C1044 277 1052 235 1050 198M1050 214C1028 188 1001 165 979 151M1051 181C1068 155 1090 133 1110 119M1047 254C1028 237 1008 222 990 212"
-    fill="none" stroke="#a0a38a" stroke-width="4" stroke-linecap="round" opacity=".34"/>
-  <g fill="url(#mw-leaf-shade)">
-    <path d="M915 123C900 91 924 62 962 61C978 28 1023 28 1041 54C1074 33 1112 50 1115 81C1150 91 1160 126 1136 148C1141 179 1106 198 1078 182C1052 205 1018 192 1008 171C975 185 942 165 946 143C925 146 913 138 915 123Z"/>
-    <path d="M978 85C986 54 1020 47 1042 69C1064 48 1093 59 1098 84C1127 86 1137 111 1121 130C1099 151 1065 139 1050 124C1027 146 992 133 991 111C975 108 970 96 978 85Z" fill="#60745e" opacity=".62"/>
-    <path d="M936 133C944 107 971 103 989 121C1008 105 1034 116 1034 139C1027 162 1000 169 982 154C963 170 936 157 936 133Z" fill="#405c4e"/>
-    <path d="M1072 145C1082 119 1110 115 1128 134C1149 131 1161 151 1150 170C1135 190 1105 185 1093 169C1079 177 1067 162 1072 145Z" fill="#40594a"/>
+<g id="mw-stone-arch">
+  <path d="M657 354V272C657 202 734 152 860 152C986 152 1063 202 1063 272V354H982V272C982 232 927 198 860 198C793 198 738 232 738 272V354Z" fill="url(#mw-stone-face)" fill-rule="evenodd" stroke="#273f41" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M668 275C668 213 745 164 860 164C975 164 1052 213 1052 275" fill="none" stroke="#c2c4ad" stroke-width="2" opacity=".30"/>
+  <path d="M738 272C738 232 793 198 860 198C927 198 982 232 982 272" fill="none" stroke="#1d3437" stroke-width="5" opacity=".62"/>
+  <path d="M680 215L752 239M750 171L788 211M860 152L860 198M970 171L932 211M1040 215L968 239" fill="none" stroke="#344e4c" stroke-width="2" opacity=".72" stroke-linecap="round"/>
+  <path d="M845 153L875 153L881 188L860 201L839 188Z" fill="url(#mw-stone-front)" stroke="#435a55" stroke-width="1.2"/>
+  <path d="M668 282L685 288V351H668Z" fill="url(#mw-tree-bark)" opacity=".62"/>
+  <path d="M1052 282L1035 288V351H1052Z" fill="url(#mw-tree-bark)" opacity=".68"/>
+  <g fill="none" stroke="#314a49" stroke-width="1.25" opacity=".62">
+    <path d="M659 305H736M659 330H736M984 305H1061M984 330H1061"/>
+    <path d="M690 306V329M716 330V353M1005 305V329M1030 330V353"/>
+    <path d="M680 215L696 223M750 171L764 181M970 171L956 181M1040 215L1024 223"/>
   </g>
-  <g fill="none" stroke="#a4ae91" stroke-linecap="round" opacity=".28">
-    <path d="M955 105q14-15 30-13m38-28q13-8 26 0m38 40q12-8 24-2m-129 40q13-9 25-3m54 4q11-8 20-3" stroke-width="1.4"/>
+  <g fill="none" stroke="#c4c6b1" stroke-width="1" opacity=".28">
+    <path d="M665 289H731M989 289H1055M670 313H732M988 313H1050"/>
   </g>
-  <path d="M1028 334Q1005 339 987 352M1078 333Q1096 340 1113 353" fill="none" stroke="#293e36" stroke-width="8" stroke-linecap="round"/>
-</g>
-<g id="mw-stone-well">
-  <ellipse cx="760" cy="343" rx="93" ry="9" fill="#101f28" opacity=".38"/>
-  <path d="M684 264C687 291 691 322 701 337C735 350 786 350 819 337C829 321 833 291 836 264Z" fill="url(#mw-stone-face)" stroke="#263f42" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M695 282Q760 298 825 282M698 304Q760 319 822 304M702 326Q760 340 818 326" fill="none" stroke="#344d4e" stroke-width="1.3" opacity=".8"/>
-  <g fill="none" stroke="#344d4e" stroke-width="1.1" opacity=".76">
-    <path d="M725 278L723 296M759 285V302M793 279L795 297M710 304L708 323M744 311L743 331M778 312L780 332M808 305L810 323"/>
-  </g>
-  <path d="M682 263C682 250 717 240 760 240C803 240 838 250 838 263C838 276 803 286 760 286C717 286 682 276 682 263Z" fill="#697a70" stroke="#263e40" stroke-width="1.8"/>
-  <path d="M694 262C694 253 723 246 760 246C797 246 826 253 826 262C826 271 797 278 760 278C723 278 694 271 694 262Z" fill="#152b34" stroke="#b2b49c" stroke-width="1.1" opacity=".98"/>
-  <path d="M696 263C700 252 727 246 760 246C793 246 820 252 824 263" fill="none" stroke="#d0d0b7" stroke-width="2" opacity=".58"/>
-  <path d="M689 265C695 275 724 282 760 282C796 282 825 275 831 265" fill="none" stroke="#344d4c" stroke-width="2" opacity=".9"/>
-  <path d="M699 337Q760 349 821 337L829 347Q760 363 691 347Z" fill="url(#mw-stone-front)" stroke="#293f40" stroke-width="1.2"/>
-  <path d="M704 342Q760 353 816 342" fill="none" stroke="#c3c2a8" stroke-width="1" opacity=".34"/>
-  <g fill="#a6ad98" opacity=".46">
-    <path d="M705 273l5-2 4 2-3 2Z"/>
-    <path d="M746 281l5-2 4 2-3 2Z"/>
-    <path d="M787 279l5-2 4 2-3 2Z"/>
-    <path d="M813 270l4-2 4 2-3 2Z"/>
-  </g>
-  <path d="M738 258q20-5 42 0" fill="none" stroke="#e4e4cd" stroke-width="1" opacity=".22"/>
+  <path d="M644 348L739 348L746 362L636 362Z" fill="url(#mw-stone-front)" stroke="#273f41" stroke-width="1.5"/>
+  <path d="M981 348L1076 348L1084 362L973 362Z" fill="url(#mw-stone-front)" stroke="#273f41" stroke-width="1.5"/>
+  <path d="M650 352L733 352M987 352L1070 352" fill="none" stroke="#d0cdb3" stroke-width="1" opacity=".30"/>
 </g>
 <g id="mw-foreground">
   <path d="M0 349C130 331 241 344 352 337S566 334 655 347S822 354 922 340S1080 328 1200 342V400H0Z" fill="url(#mw-bank)"/>

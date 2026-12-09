@@ -40,11 +40,11 @@ The banner is one composition on a shared `1200 × 400` canvas, not a set of unr
 | `assets/banner/layers/01-atmosphere.svg` | Atmosphere, shared gradients, night sky and light haze. |
 | `assets/banner/layers/02-celestial.svg` | Sparse stars, one shooting star and the crescent moon. |
 | `assets/banner/layers/03-wordmark.svg` | The single Moonwell wordmark. |
-| `assets/banner/layers/04-distant-landscape.svg` | Distant ridges, forest silhouette and middle hills. |
-| `assets/banner/layers/05-water-reflection.svg` | Still water and moonlight reflected in quiet horizontal ripples. |
-| `assets/banner/layers/06-old-tree.svg` | Mature tree with a coherent canopy, branches, trunk and grounded roots. |
-| `assets/banner/layers/07-stone-well.svg` | Stone well with an elliptical opening, masonry courses and a stable base. |
-| `assets/banner/layers/08-foreground.svg` | Near bank, contact-shadowed stones and shoreline vegetation. |
+| `assets/banner/layers/04-distant-landscape.svg` | Distant ridges and terrain that establish landscape depth. |
+| `assets/banner/layers/05-woodland.svg` | A grove of simplified trees with varied crown silhouettes and heights. |
+| `assets/banner/layers/06-water-reflection.svg` | Still water and a restrained moon reflection in horizontal ripples. |
+| `assets/banner/layers/07-stone-arch.svg` | Stone archway with a readable opening, voussoirs, piers, and foundations. |
+| `assets/banner/layers/08-foreground.svg` | Near bank, contact stones, and sparse shoreline vegetation. |
 
 Shared gradients and definitions belong to the first layer. Later layers reference them by ID; SVG IDs must be unique across the assembled composition. Do not add external fonts, images, links, scripts, or network dependencies.
 

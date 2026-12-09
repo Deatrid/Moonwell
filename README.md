@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-only
 <div align="center">
 
 <p align="center">
-  <img src="repository-page/assets/moonwell-repository-banner.svg" alt="Moonwell — лунный вечерний пейзаж со старым деревом, каменным колодцем и отражением луны в воде." width="100%">
+  <img src="repository-page/assets/moonwell-repository-banner.svg" alt="Moonwell — лунный вечерний пейзаж с каменной аркой, разнообразными упрощёнными деревьями и отражением луны в воде." width="100%">
 </p>
 
 <p align="center">

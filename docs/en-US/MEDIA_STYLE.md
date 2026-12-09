@@ -152,13 +152,28 @@ The SVG contains no text, scripts, animation, filters, masks, embedded raster im
 
 ## 9. Repository page banner
 
-The README banner is a documentation illustration for the repository page; it is not part of the interface prototype and does not change the visual contract of the Overview illustration. The 1200 × 400 composition depicts a moonlit evening: the Moonwell wordmark occupies open sky, a crescent moon and sparse stars establish the lighting, and a mature tree and stone well form the principal object group beside still water. The well is constructed as a material object with an elliptical opening, visible inner surface, stone-rim thickness, masonry courses on its side wall, and a supporting base. The tree has a readable canopy, branch, trunk, and root structure. Their scale, ground contact, occlusion, and light direction must read as parts of one coherent scene. The moon reflection is confined to the water and follows its horizontal perspective.
+The README banner is a standalone documentation illustration, not part of the interface prototype. Its 1200 × 400 canvas depicts a moonlit landscape: the Moonwell wordmark remains in open sky, the crescent moon sits on the composition's central axis, and its reflection continues across still water. A stone archway is the principal architectural anchor. Its opening, ring thickness, voussoirs, intrados, piers, and foundations must form a convincing structure and preserve coherent perspective. The arch frames the water and distant view rather than reading as an isolated decorative symbol.
 
-Moonwell remains the banner's only text element. It is placed in open sky, is not obscured by the tree or architecture, and remains legible when the image is reduced. The scene uses restrained nocturnal blue-green, stone, and natural hues; textures, decorative symbols, and small details are not added without an object or compositional purpose. The background fills the canvas deliberately, while distant terrain and the foreground bank have clear directions and do not end in accidental cutoffs.
+The landscape is completed by a grove of trees with distinct but consistently simplified silhouettes: a broad deciduous crown, a slender spruce, a low spreading tree, and a narrower columnar form. Variety comes from height, proportion, crown shape, and branching—not from fine rendering. No tree becomes a separately detailed hero object; leaves are not drawn individually, and crowns must not collapse into identical round clouds. Trees have readable ground contact and a scale compatible with the arch.
 
-The source is divided into eight semantic SVG modules under repository-page/assets/banner/layers/: atmosphere and shared definitions; celestial objects; wordmark; distant terrain; water and reflection; mature tree; stone well; and near bank. All modules share one canvas and coordinate system; the paint order is defined in repository-page/banner/manifest.toml. Shared gradients are declared only in the first module. The modules are not intended to render independently as separate illustrations. The repository-page/tools/build_banner.py script assembles them into repository-page/assets/moonwell-repository-banner.svg, referenced directly by the root README files.
+The composition uses deliberate spatial planes and soft moonlit lighting. Restrained natural and stone colors, a light atmospheric haze, sparse celestial accents, and horizontal water ripples create expression without noisy textures or ornamental clutter. Terrain and shoreline contours end naturally; objects do not touch accidentally or stop at the canvas edge without a compositional reason. Moonwell is the only text element and remains clear of the trees and architecture.
 
-All nine files are registered in ASSET_PROVENANCE.toml and carry SPDX notices 2026 Deatrid and GPL-3.0-only; they are recorded as original created-internally materials by Deatrid (AI-assisted), with Deatrid as rights holder. The composition uses no third-party images, embedded raster assets, external fonts, network resources, or borrowed game assets. The banner remains a decorative visual anchor and does not replace the textual project name or documentation content. Manual visual assessment remains separate from automated XML, module, registry, and reproducible-build checks.
+The source consists of eight coordinated SVG modules sharing one canvas and coordinate system:
+
+| Module | Purpose |
+| --- | --- |
+| `01-atmosphere.svg` | Night sky, soft haze, and shared gradients. |
+| `02-celestial.svg` | Crescent moon, sparse stars, and one restrained shooting-star trail. |
+| `03-wordmark.svg` | The single Moonwell wordmark. |
+| `04-distant-landscape.svg` | Distant ridges and terrain layers. |
+| `05-woodland.svg` | A varied group of simplified trees. |
+| `06-water-reflection.svg` | Water surface, moon reflection, and horizontal ripples. |
+| `07-stone-arch.svg` | Stone arch, opening, voussoirs, and piers. |
+| `08-foreground.svg` | Shoreline, contact stones, and sparse foreground vegetation. |
+
+The paint order is defined in `repository-page/banner/manifest.toml`; shared definitions are declared only in the first module. Layers are intended for joint assembly, not independent display. The builder `repository-page/tools/build_banner.py` creates `repository-page/assets/moonwell-repository-banner.svg`, referenced by the root README files. Each of the eight source modules and the assembled SVG has its own SPDX header and provenance entry in `ASSET_PROVENANCE.toml`: `creator = "Deatrid (AI-assisted)"`, `rights_holder = "Deatrid"`, `copyright = ["2026 Deatrid"]`, `origin = "created-internally"`, and `status = "approved"`. They are distributed under the project's `GPL-3.0-only` license. No third-party images, game assets, external fonts, or network dependencies are used.
+
+Automated checks confirm SVG structure, unique identifiers, local references, layer order, provenance, and reproducible export. They do not assess artistic quality; visual acceptance of the complete composition remains a separate manual review.
 
 ## 10. Deferred categories
 

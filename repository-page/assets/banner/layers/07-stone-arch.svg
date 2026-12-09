@@ -1,0 +1,26 @@
+<!--
+SPDX-FileCopyrightText: 2026 Deatrid
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+<g id="mw-stone-arch">
+  <path d="M657 354V272C657 202 734 152 860 152C986 152 1063 202 1063 272V354H982V272C982 232 927 198 860 198C793 198 738 232 738 272V354Z" fill="url(#mw-stone-face)" fill-rule="evenodd" stroke="#273f41" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M668 275C668 213 745 164 860 164C975 164 1052 213 1052 275" fill="none" stroke="#c2c4ad" stroke-width="2" opacity=".30"/>
+  <path d="M738 272C738 232 793 198 860 198C927 198 982 232 982 272" fill="none" stroke="#1d3437" stroke-width="5" opacity=".62"/>
+  <path d="M680 215L752 239M750 171L788 211M860 152L860 198M970 171L932 211M1040 215L968 239" fill="none" stroke="#344e4c" stroke-width="2" opacity=".72" stroke-linecap="round"/>
+  <path d="M845 153L875 153L881 188L860 201L839 188Z" fill="url(#mw-stone-front)" stroke="#435a55" stroke-width="1.2"/>
+  <path d="M668 282L685 288V351H668Z" fill="url(#mw-tree-bark)" opacity=".62"/>
+  <path d="M1052 282L1035 288V351H1052Z" fill="url(#mw-tree-bark)" opacity=".68"/>
+  <g fill="none" stroke="#314a49" stroke-width="1.25" opacity=".62">
+    <path d="M659 305H736M659 330H736M984 305H1061M984 330H1061"/>
+    <path d="M690 306V329M716 330V353M1005 305V329M1030 330V353"/>
+    <path d="M680 215L696 223M750 171L764 181M970 171L956 181M1040 215L1024 223"/>
+  </g>
+  <g fill="none" stroke="#c4c6b1" stroke-width="1" opacity=".28">
+    <path d="M665 289H731M989 289H1055M670 313H732M988 313H1050"/>
+  </g>
+  <path d="M644 348L739 348L746 362L636 362Z" fill="url(#mw-stone-front)" stroke="#273f41" stroke-width="1.5"/>
+  <path d="M981 348L1076 348L1084 362L973 362Z" fill="url(#mw-stone-front)" stroke="#273f41" stroke-width="1.5"/>
+  <path d="M650 352L733 352M987 352L1070 352" fill="none" stroke="#d0cdb3" stroke-width="1" opacity=".30"/>
+</g>
+</svg>
