@@ -267,7 +267,7 @@ function buildActivityItem(entry) {
   image.alt = "";
   icon.append(image);
   const content = el("div");
-  const title = entry.titleKey ? strings()[entry.titleKey] : entry.title;
+  const title = entry.titleKey ? strings()[entry.titleKey] : (typeof entry.title === "string" ? entry.title : entry.title[locale]);
   const time = entry.timestamp ? new Date(entry.timestamp) : new Date(Date.now() - entry.minutesAgo * 60000);
   const timeNode = el("time", "", formatActivityTime(time));
   timeNode.dateTime = localDateTime(time);
@@ -382,10 +382,10 @@ taskList.addEventListener("change", (event) => {
   if (!task) return;
   task.done = checkbox.checked;
   if (task.done) {
-    recordActivity("eventCompleted", task.title[locale], "check", "sage");
+    recordActivity("eventCompleted", task.title, "check", "sage");
     announce(strings().completeAnnouncement.replace("{task}", task.title[locale]));
   } else {
-    recordActivity("eventRestored", task.title[locale], "tasks", "blue");
+    recordActivity("eventRestored", task.title, "tasks", "blue");
     announce(strings().restoreAnnouncement.replace("{task}", task.title[locale]));
   }
   updateCounters();
@@ -413,7 +413,7 @@ taskForm.addEventListener("submit", (event) => {
   taskInput.setCustomValidity("");
   taskFilter = "all";
   renderAll();
-  recordActivity("eventCreated", title, "add", "sand");
+  recordActivity("eventCreated", { ru: title, en: title }, "add", "sand");
   announce(strings().addAnnouncement.replace("{task}", title));
   taskInput.focus();
 });
@@ -465,7 +465,7 @@ noteForm.addEventListener("submit", (event) => {
   renderNotesList();
   noteCategory.textContent = strings()[note.category];
   noteSaveStatus.textContent = strings().noteSavedNow;
-  recordActivity("eventNoteSaved", title, "library", "blue");
+  recordActivity("eventNoteSaved", note.title, "library", "blue");
   announce(strings().noteAnnouncement.replace("{task}", title));
 });
 localeToggle.addEventListener("click", () => {
