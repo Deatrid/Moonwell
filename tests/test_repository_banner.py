@@ -69,6 +69,7 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertIn("middle-hills", by_id)
         self.assertIn("ancient-forest", by_id)
         self.assertIn("spring-water", by_id)
+        self.assertIn("far-bank", by_id)
         self.assertIn("stone-archway", by_id)
         self.assertIn("moonwell-reflection", by_id)
         self.assertIn("foreground-rocks", by_id)
