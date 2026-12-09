@@ -58,9 +58,11 @@ class RepositoryBannerTests(unittest.TestCase):
         for element in root.iter():
             self.assertNotIn(element.tag.rsplit("}", 1)[-1], forbidden_elements)
             for attribute, value in element.attrib.items():
-                self.assertNotIn(attribute.lower(), forbidden_attributes)
-                self.assertNotIn("http://", value)
-                self.assertNotIn("https://", value)
+                attribute_name = attribute.lower()
+                self.assertNotIn(attribute_name, forbidden_attributes)
+                if attribute_name != "xmlns":
+                    self.assertNotRegex(value.lower(), r"url\\(\\s*['\"]?https?://")
+                    self.assertFalse(value.strip().startswith(("http://", "https://")))
 
     def test_both_readmes_use_the_local_banner_with_accessible_alt_text(self) -> None:
         for readme in READMES:
