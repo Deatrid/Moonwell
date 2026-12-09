@@ -53,12 +53,19 @@ class RepositoryBannerTests(unittest.TestCase):
         self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 400")
         wordmarks = [
             element for element in root.iter()
-            if element.tag == f"{SVG_NAMESPACE}text" and element.text == "Moonwell"
+            if element.attrib.get("id") == "wordmark"
         ]
         self.assertEqual(len(wordmarks), 1)
-        self.assertEqual(wordmarks[0].attrib.get("x"), "600")
-        self.assertEqual(wordmarks[0].attrib.get("text-anchor"), "middle")
-        self.assertEqual(wordmarks[0].attrib.get("fill"), "#344b3d")
+        self.assertEqual(len(list(wordmarks[0])), 8)
+        self.assertTrue(all(
+            element.tag == f"{SVG_NAMESPACE}path"
+            and element.attrib.get("fill") == "#344b3d"
+            for element in wordmarks[0]
+        ))
+        self.assertFalse(any(
+            element.tag == f"{SVG_NAMESPACE}text"
+            for element in root.iter()
+        ))
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
         forbidden_attributes = {"href", "filter", "mask", "clip-path"}
