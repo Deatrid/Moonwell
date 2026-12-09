@@ -5,12 +5,12 @@ SPDX-License-Identifier: GPL-3.0-only
 
 <div align="center">
 
-# Moonwell
-
-[Русский](README.md) · [English (US)](README.en-US.md)
+<p align="center">
+  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Moonwell — спокойная рабочая сцена на каменной террасе: раскрытый фолиант, карандаш и керамический сосуд с ботанической ветвью на фоне вечернего пейзажа." width="100%">
+</p>
 
 <p align="center">
-  <img src="assets/graphics/illustrations/moonwell-repository-banner.svg" alt="Спокойная рабочая сцена на каменной террасе: раскрытый фолиант, карандаш, керамический сосуд с ботанической ветвью и вечерний пейзаж." width="100%">
+  [Русский](README.md) · [English (US)](README.en-US.md)
 </p>
 
 </div>
