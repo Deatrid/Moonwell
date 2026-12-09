@@ -1,0 +1,135 @@
+# SPDX-FileCopyrightText: 2026 Deatrid
+# SPDX-License-Identifier: GPL-3.0-only
+"""Regression tests for the modular GitHub repository-page banner."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import tomllib
+import unittest
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGE = ROOT / "repository-page"
+MANIFEST = PAGE / "banner" / "manifest.toml"
+BUILDER = PAGE / "tools" / "build_banner.py"
+OUTPUT = PAGE / "assets" / "moonwell-repository-banner.svg"
+REGISTRY = ROOT / "ASSET_PROVENANCE.toml"
+READMES = (ROOT / "README.md", ROOT / "README.en-US.md")
+GALLERY = ROOT / "examples" / "media" / "index.html"
+SVG_NAMESPACE = "{http://www.w3.org/2000/svg}"
+
+
+class ImageSourceParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.images: list[dict[str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "img":
+            self.images.append(dict(attrs))
+
+
+class RepositoryPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.manifest = tomllib.loads(MANIFEST.read_text(encoding="utf-8"))
+        cls.records = tomllib.loads(REGISTRY.read_text(encoding="utf-8"))["assets"]
+
+    def test_banner_build_is_reproducible_and_current(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(BUILDER), "--check"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_manifest_lists_existing_layers_in_paint_order(self) -> None:
+        self.assertEqual(self.manifest["width"], 1200)
+        self.assertEqual(self.manifest["height"], 400)
+        self.assertEqual(self.manifest["view_box"], "0 0 1200 400")
+        self.assertEqual(len(self.manifest["layers"]), 8)
+        self.assertEqual(len(set(self.manifest["layers"])), len(self.manifest["layers"]))
+        self.assertEqual(self.manifest["output"], "repository-page/assets/moonwell-repository-banner.svg")
+        for relative in self.manifest["layers"]:
+            path = PAGE / "banner" / relative
+            with self.subTest(layer=relative):
+                self.assertTrue(path.is_file())
+                source = path.read_text(encoding="utf-8")
+                self.assertTrue(source.startswith("<!--"))
+                self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
+                self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
+
+    def test_layer_ids_are_unique_and_have_no_external_content(self) -> None:
+        seen: set[str] = {"title", "desc"}
+        forbidden = {"script", "foreignObject", "image", "use", "animate", "animateMotion", "animateTransform"}
+        for relative in self.manifest["layers"]:
+            path = PAGE / "banner" / relative
+            root = ET.fromstring(path.read_text(encoding="utf-8"))
+            self.assertEqual(root.tag, f"{SVG_NAMESPACE}svg")
+            self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 400")
+            for element in root.iter():
+                self.assertNotIn(element.tag.rsplit("}", 1)[-1], forbidden)
+                identifier = element.attrib.get("id")
+                if identifier:
+                    self.assertNotIn(identifier, seen, f"Duplicate SVG id: {identifier}")
+                    seen.add(identifier)
+                for name, value in element.attrib.items():
+                    self.assertNotIn(name.rsplit("}", 1)[-1].lower(), {"href"})
+                    self.assertNotIn("url(http://", value.lower())
+                    self.assertNotIn("url(https://", value.lower())
+
+    def test_assembled_banner_is_registered_and_uses_the_expected_title(self) -> None:
+        source = OUTPUT.read_text(encoding="utf-8")
+        root = ET.fromstring(source)
+        self.assertEqual(root.find(f"{SVG_NAMESPACE}title").text, "Moonwell")
+        self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 400")
+        self.assertEqual((root.attrib.get("width"), root.attrib.get("height")), ("1200", "400"))
+        self.assertEqual(len([item for item in root.iter() if item.tag == f"{SVG_NAMESPACE}text"]), 1)
+        self.assertIn("stone-archway", {item.attrib.get("id") for item in root.iter()})
+        self.assertIn("stars", {item.attrib.get("id") for item in root.iter()})
+        self.assertNotIn("well", {item.attrib.get("id") for item in root.iter()})
+        matches = [item for item in self.records if item["path"] == "repository-page/assets/moonwell-repository-banner.svg"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["id"], "moonwell-illustration-repository-banner")
+        self.assertEqual(matches[0]["status"], "approved")
+
+    def test_readmes_reference_the_local_assembled_banner(self) -> None:
+        expected = "repository-page/assets/moonwell-repository-banner.svg"
+        for readme in READMES:
+            source = readme.read_text(encoding="utf-8")
+            parser = ImageSourceParser()
+            parser.feed(source)
+            matches = [item for item in parser.images if item.get("src") == expected]
+            self.assertEqual(len(matches), 1, readme.name)
+            self.assertLess(source.index(expected), source.index("[Русский]"))
+            self.assertIn("Moonwell", matches[0].get("alt") or "")
+
+    def test_media_gallery_references_the_assembled_banner(self) -> None:
+        source = GALLERY.read_text(encoding="utf-8")
+        parser = ImageSourceParser()
+        parser.feed(source)
+        expected = "../../repository-page/assets/moonwell-repository-banner.svg"
+        self.assertIn(expected, [item.get("src") for item in parser.images])
+        self.assertIn("каменную арку", source.lower())
+
+    def test_maintenance_guides_are_present_in_both_languages(self) -> None:
+        ru = (PAGE / "README.md").read_text(encoding="utf-8")
+        en = (PAGE / "README.en-US.md").read_text(encoding="utf-8")
+        self.assertIn("Модульное построение баннера", ru)
+        self.assertIn("Modular banner construction", en)
+        self.assertEqual(ru.count("layers/0"), 8)
+        self.assertEqual(en.count("layers/0"), 8)
+
+    def test_no_old_flat_banner_path_remains(self) -> None:
+        for readme in READMES:
+            self.assertNotIn("assets/graphics/illustrations/moonwell-repository-banner.svg", readme.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
