@@ -72,6 +72,17 @@ class RepositoryBannerTests(unittest.TestCase):
         ]
         self.assertEqual(len(vessels), 1)
         self.assertEqual(vessels[0].attrib.get("transform"), "translate(-28 0)")
+        leaves = [
+            element for element in root.iter()
+            if element.attrib.get("id") == "vessel-leaves"
+        ]
+        self.assertEqual(len(leaves), 1)
+        self.assertEqual(len(list(leaves[0])), 5)
+        self.assertTrue(all(
+            element.tag == f"{SVG_NAMESPACE}path"
+            and element.attrib.get("d", "").rstrip().endswith("Z")
+            for element in leaves[0]
+        ))
         self.assertIn("SPDX-FileCopyrightText: 2026 Deatrid", source)
         self.assertIn("SPDX-License-Identifier: GPL-3.0-only", source)
         forbidden_attributes = {"href", "filter", "mask", "clip-path"}
@@ -93,7 +104,7 @@ class RepositoryBannerTests(unittest.TestCase):
             parser.feed(readme.read_text(encoding="utf-8"))
             matches = [item for item in parser.images if item.get("src") == ASSET_PATH]
             self.assertEqual(len(matches), 1, readme.name)
-            self.assertTrue(matches[0].get("alt"), readme.name)
+            self.assertIn("Moonwell", matches[0].get("alt") or "", readme.name)
             self.assertTrue(ASSET.is_file())
             source = readme.read_text(encoding="utf-8")
             self.assertLess(source.index(ASSET_PATH), source.index("[Русский]"), readme.name)
