@@ -100,7 +100,7 @@ SPDX-License-Identifier: GPL-3.0-only
     <text x="82" y="176"
       fill="#edf0e2"
       stroke="#1a2c38"
-      stroke-width="3.2"
+      stroke-width="2.5"
       paint-order="stroke fill"
       font-family="Palatino Linotype, Book Antiqua, Georgia, serif"
       font-size="86"
@@ -130,15 +130,23 @@ SPDX-License-Identifier: GPL-3.0-only
   <g id="middle-hills">
     <path d="M0 279Q135 255 270 271T502 261Q623 244 750 261T1000 251Q1112 240 1200 255V345H0Z" fill="url(#middle-ridge)"/>
     <path d="M0 283Q143 260 274 277T507 267Q634 249 754 266T1000 257Q1118 246 1200 260" fill="none" stroke="#a3b1a1" stroke-width="1" opacity=".24"/>
-    <path d="M0 308Q135 290 266 300T500 293Q655 276 792 294T1040 283Q1130 277 1200 287" fill="none" stroke="#172f35" stroke-width="18" opacity=".17"/>
+    <path d="M0 308Q135 290 266 300T500 293Q655 276 792 294T1040 283Q1130 277 1200 287" fill="none" stroke="#172f35" stroke-width="18" opacity=".11"/>
   </g>
 
   <path id="spring-water" d="M0 318Q155 297 308 312T585 304Q732 290 850 304T1088 297Q1155 294 1200 301V400H0Z" fill="url(#water)"/>
   <g id="far-bank">
-    <path d="M638 337Q655 322 697 320L877 320Q918 322 948 338Q918 347 881 344L688 344Q655 343 638 337Z" fill="#314a49" stroke="#1a3339" stroke-width="1.3"/>
-    <path d="M659 333Q690 325 718 326L871 326Q909 328 931 336" fill="none" stroke="#9aa595" stroke-width="1.3" opacity=".4"/>
-    <path d="M675 340q36-5 67 0m101-1q31-5 62 0" fill="none" stroke="#182f35" stroke-width="2" opacity=".35"/>
-    <path d="M649 335l-7-8 11-7 11 7m274 7 9-9 12 6" fill="none" stroke="#70837a" stroke-width="1.1" opacity=".5"/>
+    <!-- The bank runs into the right shoreline so the arch is planted on land, not an isolated platform. -->
+    <path d="M610 337Q641 317 691 319L854 319Q913 321 970 306Q1034 289 1090 294Q1154 297 1200 310V348Q1153 340 1101 348Q1032 359 972 345Q922 337 878 349L690 347Q641 346 610 337Z"
+      fill="#314a49" stroke="#1a3339" stroke-width="1.25" stroke-linejoin="round"/>
+    <path d="M628 333Q664 319 704 322L852 322Q916 324 972 311Q1038 295 1091 300Q1150 303 1198 315"
+      fill="none" stroke="#9aa595" stroke-width="1.3" opacity=".42"/>
+    <path d="M655 340q39-7 78-2m105-2q34-5 64 1m105-19q34-7 63-1"
+      fill="none" stroke="#182f35" stroke-width="2" opacity=".3"/>
+    <path d="M646 336l-7-8 11-7 12 6m279 2 9-8 12 4m128-24 9-8 12 4"
+      fill="none" stroke="#70837a" stroke-width="1.1" opacity=".48"/>
+    <g fill="none" stroke="#879987" stroke-width="1.2" stroke-linecap="round" opacity=".55">
+      <path d="M665 323l-3-7m3 7 4-5M691 322l-2-8m2 8 5-6M925 323l-3-7m3 7 5-5M1138 310l-3-8m3 8 5-6"/>
+    </g>
   </g>
 
   <!-- A weathered stone threshold rises from the far bank; it is architectural scenery, not a well. -->
@@ -208,12 +216,18 @@ SPDX-License-Identifier: GPL-3.0-only
     <path d="M0 354Q132 336 261 349T495 345Q595 338 670 352Q749 367 840 356T1034 341Q1120 330 1200 344" fill="none" stroke="#87988a" stroke-width="1.2" opacity=".32"/>
   </g>
 
-  <g id="foreground-rocks" fill="#526563" stroke="#263e41" stroke-width="1">
-    <path d="M173 364l12-13 15-2 15 11-5 12-28 3Z"/>
-    <path d="M196 359l9-9 12 3 6 9-15 6Z" fill="#738277"/>
-    <path d="M1000 358l10-12 18-3 12 11-4 10-28 3Z"/>
-    <path d="M1020 352l12-10 14 5 4 10-18 6Z" fill="#728177"/>
-    <path d="M585 365l7-10 14-2 12 10-3 8-24 2Z"/>
+  <g id="foreground-rocks">
+    <ellipse cx="199" cy="372" rx="31" ry="4.5" fill="#142c31" opacity=".36"/>
+    <ellipse cx="1025" cy="369" rx="34" ry="4.5" fill="#142c31" opacity=".34"/>
+    <g fill="#526563" stroke="#263e41" stroke-width="1" stroke-linejoin="round">
+      <path d="M173 366l9-10 7-5 15 2 13 10-5 10-25 2Z"/>
+      <path d="M193 363l10-11 12 3 8 9-14 7Z" fill="#738277"/>
+      <path d="M1000 361l9-11 9-7 14 3 11 11-4 9-25 3Z"/>
+      <path d="M1021 356l11-11 13 5 7 9-18 7Z" fill="#728177"/>
+    </g>
+    <g fill="none" stroke="#a1ad9a" stroke-width="1" stroke-linecap="round" opacity=".28">
+      <path d="M183 359l7-5 7 1m807 8 8-8 8 2"/>
+    </g>
   </g>
 
   <g id="shoreline-details" fill="none" stroke="#94a18e" stroke-linecap="round" opacity=".44">
