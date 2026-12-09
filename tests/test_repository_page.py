@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 import tomllib
@@ -21,6 +22,11 @@ REGISTRY = ROOT / "ASSET_PROVENANCE.toml"
 READMES = (ROOT / "README.md", ROOT / "README.en-US.md")
 GALLERY = ROOT / "examples" / "media" / "index.html"
 SVG_NAMESPACE = "{http://www.w3.org/2000/svg}"
+BUILDER_SPEC = importlib.util.spec_from_file_location("moonwell_banner_builder", BUILDER)
+if BUILDER_SPEC is None or BUILDER_SPEC.loader is None:
+    raise RuntimeError("Could not load the banner builder for regression tests.")
+BANNER_BUILDER = importlib.util.module_from_spec(BUILDER_SPEC)
+BUILDER_SPEC.loader.exec_module(BANNER_BUILDER)
 
 
 class ImageSourceParser(HTMLParser):
@@ -31,6 +37,18 @@ class ImageSourceParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "img":
             self.images.append(dict(attrs))
+
+    
+class AnchorTargetParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.hrefs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.hrefs.append(href)
 
 
 class RepositoryPageTests(unittest.TestCase):
@@ -67,7 +85,7 @@ class RepositoryPageTests(unittest.TestCase):
 
     def test_layer_ids_are_unique_and_have_no_external_content(self) -> None:
         seen: set[str] = {"title", "desc"}
-        forbidden = {"script", "foreignObject", "image", "use", "animate", "animateMotion", "animateTransform"}
+        forbidden = {"script", "foreignObject", "image", "use", "animate", "animateMotion", "animateTransform", "style", "link"}
         for relative in self.manifest["layers"]:
             path = PAGE / relative
             root = ET.fromstring(path.read_text(encoding="utf-8"))
@@ -81,8 +99,7 @@ class RepositoryPageTests(unittest.TestCase):
                     seen.add(identifier)
                 for name, value in element.attrib.items():
                     self.assertNotIn(name.rsplit("}", 1)[-1].lower(), {"href"})
-                    self.assertNotIn("url(http://", value.lower())
-                    self.assertNotIn("url(https://", value.lower())
+                    BANNER_BUILDER.validate_local_svg_references(value, relative)
 
     def test_assembled_banner_is_registered_and_uses_the_expected_title(self) -> None:
         source = OUTPUT.read_text(encoding="utf-8")
@@ -107,8 +124,30 @@ class RepositoryPageTests(unittest.TestCase):
             parser.feed(source)
             matches = [item for item in parser.images if item.get("src") == expected]
             self.assertEqual(len(matches), 1, readme.name)
-            self.assertLess(source.index(expected), source.index("[Русский]"))
+            self.assertLess(source.index(expected), source.index('<a href="README.md">'))
             self.assertIn("Moonwell", matches[0].get("alt") or "")
+
+    def test_readmes_use_real_html_language_switch_links(self) -> None:
+        expected = {"README.md", "README.en-US.md"}
+        for readme in READMES:
+            parser = AnchorTargetParser()
+            parser.feed(readme.read_text(encoding="utf-8"))
+            with self.subTest(readme=readme.name):
+                self.assertTrue(expected.issubset(set(parser.hrefs)))
+
+    def test_builder_rejects_external_css_resources(self) -> None:
+        self.assertIn("style", BANNER_BUILDER.FORBIDDEN_ELEMENTS)
+        self.assertIn("link", BANNER_BUILDER.FORBIDDEN_ELEMENTS)
+        BANNER_BUILDER.validate_local_svg_references("fill:url(#night-gradient)", "fixture.svg")
+        for value in (
+            "fill:url(https://example.org/gradient.svg#paint)",
+            "fill:url(//example.org/gradient.svg#paint)",
+            "fill:url(data:image/svg+xml;base64,AAAA)",
+            '@import "https://example.org/fonts.css"',
+        ):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    BANNER_BUILDER.validate_local_svg_references(value, "fixture.svg")
 
     def test_media_gallery_references_the_assembled_banner(self) -> None:
         source = GALLERY.read_text(encoding="utf-8")
@@ -123,6 +162,9 @@ class RepositoryPageTests(unittest.TestCase):
         en = (PAGE / "README.en-US.md").read_text(encoding="utf-8")
         self.assertIn("Модульное построение баннера", ru)
         self.assertIn("Modular banner construction", en)
+        self.assertIn("[English (US)](README.en-US.md)", ru)
+        self.assertIn("[Русский](README.md)", en)
+        self.assertNotIn(" | Atmosphere,", ru)
         self.assertEqual(ru.count("layers/0"), 8)
         self.assertEqual(en.count("layers/0"), 8)
 
