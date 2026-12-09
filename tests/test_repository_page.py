@@ -57,7 +57,7 @@ class RepositoryPageTests(unittest.TestCase):
         self.assertEqual(len(set(self.manifest["layers"])), len(self.manifest["layers"]))
         self.assertEqual(self.manifest["output"], "repository-page/assets/moonwell-repository-banner.svg")
         for relative in self.manifest["layers"]:
-            path = PAGE / "banner" / relative
+            path = PAGE / relative
             with self.subTest(layer=relative):
                 self.assertTrue(path.is_file())
                 source = path.read_text(encoding="utf-8")
