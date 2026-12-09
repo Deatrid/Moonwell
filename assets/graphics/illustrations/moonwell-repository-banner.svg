@@ -38,8 +38,8 @@ SPDX-License-Identifier: GPL-3.0-only
       <stop offset="1" stop-color="#172f3b"/>
     </linearGradient>
     <linearGradient id="spring" x2="0" y2="1">
-      <stop stop-color="#afc0b2" stop-opacity=".29"/>
-      <stop offset=".55" stop-color="#819d9a" stop-opacity=".14"/>
+      <stop stop-color="#afc0b2" stop-opacity=".2"/>
+      <stop offset=".55" stop-color="#819d9a" stop-opacity=".09"/>
       <stop offset="1" stop-color="#67858a" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="reflection" x2="0" y2="1">
@@ -202,7 +202,7 @@ SPDX-License-Identifier: GPL-3.0-only
   </g>
 
   <g id="moonwell-reflection">
-    <ellipse cx="954" cy="344" rx="174" ry="48" fill="url(#spring)"/>
+    <ellipse cx="954" cy="347" rx="128" ry="30" fill="url(#spring)"/>
     <path d="M941 303q13 2 26 0" fill="none" stroke="#e6e8d7" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
     <path d="M924 316q30 4 60 0" fill="none" stroke="#dbe4d7" stroke-width="1.35" stroke-linecap="round" opacity=".34"/>
     <path d="M907 331q47 6 94 0" fill="none" stroke="#c5d3c6" stroke-width="1.5" stroke-linecap="round" opacity=".3"/>
