@@ -3,142 +3,85 @@ SPDX-FileCopyrightText: 2026 Deatrid
 SPDX-License-Identifier: GPL-3.0-only
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
-  <title id="title">Moonwell — moonlit evening</title>
-  <desc id="desc">Moonwell. A quiet moonlit landscape with a crescent moon above distant hills and still water, a solitary broadleaf tree on the left bank, and a small stone well in the foreground.</desc>
+  <title id="title">Moonwell — a quiet source of ideas</title>
+  <desc id="desc">A calm moonlit landscape: the Moonwell name rests in open sky, while a clear stone path leads through a quiet garden to a well of still water. Distant hills, a crescent moon, and a solitary tree frame the scene.</desc>
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#111b2c"/>
-      <stop offset="0.56" stop-color="#25394a"/>
-      <stop offset="1" stop-color="#536568"/>
-    </linearGradient>
-    <radialGradient id="moon-halo" cx="78%" cy="22%" r="27%">
-      <stop offset="0" stop-color="#d9e3dc" stop-opacity="0.2"/>
-      <stop offset="0.48" stop-color="#c7d4d0" stop-opacity="0.07"/>
-      <stop offset="1" stop-color="#c7d4d0" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="far-ridge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#526a70"/>
-      <stop offset="1" stop-color="#344b56"/>
-    </linearGradient>
-    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#314c57"/>
-      <stop offset="1" stop-color="#1d3441"/>
-    </linearGradient>
-    <linearGradient id="bank" x1="0" y1="0" x2="0.9" y2="1">
-      <stop offset="0" stop-color="#405653"/>
-      <stop offset="1" stop-color="#1c3039"/>
-    </linearGradient>
-    <linearGradient id="well-stone" x1="0" y1="0" x2="1" y2="0.2">
-      <stop offset="0" stop-color="#586b6c"/>
-      <stop offset="0.45" stop-color="#84918a"/>
-      <stop offset="1" stop-color="#4a6063"/>
-    </linearGradient>
-    <linearGradient id="well-rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b1b8aa"/>
-      <stop offset="1" stop-color="#657776"/>
-    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111b2b"/><stop offset=".58" stop-color="#263b49"/><stop offset="1" stop-color="#526568"/></linearGradient>
+    <radialGradient id="moon-glow"><stop stop-color="#d9e2d7" stop-opacity=".2"/><stop offset="1" stop-color="#d9e2d7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#52696b"/><stop offset="1" stop-color="#344b50"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#385762"/><stop offset="1" stop-color="#1d3540"/></linearGradient>
+    <linearGradient id="ground" x2=".2" y2="1"><stop stop-color="#435951"/><stop offset="1" stop-color="#1b3036"/></linearGradient>
+    <linearGradient id="path" x2=".1" y2="1"><stop stop-color="#9b9b83"/><stop offset="1" stop-color="#5a6a60"/></linearGradient>
+    <linearGradient id="stone" x2="1" y2=".2"><stop stop-color="#53686a"/><stop offset=".48" stop-color="#87938a"/><stop offset="1" stop-color="#4b6263"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#c0c2ad"/><stop offset="1" stop-color="#75847b"/></linearGradient>
   </defs>
 
   <rect width="1200" height="400" fill="url(#sky)"/>
-  <rect width="1200" height="400" fill="url(#moon-halo)"/>
-
-  <g fill="#d7dfd8" opacity="0.62">
-    <circle cx="704" cy="53" r="1.3"/>
-    <circle cx="776" cy="105" r="1"/>
-    <circle cx="846" cy="44" r="1.1"/>
-    <circle cx="1080" cy="137" r="1.2"/>
-    <circle cx="1127" cy="72" r="0.9"/>
-  </g>
-  <g fill="none" stroke="#d7dfd8" stroke-linecap="round" opacity="0.34">
-    <path d="M744 72v5 M741.5 74.5h5" stroke-width="0.8"/>
-    <path d="M1097 104v4 M1095 106h4" stroke-width="0.7"/>
+  <circle cx="925" cy="92" r="145" fill="url(#moon-glow)"/>
+  <g id="wordmark">
+    <text x="104" y="145" fill="#e3e7dc" font-family="Georgia,serif" font-size="67" letter-spacing=".3">Moonwell</text>
+    <path d="M108 164H405" stroke="#b5c1b4" stroke-width="1.2" opacity=".55"/>
+    <text x="110" y="190" fill="#c3cec3" font-family="Georgia,serif" font-size="15" letter-spacing="2.6" opacity=".82">CLEAR IDEAS. QUIET INTERFACES.</text>
   </g>
 
-  <g id="wordmark" fill="#e3e7dc">
-    <text x="354" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="normal" letter-spacing="0.25">Moonwell</text>
-    <path d="M358 151H654" fill="none" stroke="#aebdb4" stroke-width="1.2" opacity="0.52"/>
+  <g id="moon">
+    <path d="M933 39a48 48 0 1 0 39 79 43 43 0 0 1-39-79Z" fill="#e3e6d9"/>
+    <path d="M912 105q15 19 36 20" fill="none" stroke="#fff8e7" stroke-width="1.2" opacity=".45"/>
   </g>
 
-  <g id="moon" transform="translate(199 19) scale(0.8)">
-    <path d="M1000 43 C974 47 955 69 955 94 C955 121 977 143 1004 143 C1014 143 1024 140 1032 134 C1015 136 999 131 987 119 C963 95 968 59 1000 43 Z" fill="#e2e5d8"/>
-    <path d="M976 109 C982 122 994 131 1008 134" fill="none" stroke="#f4f1df" stroke-width="1" opacity="0.46" stroke-linecap="round"/>
+  <path d="M0 242Q120 211 244 230T487 221T733 224T964 207T1200 224V310H0Z" fill="url(#hill)"/>
+  <path d="M0 267Q150 249 296 263T588 258T877 250T1200 263V329H0Z" fill="url(#water)"/>
+  <g fill="none" stroke="#b7c8bf" stroke-linecap="round" opacity=".35">
+    <path d="M840 273q32-5 62 1M883 287q44-5 76 2M807 298q23-3 44 1M955 265q25-3 45 1" stroke-width="1.3"/>
   </g>
 
-  <path d="M0 235 C117 222 210 229 305 211 C399 193 465 201 540 215 C623 230 694 226 775 209 C865 190 933 198 1013 215 C1087 230 1151 231 1200 224 L1200 306 L0 306 Z" fill="url(#far-ridge)"/>
+  <path d="M0 305Q170 286 344 307T681 303T962 289T1200 300V400H0Z" fill="url(#ground)"/>
+  <path d="M0 305Q170 286 344 307T681 303T962 289T1200 300" fill="none" stroke="#94a092" opacity=".35" stroke-width="1.4"/>
 
-  <path d="M0 246 C139 237 265 255 397 248 C532 241 655 253 790 244 C928 234 1069 240 1200 252 L1200 304 C1081 298 982 302 881 308 C754 315 656 300 546 307 C419 315 300 298 184 304 C104 308 44 307 0 303 Z" fill="url(#water)"/>
-  <g fill="none" stroke="#c2d0c9" stroke-linecap="round">
-    <path d="M971 231 C984 229 996 231 1007 234" stroke-width="1.4" opacity="0.42"/>
-    <path d="M992 243 C1009 241 1024 243 1038 246" stroke-width="1.2" opacity="0.34"/>
-    <path d="M959 255 C973 253 983 255 996 258" stroke-width="1.1" opacity="0.32"/>
-    <path d="M1008 265 C1024 263 1038 266 1050 269" stroke-width="1.2" opacity="0.3"/>
-    <path d="M978 278 C991 276 1004 278 1016 281" stroke-width="1" opacity="0.24"/>
+  <!-- A single, continuous path with a clear origin at the lower edge and destination at the well. -->
+  <path id="garden-path" d="M480 400Q570 351 650 315Q714 286 767 265L820 265Q788 293 758 319Q699 363 660 400Z" fill="url(#path)" opacity=".88"/>
+  <path d="M565 400Q633 354 706 319Q746 298 785 276" fill="none" stroke="#c3c1a6" stroke-width="1.5" opacity=".32"/>
+  <g fill="#aeb39d" opacity=".32">
+    <path d="M527 380l20-9 11 3-18 10Z"/><path d="M591 346l16-8 10 2-15 9Z"/><path d="M650 316l13-7 9 2-12 8Z"/>
   </g>
 
-  <path d="M0 301 C130 294 258 302 384 307 C486 311 565 300 672 298 C775 296 839 286 923 285 C1034 283 1114 292 1200 284 L1200 400 L0 400 Z" fill="url(#bank)"/>
-  <path d="M0 301 C130 294 258 302 384 307 C486 311 565 300 672 298 C775 296 839 286 923 285 C1034 283 1114 292 1200 284" fill="none" stroke="#8b9a8d" stroke-width="1.5" opacity="0.3"/>
-
-  <g id="lakeside-tree">
-    <ellipse cx="181" cy="344" rx="72" ry="9" fill="#142731" opacity="0.34"/>
-    <g fill="none" stroke="#253b3d" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M178 345 C181 309 177 278 181 244 C183 211 193 181 211 151" stroke-width="12"/>
-      <path d="M182 274 C162 254 143 242 121 234" stroke-width="7"/>
-      <path d="M181 257 C203 239 224 224 247 214" stroke-width="7"/>
-      <path d="M184 237 C165 218 152 199 143 179" stroke-width="6"/>
-      <path d="M193 208 C210 190 224 173 231 155" stroke-width="5.5"/>
-      <path d="M190 226 C207 219 224 212 239 202" stroke-width="5"/>
-      <path d="M170 291 C154 281 140 274 127 271" stroke-width="4.5"/>
-    </g>
-    <g fill="#263f43" stroke="#3b5555" stroke-width="0.8">
-      <path d="M121 234 C106 227 101 215 106 208 C119 210 127 220 121 234 Z"/>
-      <path d="M133 240 C122 252 110 254 103 247 C109 235 121 232 133 240 Z"/>
-      <path d="M145 181 C130 173 126 160 133 153 C146 160 151 170 145 181 Z"/>
-      <path d="M153 195 C139 205 127 204 122 196 C132 186 145 186 153 195 Z"/>
-      <path d="M211 153 C202 139 205 126 215 122 C225 132 223 145 211 153 Z"/>
-      <path d="M220 174 C228 160 241 157 248 165 C242 178 231 182 220 174 Z"/>
-      <path d="M247 214 C249 198 261 190 271 196 C270 210 260 218 247 214 Z"/>
-      <path d="M237 225 C241 239 234 250 223 249 C218 236 225 227 237 225 Z"/>
-      <path d="M127 271 C113 264 107 252 114 245 C127 252 132 261 127 271 Z"/>
-      <path d="M142 277 C130 289 117 289 112 280 C123 270 135 270 142 277 Z"/>
-      <path d="M238 203 C245 190 258 187 265 196 C258 208 247 212 238 203 Z"/>
-    </g>
-    <g fill="none" stroke="#78908a" stroke-width="1" opacity="0.3" stroke-linecap="round">
-      <path d="M108 211 C114 219 118 226 120 232 M134 156 C139 165 142 172 144 178 M215 126 C214 137 213 145 211 151 M266 199 C257 203 251 208 247 213 M115 248 C119 257 123 264 126 270"/>
-    </g>
+  <!-- Tree silhouette stays on its own bank; foliage, branches and trunk share one growth structure. -->
+  <g id="tree">
+    <ellipse cx="1080" cy="342" rx="65" ry="8" fill="#14272d" opacity=".35"/>
+    <path d="M1080 344Q1073 294 1081 247Q1086 208 1065 178M1080 271Q1108 244 1128 216M1079 250Q1051 228 1038 205" fill="none" stroke="#263d3b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1065 178q-15-15-8-29 17 4 19 19 8-19 24-18 5 17-12 26 19-3 25 12-12 13-30 4-3 17-20 18-10-13 2-32Z" fill="#304b48"/>
+    <path d="M1128 216q-2-20 14-27 12 12 2 27 18-8 26 5-8 16-29 11-10 14-24 7-5-13 11-23Z" fill="#304b48"/>
+    <path d="M1038 205q-18-4-20-21 15-9 27 5 0-19 16-23 12 13 0 29 18-4 24 11-12 13-31 5-8 13-21 7-6-10 5-13Z" fill="#304b48"/>
+    <path d="M1077 335q-1-49 5-89" fill="none" stroke="#819087" stroke-width="1.3" opacity=".3"/>
   </g>
 
-  <ellipse cx="852" cy="361" rx="104" ry="15" fill="#14262e" opacity="0.42"/>
-  <path d="M757 350 C790 337 911 337 947 350 C918 364 789 369 757 350 Z" fill="#526462" opacity="0.46"/>
-
-  <g id="stone-well">
-    <g id="well-frame">
-      <path d="M791 258 L787 181 C789 176 796 174 801 178 L808 260 Z" fill="#665f50" stroke="#273b40" stroke-width="1.3"/>
-      <path d="M899 260 L907 179 C912 176 919 179 920 184 L913 261 Z" fill="#665f50" stroke="#273b40" stroke-width="1.3"/>
-      <path d="M789 180 C820 173 882 173 916 180 L915 188 C875 183 822 184 790 189 Z" fill="#887a61" stroke="#293d42" stroke-width="1.3"/>
-      <path d="M794 180 C828 176 876 176 909 181" fill="none" stroke="#c0b18b" stroke-width="1.2" opacity="0.5"/>
-      <path d="M850 188 C849 204 851 220 852 244" fill="none" stroke="#c4b58f" stroke-width="2" stroke-linecap="round"/>
-      <path d="M849 188 C852 185 855 185 858 188" fill="none" stroke="#d0c29c" stroke-width="2" stroke-linecap="round"/>
+  <!-- Well structure: rear supports first, masonry shaft second, continuous rim and opening last. -->
+  <g id="well">
+    <ellipse cx="842" cy="356" rx="83" ry="12" fill="#14262c" opacity=".42"/>
+    <g id="well-supports" fill="#5b6255" stroke="#293e40" stroke-width="1.4">
+      <path d="M788 266L783 197Q790 190 798 197L805 273Z"/>
+      <path d="M884 273L891 197Q899 191 906 198L895 268Z"/>
+      <path d="M785 196Q844 185 904 196L902 207Q845 198 787 207Z" fill="#827c65"/>
     </g>
+    <path d="M797 207Q844 200 892 207" fill="none" stroke="#c1b99b" stroke-width="1.2" opacity=".45"/>
+    <path d="M846 205V257" stroke="#c9bd9d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M842 207q4-5 8 0" fill="none" stroke="#e0d3ae" stroke-width="2"/>
 
-    <path d="M779 267 C799 253 908 253 927 268 L916 348 C887 364 819 364 791 348 Z" fill="url(#well-stone)" stroke="#263d43" stroke-width="1.6"/>
-    <path d="M785 291 C820 305 886 306 921 291" fill="none" stroke="#2a4148" stroke-width="1.4" opacity="0.82"/>
-    <path d="M789 316 C821 331 880 332 917 316" fill="none" stroke="#2a4148" stroke-width="1.4" opacity="0.82"/>
-    <path d="M794 340 C825 353 878 353 913 340" fill="none" stroke="#2a4148" stroke-width="1.2" opacity="0.72"/>
-    <g fill="none" stroke="#344e53" stroke-width="1.2" opacity="0.78">
-      <path d="M814 278 L813 299 M851 280 L850 302 M889 277 L891 299"/>
-      <path d="M834 306 L832 328 M871 306 L873 329 M902 304 L904 326"/>
-      <path d="M815 331 L817 349 M856 332 L857 353 M892 330 L890 349"/>
+    <path d="M780 270Q842 247 904 270L894 348Q842 370 790 348Z" fill="url(#stone)" stroke="#263e42" stroke-width="1.7"/>
+    <g fill="none" stroke="#30494b" stroke-width="1.4" opacity=".82">
+      <path d="M784 294Q842 315 900 294M787 320Q842 340 897 320M791 343Q842 360 893 343"/>
+      <path d="M817 279l-2 24m34-22v26m34-27 3 24M835 310l-1 25m35-25 2 26M812 331l2 19m57-19-1 19"/>
     </g>
-    <g fill="none" stroke="#c2c8b8" stroke-width="1" opacity="0.24">
-      <path d="M796 284 C829 297 879 298 910 284"/>
-      <path d="M800 309 C829 322 879 323 907 309"/>
-      <path d="M800 335 C829 346 877 347 906 335"/>
+    <g fill="none" stroke="#c1c9b8" stroke-width="1" opacity=".23">
+      <path d="M790 289Q842 307 894 289M794 316Q842 334 890 316"/>
     </g>
+    <path d="M770 270Q772 246 842 242Q912 246 914 270Q911 292 842 296Q774 292 770 270Z" fill="url(#rim)" stroke="#293f43" stroke-width="1.8"/>
+    <path d="M789 269Q796 254 842 252Q888 254 895 269Q889 282 842 285Q796 282 789 269Z" fill="#172b34" stroke="#506366" stroke-width="1.2"/>
+    <path d="M799 266Q842 251 885 266" fill="none" stroke="#d2d4c3" stroke-width="1.2" opacity=".5"/>
+    <path d="M842 254v22" stroke="#c9bd9d" stroke-width="1.6" opacity=".8"/>
+  </g>
 
-    <path d="M766 267 C768 250 804 238 851 238 C898 238 934 250 938 266 C941 282 903 293 852 294 C806 294 770 282 766 267 Z" fill="url(#well-rim)" stroke="#293f45" stroke-width="1.8"/>
-    <path d="M786 266 C798 255 822 249 851 249 C882 249 907 256 918 267 C918 277 888 285 852 286 C817 286 790 278 786 266 Z" fill="#172a34" stroke="#455e62" stroke-width="1.3"/>
-    <path d="M799 266 C815 259 838 257 859 259 C876 260 891 263 901 268" fill="none" stroke="#a6b6aa" stroke-width="1.3" opacity="0.3" stroke-linecap="round"/>
-    <path d="M778 263 C794 249 821 244 851 244 C884 244 910 252 926 265" fill="none" stroke="#d0d2c2" stroke-width="1.4" opacity="0.52" stroke-linecap="round"/>
-    <path d="M852 250 C851 260 852 268 853 274" fill="none" stroke="#c5b58f" stroke-width="1.8" opacity="0.8" stroke-linecap="round"/>
+  <g id="foreground-grass" fill="none" stroke="#819083" stroke-linecap="round" opacity=".5">
+    <path d="M730 367l-5-12m5 12 5-10M947 350l-3-12m3 12 7-10M1012 371l-4-13m4 13 6-9M716 389l-3-9" stroke-width="1.4"/>
   </g>
 </svg>
