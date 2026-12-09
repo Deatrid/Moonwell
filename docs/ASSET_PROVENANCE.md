@@ -16,7 +16,7 @@ SPDX-License-Identifier: GPL-3.0-only
 
 ## 2. Текущее состояние
 
-В текущем дереве зарегистрированы 16 оригинальных SVG-пиктограмм категории `icon`, векторная композиция `overview-welcome.svg` с тремя согласованными слоями и отдельная векторная иллюстрация `moonwell-repository-banner.svg`, используемая только в README страницы репозитория. Все активы находятся в `assets/graphics/`, имеют встроенные SPDX-уведомления и отдельные записи версии 3. Текстуры, анимация и звуковые эффекты пока не добавлены; соответствующие пустые каталоги не создаются.
+В текущем дереве зарегистрированы 16 оригинальных SVG-пиктограмм категории `icon`, векторная композиция `overview-welcome.svg` с тремя согласованными слоями и баннер README страницы репозитория. Баннер хранится как готовый SVG и восемь отдельных исходных SVG-слоёв в `repository-page/assets/`; порядок их сборки задаётся манифестом `repository-page/banner/manifest.toml`. Все активы имеют встроенные SPDX-уведомления и отдельные записи версии 3 в центральном реестре. Текстуры, анимация и звуковые эффекты пока не добавлены; соответствующие пустые каталоги не создаются.
 
 Каждый новый актив должен быть проверен и внесён в реестр до включения в распространяемую версию проекта. Наличие записи само по себе не заменяет ручную проверку авторства и прав.
 
@@ -45,7 +45,7 @@ notes = "Preserve synthesis parameters and editable source."
 
 Пример условный и не описывает реально существующий файл или правообладателя.
 
-Категория задаёт каталог и допустимый тип: icon — vector-image или raster-image в assets/graphics/icons/; texture — raster-image в assets/graphics/textures/; illustration — vector-image или raster-image в assets/graphics/illustrations/; motion — animation в assets/motion/; ui-sound — audio в assets/audio/ui/. Для стороннего актива kind задаётся как third-party, origin содержит точный HTTPS-источник, а путь, источник, лицензия и уведомления совпадают с записью в SPDX_POLICY.toml. До проверки прав статус approved не присваивается.
+Категория задаёт каталог и допустимый тип: icon — vector-image или raster-image в assets/graphics/icons/; texture — raster-image в assets/graphics/textures/; illustration — vector-image или raster-image в assets/graphics/illustrations/, а для ресурсов README-баннера также в repository-page/assets/; motion — animation в assets/motion/; ui-sound — audio в assets/audio/ui/. Для стороннего актива kind задаётся как third-party, origin содержит точный HTTPS-источник, а путь, источник, лицензия и уведомления совпадают с записью в SPDX_POLICY.toml. До проверки прав статус approved не присваивается.
 
 ## 4. Обязательные сведения
 
